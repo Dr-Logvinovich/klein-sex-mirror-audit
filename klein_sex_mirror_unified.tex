@@ -1,0 +1,714 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{noitemsep,topsep=3pt}
+\setlist[enumerate]{noitemsep,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ttorus}{\mathbb{T}_4^3}
+\newcommand{\Wpp}{W_{++}}
+\newcommand{\Wpm}{W_{+-}}
+\newcommand{\Wmp}{W_{-+}}
+\newcommand{\Wmm}{W_{--}}
+\newcommand{\Pienv}{\Pi_{\mathrm{env}}}
+\newcommand{\Inb}{I_{\mathrm{nonbr}}^{\mathrm{MM}}}
+\newcommand{\Inbraw}{I_{\mathrm{nonbr}}^{\mathrm{raw}}}
+\newcommand{\Hthree}{H_3}
+\newcommand{\JSDR}{\mathrm{JSD}_R}
+\newcommand{\JSDT}{\mathrm{JSD}_T}
+\newcommand{\JSDS}{\mathrm{JSD}_S}
+\newcommand{\RTR}{\mathcal{R}_{T/R}}
+\newcommand{\Phiferro}{\Phi_{\mathrm{ferro}}}
+\newcommand{\Phisat}{\Phi_{\mathrm{sat,100kb}}}
+\newcommand{\Kmir}{K_{\mathrm{mir}}}
+\newcommand{\PsiS}{\Psi_S}
+\newcommand{\Qchiral}{\mathcal{Q}_{\mathrm{chiral}}}
+
+\title{\textbf{A Complete Zero-RNG Klein $V_4$ Mirror and Symmetry-Breaking Audit of Human Sex Chromosomes and Six Metazoan Genomes: Three-Phase Chromosomal Law, Chiral Ferromagnetism, Ontogenetic Cleavage Transition, and Pan-Kingdom $1/L$ Scaling}}
+
+\author{%
+  \textbf{Victor Logvinovich}$^{1}$ and \textbf{Jean-Claude Perez}$^{2}$\\[6pt]
+  \small $^{1}$Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics),\\
+  \small Kobrin, Belarus. \texttt{lomakez@icloud.com}, ORCID: \href{https://orcid.org/0009-0007-2040-6955}{0009-0007-2040-6955}\\[3pt]
+  \small $^{2}$PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier;\\
+  \small Luc Montagnier Foundation. \texttt{jeanclaudeperez2@gmail.com}, ORCID: \href{https://orcid.org/0000-0001-6446-2042}{0000-0001-6446-2042}
+}
+
+\date{December 16, 2026 \quad(\texttt{klein\_sex\_mirror\_unified\_v2.0.8.py}, Zero-RNG Synchronized Edition)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a deterministic, parameter-free ($p=0$), abstract-syntax-tree-verified zero-random-number-generator (Zero-RNG) Klein four-group $V_4 = \{I, T, R, S\}$ mirror and symmetry-breaking audit spanning all $25$ chromosomes of the gapless human reference genome T2T-CHM13v2.0 plus rCRS \texttt{chrM} ($3.117\text{ Gb}$) and $27$ landmark chromosomes across six metazoan lineages (\textit{Homo sapiens}, \textit{Pan troglodytes}, \textit{Gorilla gorilla}, \textit{Gallus gallus}, \textit{Caenorhabditis elegans}, and the $40\text{-Myr}$ obligate asexual bdelloid rotifer \textit{Adineta vaga} (with bdelloid mtDNA represented by \textit{Philodina citrina}, \texttt{FR856884.1}); $\sim 600\text{ Myr}$ evolutionary span). Measuring exact bit-valued Jensen--Shannon divergences $(\JSDR, \JSDT, \JSDS)$ under reverse-complement mirror ($R$), triplet-order reversal ($T$), and triplet-wise complementation ($S = T\circ R$), we refute the hypothesis that human \texttt{chrX} and \texttt{chrY} form opposite mirror dipoles: whole-disk chiral projections are orthogonal ($\cos \Wpm = -0.0005$, rank $\#132/276$), homologous pseudoautosomal tips \texttt{PAR1}/\texttt{PAR2} are tightly co-aligned ($\cos = +0.90$ to $+0.9995$), and \texttt{chrX} is already self-dual ($\JSDR = 6.96\times 10^{-4}\text{ bits}$ whole; $1.34\times 10^{-5}\text{ bits}$ in $\pm 200\text{-kb}$ guard-band euchromatin). Unexpectedly, the true genome-wide antiparallel chiral super-dipole of paternal \texttt{chrY} in canonical $p\!\to\!q$ orientation is autosome \texttt{chr15} ($\cos\Wpm = -0.9762$, $\cos\Wmm = -0.9803$, rank $\#1/276$; strand-invariant collinearity $|\cos|=0.9762\text{--}0.9803$). Across all six species, chromosomes obey a universal \textbf{Three-Phase Klein $V_4$ Symmetry Law} governed by $\RTR := \JSDT/\JSDR$: Phase~I (mirror-symmetric biparental/autosomal euchromatin, $\RTR > 2$), Phase~II (critical ferromagnetic satellite crystals, $1 \le \RTR < 2$, operationally bounded above by $\RTR=2$ and independently marked by $\PsiS$, led by Human \texttt{chrY} $1.20\times$, Chimp \texttt{chrY} $1.96\times$, Human \texttt{chr16} $1.55\times$, and Chimp \texttt{chr22} $1.91\times$), and Phase~III (chiral-inverted maternal mitochondrial DNA, $\RTR < 1$, confirmed universally across all $6/6$ species at $0.28\times$--$0.42\times$, plus a unique $500\text{-kb}$ nuclear Phase~III hinge \texttt{Hinge\_11Mb} inside \texttt{chrY} at $0.90\times$). In inverted-\texttt{ZW} birds (\textit{G.~gallus}), mirror breaking flips from father to maternal \texttt{chrW} ($\RTR = 4.51\times$ vs.\ male \texttt{chrZ} $687.3\times$, $157.2\times$ ratio, despite \texttt{chrW} achieving the highest 6-mer vocabulary $3338.8/4096$ across all $27$ chromosomes), whereas self-meiotic \textit{C.~elegans} ($234.5\times$) and $40\text{-Myr}$ asexual \textit{A.~vaga} ($741.3\times$) lack Phase~II entirely. By Jensen convexity, a parameter-free chiral ferromagnetism coherence index $\Phiferro \in [0,1]$ resolves why Gorilla \texttt{chrY} ($68.1\%$ satellite, $\Phiferro = 0.146$, $85.4\%$ antiferromagnetic cancellation, peak internal mirror contrast $\Delta_{\mathrm{mir}} = +0.931\text{ bits}$) stays in Phase~I ($3.95\times$) while Human \texttt{chrY} ($\Phiferro = 0.601$) enters Phase~II ($1.20\times$), and why Human \texttt{chr16} ($0$ flips, exact $100\text{-kb}$ strict-Jensen $\Phisat = 0.776$) enters Phase~II ($1.55\times$) while \texttt{chr9} ($64$ flips, $\Phisat = 0.062$) self-cancels to $161.23\times$; furthermore, a parameter-free Phase~II synergy order parameter $\PsiS := (\JSDS - \max(\JSDR,\JSDT))/\max(\JSDR,\JSDT)$ peaks uniquely across all four Phase~II chromosomes ($+6.70\%$ to $+15.32\%$). Formulating a strictly strand-convention-invariant cellular mirror budget $\overline{\mathrm{JSD}}_R$ (eliminating $1.62\times$ FASTA orientation artifacts to $0.00\times 10^0\text{ bits}$), we show that the maternal oocyte ($200{,}000\,\texttt{chrM} = 3.314\text{ Gb}$) dominates paternal Y-sperm by $19.0\times$ ($235.0\times$ linear) along nearly orthogonal base-skew axes ($62.9^\circ$ between maternal \texttt{Am/Ke} and paternal \texttt{Pu/Py}, obeying the $600\text{-Myr}$ strand-invariant mitochondrial laws $\Delta_{AT}\Delta_{GC} < 0$ across $6/6$ species and $\Qchiral = \Delta_{AT}^2 - \Delta_{GC}^2$ cleanly separating vertebrates ($<0$, $62.9^\circ$--$63.9^\circ$) from protostomes ($>0$, $69^\circ$--$72^\circ$)), boosting the 1-cell zygote to the highest effective 6-mer vocabulary of any human cell ($3158.4$) and driving an exact ontogenetic phase transition across $\overline{\mathcal{R}}_{T/R}=1$ at $N_{\mathrm{mt}}^* = 56{,}748$ copies ($13.33\%$ mtDNA mass threshold, $\sim 3.52$-cell stage at $N_0=200\text{k}$; $2$--$8$ cell pre-ZGA window across physiological $N_0\in[10^5,4\times 10^5]$). Finally, across $41$ real pure-euchromatin chromosomes, $\JSDR$ obeys a universal pan-kingdom $1/L$ law ($\alpha = 0.976$, $R^2 = 0.8452$, median $\Kmir = L_{\mathrm{eu}}\JSDR = 2.27\times 10^{-3}\text{ Mb}\cdot\text{bits} = 1.57\times$ above the exact GC-independent overlapping i.i.d.\ floor $2001/(2\ln 2\cdot N) \approx 1443.42/N\text{ bits}$, approached to $1.05\times$ by \textit{C.~elegans} \texttt{chrI}), surgical ablation of the $1.20\text{-Mb}$ \texttt{TSPY} tandem array removes \texttt{chrY}'s residual euchromatic excess ($1.81\times \to 0.88\times$, cleaner than Human \texttt{chr14/17/19/20}), Great Ape \texttt{chrY} satellite divergence amplifies euchromatic divergence by $171\times$--$296\times$, controlling for mononucleotide GC via $R_6 = 6H_1 - H_6$ refutes excess Mary Lyon 6-mer compression on \texttt{chrX} (raw rank $\#4/24 \to \#20/24$, $0.2767\text{ bits}$), and cross-species syntax divergence establishes a quantitative 6-mer amelioration clock ($3\text{--}4\text{ Myr}$ Human \texttt{XTR} vs.\ $310\text{ Myr}$ Avian \texttt{chrZ}/\texttt{chr9}).
+\end{abstract}
+
+% =====================================================================
+\section{Introduction and Scope of the Unified Audit}
+\label{sec:intro}
+% =====================================================================
+
+Sex chromosomes and organellar genomes violate the standard rules of diploid Mendelian inheritance: non-recombining heterogametic chromosomes (\texttt{chrY} in therian mammals, \texttt{chrW} in neognath birds) are transmitted strictly uniparentally through one germline, while mitochondrial DNA (\texttt{chrM}) is transmitted maternally at high physical copy number ($10^3$--$2\times 10^5$ copies per cell). Until the release of gapless telomere-to-telomere (T2T) assemblies for human T2T-CHM13v2.0~\cite{Nurk2022,Rhie2023,Altemose2022} and non-human great apes~\cite{Makova2024}, over half of human \texttt{chrY}---including the $34.62\text{-Mb}$ \texttt{Yq12} \texttt{DYZ1/2} satellite crystal, centromeric higher-order repeats (HORs), and ampliconic palindromes---was missing or collapsed, preventing exact statistical-mechanical comparisons between maternal, paternal, and biparental nuclear compartments.
+
+Building on Papers~1--4 of the Zero-RNG Double-Stranded Codon Torus series~\cite{Logvinovich2026,Logvinovich2026Atlas}, we established the exact Klein four-group $V_4 = \{I, T, R, S\}$ orthogonal decomposition of $64\times 64$ triplet-pair transition tensors on $\Ttorus = (\mathbb{Z}/4\mathbb{Z})^3$ across all $24$ human chromosomes, using constrained Kittler--Illingworth minimum-error BIC thresholding (KI-BIC)~\cite{Kittler1986} to prove that Chargaff's second parity rule (PR2)~\cite{Chargaff1968} holds to $99.9995\%$ in satellite-stripped euchromatin while tandem satellite firmware drives localized parity breaking and $\bmod\,p$ multi-lag aliasing. Here, in Paper~5, we deploy a unified, standalone, parameter-free ($p=0$) computational engine (\texttt{klein\_sex\_mirror\_unified\_v2.0.8.py}, AST-verified Zero-RNG gate \texttt{S0} plus $31/31$ startup algebraic self-tests \texttt{S1}--\texttt{S31}) to resolve $14$ human sex-chromosome and ontogenetic hypotheses (\texttt{H1}--\texttt{H14}, Theorems~\texttt{S1}--\texttt{S22}), $8$ cross-kingdom evolutionary tests across six metazoan species (\texttt{C1}--\texttt{C8}, Theorems~\texttt{C1}--\texttt{C6}), and $5$ unified pan-kingdom physical laws (\texttt{THM-U1}--\texttt{THM-U5}).
+
+\paragraph{Relation to Companion Studies (Papers 1--4) and Open Provenance.}
+Papers~1--3 of this series~\cite{Logvinovich2026,Logvinovich2026b} established the double-stranded codon torus and zero-RNG memory spectrum on annotated coding genes, synthetic genomes, and therapeutic mRNAs, while Paper~4~\cite{Logvinovich2026Atlas} mapped the gapless $3.117\text{-Gb}$ human physical medium. All source code, JSON/Markdown audit outputs, and 300-DPI publication figures for Paper~5 are openly archived at \url{https://github.com/Dr-Logvinovich/human-t2t-torus-atlas}. Headline discoveries are consolidated in Table~\ref{tab:headline_p5}.
+
+\begin{table}[htbp]
+\centering
+\caption{Headline quantitative discoveries of the Unified Klein $V_4$ Sex-Chromosome and Cross-Kingdom Mirror Audit (\texttt{v2.0.8}, Zero-RNG, $p=0$).}
+\label{tab:headline_p5}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Law / Discovery} & \textbf{Key Metric} & \textbf{Core Quantitative Result} \\
+\midrule
+1.\ X--Y Myth \& \texttt{chr15} Super-Dipole & $\cos\Wpm(X,Y)=-0.0005$ & \texttt{chrX} \& \texttt{chrY} are orthogonal (\texttt{PAR1}/\texttt{2} co-aligned $+0.90\text{--}0.9995$); collinear HSat3 partner of \texttt{chrY} is \texttt{chr15} (antiparallel $\cos\Wpm=-0.9762$, $\cos\Wmm=-0.9803$ in $p\!\to\!q$ assembly, $\#1/276$). \\
+2.\ Two-Layer \texttt{YY}, \texttt{H11} \& Zygote & $1629.9$ vs.\ $3158.4$ & Whole \texttt{YY} loses $44.9\%$ vocab; Guard \texttt{chrX} raw $\#4/24$ is GC-driven (redundancy $6H_1\!-\!H_6$ drops to $\#20/24$, refuting excess compression); 1-cell zygote peaks at $3158.4$. \\
+3.\ Universal 3-Phase Law (\texttt{S17}, \texttt{C1}) & $\RTR = \JSDT/\JSDR$ & Phase~I (all $6$ nuclear euchromatins) $\to$ Phase~II (\texttt{chrY} $1.20\times$, Chimp \texttt{Y} $1.96\times$, \texttt{chr16} $1.55\times$, Chimp \texttt{chr22} $1.91\times$) $\to$ Phase~III ($6/6$ \texttt{chrM} $0.28\text{--}0.42\times$ + nuclear \texttt{11Mb} hinge $0.90\times$). \\
+4.\ \texttt{ZW} Flip \& 1-Sex Genomes & \texttt{chrW} $4.51\times$ vs.\ \texttt{Z} $687.3\times$ & Uniparental law flips to maternal \texttt{chrW} ($157.2\times$, max vocab $3338.8$); \textit{C.~elegans} ($234.5\times$) \& $40\text{-Myr}$ asexual \textit{A.~vaga} ($741.3\times$) lack Phase~II. \\
+5.\ Chiral Ferromagnetism (\texttt{U2}, \texttt{U5}) & $\Phiferro, \Phisat, \PsiS$ & Exact strict-Jensen coherence explains Human \texttt{chrY} ($1\text{-Mb }0.601$; $100\text{-kb }0.667$) vs.\ Gorilla \texttt{Y} ($0.146$) \& \texttt{chr16} ($0.776$) vs.\ \texttt{chr9} ($0.062$); Phase~II synergy $\PsiS$ peaks at $+6.7\text{--}15.3\%$. \\
+6.\ Strand-Inv.\ Budget \& Cleavage & $19.0\times$; $N_{\mathrm{mt}}^*=56{,}748$ & Oocyte dominates Y-sperm ($19.0\times$ strand-inv., $235.0\times$ linear); embryo crosses $\overline{\mathcal{R}}_{T/R}=1$ at $13.33\%$ mtDNA mass ($2\text{--}8$-cell window; $\sim 3.52$-cell at $N_0=200\text{k}$). \\
+7.\ $600\text{-Myr}$ mtDNA Laws (\texttt{S15}, \texttt{U5}) & $\Delta_{AT}\Delta_{GC}<0$; $\Qchiral$ & Strand-invariant $\Delta_{AT}\Delta_{GC}<0$ holds in $6/6$ species; $\Qchiral=\Delta_{AT}^2-\Delta_{GC}^2$ cleanly separates vertebrates ($<0$, $62.9^\circ\text{--}63.9^\circ$) from protostomes ($>0$, $69^\circ\text{--}72^\circ$). \\
+8.\ Pan-Kingdom $1/L$, Arms \& \texttt{TSPY} & $\alpha = 0.976$ ($R^2=0.845$) & $41$ real chrs obey $\Kmir = 2.27\text{e-}3\text{ Mb}\cdot\text{bits}$ ($1.57\times$ floor); euchromatic arm $\cos\Wpm$ explains $r=0.643$ of excess; removing \texttt{TSPY} drops \texttt{chrY} to $0.88\times$. \\
+9.\ $171\times\text{--}296\times$ Ape Sat.\ Clock & $12.8\times$ vs.\ $12.5\times$ & Ape \texttt{chrY} satellite divergence amplifies euchromatin $171\times\text{--}296\times$; $3\text{--}4\text{ Myr}$ Human \texttt{XTR} vs.\ $310\text{ Myr}$ Avian \texttt{chrZ}/\texttt{chr9} clocks amelioration. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Mathematical Framework (Theorems 1--10)}
+\label{sec:math}
+% =====================================================================
+
+Let $s = (s_0,\dots,s_{L-1}) \in \{0,1,2,3\}^L$ encode \texttt{A,C,G,T}, mapping consecutive 3-mers to vertices $u \in \Ttorus = (\mathbb{Z}/4\mathbb{Z})^3$ ($|\Ttorus|=64$) with Watson--Crick reverse-complement involution $\rho(u) = \overline{u}^{\mathrm{rev}}$. For lag $d\ge 1$ (default $d=3\text{ bp}$), $B^{(d)}_{u,v}$ counts valid gap-free triplet pairs $(c_i, c_{i+d})=(u,v)$ across all three reading phases, and $P = B^{(d)} / N$ ($N = \sum_{u,v} B^{(d)}_{u,v}$) defines the empirical joint distribution on $\Ttorus\times\Ttorus$; the full module catalog implementing Theorems~1--10 is summarized in Table~\ref{tab:modules_p5}.
+
+\subsection{Klein $V_4$ Orbit Fingerprints, Orthogonal Sectors, and Three-Phase Classification}
+\begin{theorem}[Klein $V_4$ Three-Involution Orbit Fingerprints and Strand-Convention Immunity]
+\label{thm:v4_orbits}
+On $\mathbb{R}^{64\times 64}$, transposition $T(P)_{u,v} = P_{v,u}$ ($5'\!\to 3'$ triplet-order reversal), reverse-complement conjugation $R(P)_{u,v} = P_{\rho(v),\rho(u)}$ (full duplex mirror), and $S(P)_{u,v} = (T\circ R)(P)_{u,v} = P_{\rho(u),\rho(v)}$ (triplet-wise complementation) form an isometric Klein four-group $V_4 = \{I, T, R, S\}$ satisfying $B^{(d)}(\mathrm{rc}(s)) = R(B^{(d)}(s))$. Consequently, the Shannon entropy $H_6(P) = -\sum_{u,v} P_{u,v}\log_2 P_{u,v}$ (effective 6-mer vocabulary $N_{\mathrm{eff},6} = 2^{H_6}$) and the three bit-valued Jensen--Shannon orbit divergences
+\begin{equation}
+  \JSDR(P) := \mathrm{JSD}_2(P, R(P)), \qquad
+  \JSDT(P) := \mathrm{JSD}_2(P, T(P)), \qquad
+  \JSDS(P) := \mathrm{JSD}_2(P, S(P)),
+  \label{eq:three_orbits}
+\end{equation}
+where $\mathrm{JSD}_2(P,Q) = \frac{1}{2}D_{\mathrm{KL},2}(P\|\frac{P+Q}{2}) + \frac{1}{2}D_{\mathrm{KL},2}(Q\|\frac{P+Q}{2})$, are \emph{strictly invariant} under flipping any sequence $s \mapsto \mathrm{rc}(s)$ in FASTA ($\JSDR(R(P)) = \JSDR(P)$, $\JSDT(R(P)) = \JSDT(P)$, $\JSDS(R(P)) = \JSDS(P)$).
+\end{theorem}
+\noindent\textit{Proof.} Because $R$ is an isometric permutation of the $4096$ index pairs and commutes with $T$ and $S$, $\mathrm{JSD}_2(R(P), g(R(P))) = \mathrm{JSD}_2(R(P), R(g(P))) = \mathrm{JSD}_2(P, g(P))$ for every $g \in \{R, T, S\}$ (verified across all $25$ human chromosomes to $<3.6\times 10^{-15}\text{ bits}$). $\square$
+
+\begin{theorem}[Exact $V_4$ Orthogonal Decomposition and Equal-Weight Dipole Interference]
+\label{thm:v4_decomp}
+Every $P \in \mathbb{R}^{64\times 64}$ decomposes orthogonally in the Frobenius inner product into four $V_4$-irreducible sectors $P = \Wpp + \Wpm + \Wmp + \Wmm$, where $T(\Wpp)=\Wpp, R(\Wpp)=\Wpp$ (PR2-symmetric background); $T(\Wpm)=\Wpm, R(\Wpm)=-\Wpm$ (symmetric chiral parity break); $T(\Wmp)=-\Wmp, R(\Wmp)=\Wmp$ (PR2-compliant $5'\!\to 3'$ arrow of time); and $T(\Wmm)=-\Wmm, R(\Wmm)=-\Wmm$ (chiral parity-breaking arrow), satisfying $\|P\|_F^2 = \|\Wpp\|_F^2 + \|\Wpm\|_F^2 + \|\Wmp\|_F^2 + \|\Wmm\|_F^2$ to machine precision ($<10^{-19}$). Under $s \mapsto \mathrm{rc}(s)$, $(\Wpp, \Wmp)$ are invariant while $(\Wpm, \Wmm) \mapsto (-\Wpm, -\Wmm)$. For any two carriers $A,B$ combined at equal weight, the sector interference ratio $\eta_\sigma(A+B) := \|W_\sigma(A)+W_\sigma(B)\|_F^2 / (\|W_\sigma(A)\|_F^2 + \|W_\sigma(B)\|_F^2) \in [0, 2]$ satisfies $\eta_\sigma(A+R(A)) = 0$ for $\sigma \in \{+-, --\}$ and $\eta_{-+}(A+R(A)) = 2$.
+\end{theorem}
+
+\begin{theorem}[Three-Phase Chromosomal Symmetry Classification]
+\label{thm:three_phase}
+Define the dimensionless \emph{Klein Phase Ratio} $\RTR(P) := \JSDT(P)/\JSDR(P)$ (for $\JSDR(P)>0$). Every genomic compartment falls into one of three discrete symmetry regimes:
+\begin{enumerate}[label=\textbf{Phase \Roman*:},leftmargin=*,noitemsep,topsep=2pt]
+  \item \textbf{Mirror-Symmetric Duplex Regime ($\RTR > 2$):} Reverse-complement mirror symmetry holds to high precision ($\JSDR \ll \JSDT$), while $5'\!\to 3'$ directional irreversibility dominates.
+  \item \textbf{Critical Ferromagnetic Regime ($1 \le \RTR < 2$):} Coherent unidirectional tandem-repeat crystals inject comparable mirror breaking and directional flux ($\JSDR \lesssim \JSDT$).
+  \item \textbf{Chiral-Inverted Regime ($\RTR < 1$):} Strand-asymmetric replication/transcription mutagenesis or extreme localized skew breaks mirror symmetry more strongly than $5'\!\to 3'$ order reversal ($\JSDR > \JSDT$).
+\end{enumerate}
+\noindent Here $\RTR = 1$ is the unique parameter-free algebraic inversion boundary ($p=0$), whereas $\RTR = 2$ serves as an operational upper bound for the ferromagnetic transition zone that is independently resolved without thresholds by the synergy peak $\PsiS$ (Theorem~\ref{thm:u5_invariants}).
+\end{theorem}
+
+\subsection{Orthogonal Base-Skew Axes and Bit-Valued Internal Self-Mirror X-Ray}
+\begin{theorem}[Orthogonal $V_4$ Base-Skew Plane and Unoriented Axis Invariance]
+\label{thm:skew_axes}
+For single-strand nucleotide frequencies $(p_A, p_C, p_G, p_T)$ ($p_A+p_C+p_G+p_T=1$), the simplex decomposes into three mutually orthogonal $V_4$ parity coordinates:
+\begin{equation}
+  \mathrm{S/W} = (p_C+p_G) - (p_A+p_T), \qquad
+  \mathrm{Pu/Py} = (p_A+p_G) - (p_C+p_T), \qquad
+  \mathrm{Am/Ke} = (p_A+p_C) - (p_G+p_T).
+  \label{eq:skews}
+\end{equation}
+Under reverse complementation $s \mapsto \mathrm{rc}(s)$, $\mathrm{S/W}$ is invariant, whereas both chiral coordinates invert sign: $(\mathrm{Pu/Py}, \mathrm{Am/Ke}) \mapsto (-\mathrm{Pu/Py}, -\mathrm{Am/Ke})$. Therefore, the chiral skew norm $\mathcal{S}_{\mathrm{chiral}} = \sqrt{(\mathrm{Pu/Py})^2 + (\mathrm{Am/Ke})^2}$ and the unoriented chemical axis angle between two carriers $A$ and $B$,
+\begin{equation}
+  \theta_{\mathrm{axis}}(A, B) := \arccos\!\left(\frac{|\mathrm{Pu/Py}_A\,\mathrm{Pu/Py}_B + \mathrm{Am/Ke}_A\,\mathrm{Am/Ke}_B|}{\mathcal{S}_{\mathrm{chiral},A}\,\mathcal{S}_{\mathrm{chiral},B}}\right) \in [0^\circ, 90^\circ],
+  \label{eq:axis_angle}
+\end{equation}
+are strictly invariant under arbitrary strand-convention flips of $A$ or $B$ (verified to $<10^{-12}\text{ deg}$).
+\end{theorem}
+
+\begin{theorem}[Bit-Exact Internal Self-Mirror X-Ray $\Delta_{\mathrm{mir}}$]
+\label{thm:xray}
+For two genomic blocks $i,j$ with joint triplet-pair distributions $P_i, P_j$, define the bit-valued \emph{mirror-preference differential}
+\begin{equation}
+  \Delta_{\mathrm{mir}}(i, j) := \mathrm{JSD}_2(P_i, P_j) - \mathrm{JSD}_2(P_i, R(P_j))
+  = H_2\!\left(\frac{P_i + P_j}{2}\right) - H_2\!\left(\frac{P_i + R(P_j)}{2}\right) \in [-1, 1]\text{ bits}.
+  \label{eq:delta_mir}
+\end{equation}
+Then $\Delta_{\mathrm{mir}}(i,j) > 0$ certifies that block $j$ is strictly closer to the reverse-complement mirror $R(P_i)$ than to direct copy $P_i$ (reaching $+1.0000\text{ bit}$ for ideal $(\texttt{GGAAT})_n$ vs.\ $(\texttt{ATTCC})_n$), $\Delta_{\mathrm{mir}}(i,j) < 0$ certifies direct tandem homology, and $\Delta_{\mathrm{mir}}(i,j) = 0$ identically whenever $P_i$ or $P_j$ is PR2-symmetric ($R(P)=P$), eliminating noisy unit-cosine blowup in euchromatin.
+\end{theorem}
+
+\subsection{Exact Overlapping i.i.d.\ Floor, Chiral Ferromagnetism, Cellular Budget, and Blind Scanners}
+\begin{theorem}[Exact GC-Independent Overlapping Sliding-Window i.i.d.\ Floor]
+\label{thm:iid_floor}
+Let $s_0,\dots,s_{N+4}$ be an i.i.d.\ DNA sequence obeying Chargaff's first parity rule ($p_A = p_T = (1-g)/2$, $p_C = p_G = g/2$ for any GC fraction $g \in (0,1)$), and let $P$ be the empirical distribution of $N$ overlapping 6-mers $(s_i,\dots,s_{i+5})$ ($i=0,\dots,N-1$). Accounting for all sliding-window autocovariances across lags $h \in \{1,2,3,4,5\}$, the exact asymptotic expected mirror divergence is strictly independent of $g$:
+\begin{equation}
+  \mathbb{E}\!\left[N\,\JSDR^{\mathrm{iid,overlap}}(N)\right]
+  = 1000.5\text{ nats}
+  = \frac{2001}{2\ln 2}\text{ bits}
+  \approx 1443.416388\text{ bits},
+  \label{eq:overlap_floor}
+\end{equation}
+compared with $\frac{2016}{2\ln 2} \approx 1454.236601\text{ bits}$ ($2016$ off-diagonal mirror pairs) for independent 6-mer draws ($-0.744\%$). Dividing by $L_{\mathrm{Mb}} = N/10^6$ yields the universal baseline constant $K_{\mathrm{iid,overlap}} = 1.4434\times 10^{-3}\text{ Mb}\cdot\text{bits}$.
+\end{theorem}
+\noindent\textit{Proof.} Expanding $\mathrm{JSD}_2(P, R(P)) \sim \frac{1}{8\ln 2}\sum_{w\in\mathcal{A}^6}\frac{(\hat{P}_w - \hat{P}_{\rho(w)})^2}{\pi_w} = \frac{1}{4\ln 2}\sum_{w < \rho(w)} \frac{(\hat{P}_w - \hat{P}_{\rho(w)})^2}{\pi_w}$ over the $2016$ unordered mirror pairs $\{w, \rho(w)\}$ (each non-palindromic pair enters twice in the full $4096$-word sum, while the $64$ self-complementary 6-mers satisfy $\hat{P}_w - \hat{P}_{\rho(w)} \equiv 0$), stationary sliding-window covariance yields
+\[N\,\mathrm{Var}(\hat{P}_w - \hat{P}_{\rho(w)}) = 2\pi_w + 2\sum_{h=1}^5 \sum_{a,b\in\{w,\rho(w)\}} (-1)^{\mathbf{1}_{a\neq b}}\mathbf{1}_{a_{h:}=b_{:6-h}}\,\pi_w\prod_{t=6-h}^5 p_{b_t}.\]
+\noindent Because self-complementary words ($w=\rho(w)$) cancel identically between direct ($a=b$) and cross ($a\neq b$) terms, extending the overlap sum to all $4096$ words yields $\mathrm{direct}_h = \sum_{w\in\mathcal{A}^6}\mathbf{1}_{w_{h:}=w_{:6-h}}\prod_{t=6-h}^5 p_{w_t} = 1$ for every $h\in\{1,\dots,5\}$ ($\sum_{h=1}^5 \mathrm{direct}_h = 5$), while the cross condition $w_{h:} = \rho(w)_{:6-h} = \rho(w_{h:})$ requires a Watson--Crick palindromic suffix of length $m=6-h$ with an unconstrained $h$-base prefix (summing to $1$ by PR1), giving $\mathrm{cross}_h = 4^{m/2}$ for even $m$ ($16$ at $h=2$, $4$ at $h=4$) and $0$ for odd $m$ ($\sum_{h=1}^5 \mathrm{cross}_h = 20$). Hence $\mathbb{E}[N\,\JSDR^{\mathrm{iid,overlap}}] = 1008 + \frac{1}{2}(5 - 20) = 1000.5\text{ nats} = \frac{2001}{2\ln 2}\text{ bits}$ identically for every $g \in (0,1)$ (verified in gates \texttt{S27}, \texttt{S29} across $g\in\{0.23, 0.40, 0.41, 0.50, 0.77\}$ to $<6.4\times 10^{-12}$). $\square$
+
+\begin{theorem}[Strict Jensen Chiral Ferromagnetism Coherence Index $\Phiferro$]
+\label{thm:ferro}
+Let a chromosome be partitioned into $m$ disjoint windows with pair-count weights $w_i > 0$ ($\sum_{i=1}^m w_i = 1$) and pair distributions $P_i$, with pooled distribution $\overline{P} = \sum_{i=1}^m w_i P_i$. By the joint convexity of Jensen--Shannon divergence, $\JSDR(\overline{P}) \le \sum_{i=1}^m w_i \JSDR(P_i)$, so the parameter-free \emph{Chiral Ferromagnetism Coherence Index}
+\begin{equation}
+  \Phiferro := \frac{\JSDR(\overline{P})}{\sum_{i=1}^m w_i \JSDR(P_i)} \in [0, 1]
+  \label{eq:phiferro}
+\end{equation}
+satisfies $0 \le \Phiferro \le 1$, attaining $\Phiferro = 1$ when all repeat blocks share a single ferromagnetic strand polarity ($P_i \equiv \overline{P}$) and $\Phiferro = 0$ when opposite-polarity blocks destructively cancel ($P_1 + R(P_1)$). Applying Eq.~\eqref{eq:phiferro} directly to the exact $100\text{-kb}$ KI-BIC satellite sectors $\{B_w\}_{w\in\mathcal{S}}$ yields the strict-Jensen satellite coherence index $\Phisat \in [0,1]$ alongside the whole-chromosome $1\text{-Mb}$ index $\Phiferro \in [0,1]$ (both evaluated by the unified helper \texttt{strict\_jensen\_coherence()}, verified in gate \texttt{S31}).
+\end{theorem}
+
+\begin{theorem}[Strictly Strand-Invariant Cellular Budget, Mixing Entropy Boost, and Cleavage Crossing]
+\label{thm:cell_budget}
+For a physical cell containing chromosome species $k$ in copy number $n_k$ with pair count $N_k$ and pair distribution $P_k$, let $w_k = n_k N_k / \sum_j n_j N_j$. Whereas the linear matrix mixture $\overline{P}_{\mathrm{cell}} = \sum_k w_k P_k$ depends on arbitrary FASTA strand conventions whenever two chiral chromosomes coexist (and boosts global 6-mer entropy by the Jensen--Shannon mixing gain $H_6(\overline{P}_{\mathrm{cell}}) = \sum_k w_k H_6(P_k) + \mathrm{JSD}_2(\{w_k, P_k\})$), the weighted orbit averages
+\begin{equation}
+  \overline{\mathrm{JSD}}_R := \sum_k w_k\,\JSDR(P_k), \qquad
+  \overline{\mathrm{JSD}}_T := \sum_k w_k\,\JSDT(P_k), \qquad
+  \overline{\mathcal{R}}_{T/R} := \frac{\overline{\mathrm{JSD}}_T}{\overline{\mathrm{JSD}}_R}
+  \label{eq:strand_inv_cell}
+\end{equation}
+are strictly invariant under flipping any subset of chromosomes $P_k \leftrightarrow R(P_k)$. Adding $N_{\mathrm{mt}}$ copies of maternal \texttt{chrM} (length $N_M$, $\JSDR(P_M) > \JSDT(P_M)$) to a diploid nuclear genome (total pair count $N_{\mathrm{nuc}}$, $\overline{\mathrm{JSD}}_T(P_{\mathrm{nuc}}) > \overline{\mathrm{JSD}}_R(P_{\mathrm{nuc}})$) induces an exact ontogenetic phase transition $\overline{\mathcal{R}}_{T/R}(N_{\mathrm{mt}}^*) = 1$ at the closed-form critical copy number
+\begin{equation}
+  N_{\mathrm{mt}}^* = \frac{N_{\mathrm{nuc}}\,\bigl[\overline{\mathrm{JSD}}_T(P_{\mathrm{nuc}}) - \overline{\mathrm{JSD}}_R(P_{\mathrm{nuc}})\bigr]}{N_M\,\bigl[\JSDR(P_M) - \JSDT(P_M)\bigr]}.
+  \label{eq:ontogeny_exact}
+\end{equation}
+\end{theorem}
+\noindent\textit{Proof.} Setting $\overline{\mathrm{JSD}}_T(N_{\mathrm{mt}}^*) = \overline{\mathrm{JSD}}_R(N_{\mathrm{mt}}^*)$ in Eq.~\eqref{eq:strand_inv_cell} clears the common denominator $N_{\mathrm{nuc}} + N_{\mathrm{mt}}^* N_M$ and solves linearly for $N_{\mathrm{mt}}^*$ (verified to $0.0\text{ error}$ in gate \texttt{S28}). $\square$
+
+\begin{theorem}[Strand-Invariant Blind Transposition Scanner and $\bmod\,5$ Multi-Lag Barometer]
+\label{thm:scanners}
+(a) Comparing a sliding genomic window $P_w$ against a reference donor $Q$ via $\mathrm{JSD}_{\mathrm{either}}(P_w, Q) := \min\bigl(\mathrm{JSD}_2(P_w, Q),\, \mathrm{JSD}_2(P_w, R(Q))\bigr)$ detects transposed homology identically in both direct and inverted orientations (gate \texttt{S26}). (b) For any pentameric tandem repeat $(\texttt{GGAAT})_n$ (\texttt{DYZ1}/HSat3), $B^{(d)}$ is strictly symmetric ($T(B^{(d)})=B^{(d)}$, hence $\|\Wmp(d)\|_F^2 = 0$) whenever $d \equiv 0 \pmod 5$ (e.g., $d=10\text{ bp}$), whereas $d \not\equiv 0 \pmod 5$ (e.g., $d=11\text{ bp}$) yields $\|\Wmp(d)\|_F^2 > 0$ identically under $s \leftrightarrow \mathrm{rc}(s)$ (gates \texttt{S7}, \texttt{S21}). Thus $\|\Wmp(11)\|_{\mathrm{unb}}^2 / \|\Wmp(10)\|_{\mathrm{unb}}^2$ provides a strand-invariant blind barometer of pentameric satellite mass.
+\end{theorem}
+
+\begin{theorem}[Strand-Invariant Synergy $\PsiS$, Chiral Dominance $\Qchiral$, and GC-Controlled Redundancy $R_6$]
+\label{thm:u5_invariants}
+Three higher-order observables are strictly invariant under arbitrary FASTA strand flips $s \mapsto \mathrm{rc}(s)$ (verified to $1.39\times 10^{-17}$ in gate \texttt{S30}):
+(a)~the parameter-free Phase~II synergy order parameter $\PsiS := \bigl(\JSDS - \max(\JSDR,\JSDT)\bigr)/\max(\JSDR,\JSDT)$, which vanishes when $R$- or $T$-symmetry holds and peaks when both break comparably ($1\le \RTR < 2$);
+(b)~the nucleotide skew products $\Delta_{AT}\Delta_{GC}$ (where $\Delta_{AT}=p_A-p_T$, $\Delta_{GC}=p_G-p_C$) and $\Qchiral := (\mathrm{Pu/Py})(\mathrm{Am/Ke}) \equiv \Delta_{AT}^2 - \Delta_{GC}^2$, whose sign partitions GC-skew-dominated ($\Qchiral<0$) from AT-skew-dominated ($\Qchiral>0$) chiral regimes while $\Delta_{AT}\Delta_{GC}<0 \iff |\mathrm{Am/Ke}| > |\mathrm{Pu/Py}|$; and
+(c)~the GC-controlled 6-mer structural redundancy $R_6 := 6 H_1 - H_6 \ge 0$ (where $H_1 = -\sum_{b\in\{A,C,G,T\}} p_b\log_2 p_b$), which isolates true multi-base correlation from mononucleotide GC bias.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete catalog of Zero-RNG modules in \texttt{klein\_sex\_mirror\_unified\_v2.0.8.py} (\texttt{p = 0}, AST-verified).}
+\label{tab:modules_p5}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Theorem / ID} & \textbf{Scope} & \textbf{Mathematical / Algorithmic Definition} \\
+\midrule
+\texttt{THM-S1..S8} & Human 25 chr & Chunked $64\times 64$ counting, KI-BIC euch/sat split, $\JSDR(C,R(C))$, 11-karyotype \& diploid tables, equal-weight dipole $\eta(X+Y)$ + 276-pair rank, \texttt{PAR1/2}, $\Delta_{\mathrm{mir}}$ X-ray, 10-lag $\bmod\,5$ spectrum. \\
+\texttt{THM-S9..S13} & \texttt{chrX}/\texttt{Y}/\texttt{M} & $100\text{-kb}$ \texttt{chrY} zoom, 3-orbit $(\JSDR,\JSDT,\JSDS)$, $11\text{-Mb}$ hinge vs.\ \texttt{Yq12}, $\pm 200\text{-kb}$ guard-band erosion, \texttt{chrX} strata \& \texttt{chrY} domains + \texttt{XTR} forensic test. \\
+\texttt{THM-S14..S16} & Cells & Physical copy-number cell/gamete budgets, orthogonal $(\mathrm{Pu/Py}, \mathrm{Am/Ke})$ axes, automated \texttt{H1}--\texttt{H14} verdict scoreboard. \\
+\texttt{THM-S17..S22} & 46-chr & Full 25-chr 3-phase table, ontogenetic cleavage trajectory, Guard $H_6$ vs.\ GC-controlled $6H_1\!-\!H_6$ X-rank, 46-chr biophysics \& $\bmod\,5$ barometer, $1/L$ scaling + \texttt{TSPY} ablation, \texttt{Yq12} ($28\text{--}85\text{ Mb}$) sweep. \\
+\texttt{THM-C1..C6} & 6 Species & Cross-kingdom 3-phase atlas, strand-invariant blind $1\text{-Mb}$ \texttt{XTR} scanner, \texttt{ZW} bird flip, \textit{C.~elegans} vs.\ \textit{A.~vaga} 1-sex test, pan-kingdom skew angles, \texttt{C1}--\texttt{C8} scoreboard. \\
+\texttt{THM-U1..U5} & Synthesis & $41$-chr $1/L$ law + exact overlap floor, strict-Jensen $1\text{-Mb}$ $\Phiferro$ \& $100\text{-kb}$ $\Phisat$, strand-invariant cell budget, amelioration clock, plus Phase~II $\PsiS$, arm compensation, $600\text{-Myr}$ mtDNA $\Qchiral$, \& $\JSDT$ ladder. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Human Sex-Chromosome Mirror Audit and 11-Karyotype Mechanics}
+\label{sec:human_sex}
+% =====================================================================
+
+\subsection{Refutation of the \texttt{chrX}--\texttt{chrY} Mirror Dipole, the \texttt{chr15}--\texttt{chrY} Antiparallel Super-Dipole, and Two-Layer \texttt{YY} Collapse}
+Table~\ref{tab:karyotypes} presents the complete $11$-karyotype Klein $V_4$ audit across whole chromosomes (\texttt{ALL}), KI-BIC satellite-stripped euchromatin (\texttt{EUCH}), and the full $46$-chromosome diploid genome shift ($2\times\mathrm{AutosomeRef} + \text{SexPair}$) under both linear matrix summation and the strictly strand-invariant budget $\overline{\mathrm{JSD}}_R$ (Figure~\ref{fig:fig1_karyo}). Four decisive results govern human sex-chromosome symmetry:
+
+\begin{enumerate}[label=(\roman*),noitemsep,topsep=2pt]
+  \item \textbf{Refutation of \texttt{chrX} vs.\ \texttt{chrY} Mirror Polarity (\texttt{H2}):} In equal-weight chiral dipole comparisons between \texttt{chrX} and \texttt{chrY}, whole-chromosome chiral projections are orthogonal ($\cos \Wpm(X,Y) = -0.0005$, rank $\#132/276$; $\cos \Wmm(X,Y) = -0.0093$, rank $\#130/276$; interference $\eta_{+-}(X+Y) = 1.0000$, $\eta_{--}(X+Y) = 0.9997$), whereas in pure euchromatin the static background and directional arrow are strongly co-aligned ($\cos \Wpp = +0.9979$, $\cos \Wmp = +0.9630$, $\eta_{-+} = 1.9614$). Moreover, in the homologous pseudoautosomal tips \texttt{PAR1} ($0.00\text{--}2.39\text{ Mb}$) and \texttt{PAR2} ($153.93\text{--}154.26\text{ Mb}$ on \texttt{chrX}; $62.12\text{--}62.46\text{ Mb}$ on \texttt{chrY}), \texttt{chrX} and \texttt{chrY} align positively across all four Klein quadrants (\texttt{PAR1}: $\cos = [+0.9995, +0.8999, +0.9984, +0.9378]$, $\mathrm{JSD}(X,Y) = 5.00\times 10^{-4}\text{ bits}$ vs.\ $\mathrm{JSD}(X,R(Y)) = 6.79\times 10^{-3}\text{ bits}$; \texttt{PAR2}: $\cos = [+0.9907, +0.9563, +0.9995, +0.9933]$, $\mathrm{JSD}(X,Y) = 1.30\times 10^{-3}\text{ bits}$ vs.\ $1.81\times 10^{-2}\text{ bits}$). Because \texttt{chrX} is already self-dual ($\JSDR = 6.96\times 10^{-4}\text{ bits}$ whole; $1.34\times 10^{-5}\text{ bits}$ in $\pm 200\text{-kb}$ guard-band euchromatin), female \texttt{XX} ($2955.5$ effective 6-mers) is virtually indistinguishable from the exact mathematical mirror $X + R(X)$ ($2957.0$ effective 6-mers, $100.00\%$ PR2-compliant).
+  \item \textbf{Discovery of the Genome-Wide \texttt{chr15}--\texttt{chrY} Antiparallel Super-Dipole (\texttt{THM-S5}):} Auditing all $276$ pairs of the $24$ nuclear chromosomes reveals who actually occupies the opposite chiral pole of paternal \texttt{chrY}: \textbf{autosome \texttt{chr15}} ranks $\#1/276$ most antiparallel across the entire human genome in both whole-chromosome (\texttt{ALL}: $\cos\Wpm = -0.9762$, $\cos\Wmm = -0.9803$) and satellite (\texttt{SAT}: $\cos\Wpm = -0.9765$, $\cos\Wmm = -0.9806$) partitions, driven by pericentromeric HSat3 on \texttt{chr15} ($17.8\%$ sat, $\mathrm{Pu/Py} = -0.0388$) lying in the exact reverse-complement orientation of paternal \texttt{Yq12} ($\mathrm{Pu/Py} = +0.1312$). Whereas the near-unit collinearity ($|\cos\Wpm|=0.9762$, $|\cos\Wmm|=0.9803$) is strictly strand-invariant, the minus sign is anchored to the canonical $p\!\to\!q$ cytogenetic FASTA orientation (unlike \texttt{PAR1}/\texttt{PAR2}, where relative sign is physically locked by meiotic pairing).
+  \item \textbf{Two-Layer Resolution of \texttt{chrY} Vocabulary and Lethal \texttt{YY} (\texttt{H3}):} On whole chromosomes, the non-viable \texttt{YY} state loses $44.9\%$ of its effective 6-mer vocabulary ($1629.9$ vs.\ $2955.5$ in \texttt{XX}; $H_6 = 10.6705$ vs.\ $11.5292\text{ bits}$; dropping to $676.7$ effective 6-mers in the \texttt{SAT} compartment) and collapses to $56.86\%$ PR2 compliance, while \texttt{XY} ($50/50$ harmonic $N_{\mathrm{eff}} = 177.83\text{ Mb}$) retains $2418.8$ effective 6-mers. Stripping satellites via KI-BIC completely inverts this hierarchy: within $\pm 200\text{-kb}$ guard-band core euchromatin, \texttt{chrY} ($2960.5$ effective 6-mers, $H_6 = 11.5316\text{ bits}$, Guard $\mathrm{GC} = 39.98\%$, rank $\#7/24$) exceeds \texttt{chrX} ($2927.3$ effective 6-mers, $H_6 = 11.5154\text{ bits}$, Guard $\mathrm{GC} = 39.09\%$, raw rank $\#4/24$). However, controlling for mononucleotide GC via exact 6-mer redundancy $R_6 = 6H_1 - H_6$ (Theorem~\ref{thm:u5_invariants}) \textbf{refutes} excess Mary Lyon 6-mer compression on \texttt{chrX} (\texttt{H11}): \texttt{chrX} drops to rank \textbf{$\#20/24$} ($R_6 = 0.2767\text{ bits}$), virtually matching its closest autosomal twin \texttt{chr5} ($0.2765\text{ bits}$, $\mathrm{JSD} = 2.92\times 10^{-4}\text{ bits}$) and sitting \emph{below} both \texttt{chr8} ($0.2852\text{ bits}$, \texttt{chrY}'s closest twin at $8.28\times 10^{-4}\text{ bits}$) and \texttt{chrY} ($0.2935\text{ bits}$), while GC-rich \texttt{chr19} leads at $\#1/24$ ($0.4240\text{ bits}$).
+  \item \textbf{Full Diploid Chromosomal Buffering:} Embedding the sex-chromosome pairs into the exact $44$-autosome diploid nuclear background ($2\times 2.901\text{ Gb}$) buffers linear PR2 compliance above $99.1\%$ across all viable and aneuploid karyotypes (\texttt{XX}: $99.636\%$, \texttt{XY}: $99.649\%$, \texttt{XXY}: $99.671\%$, \texttt{XXX}: $99.658\%$, \texttt{XYY}: $99.208\%$, \texttt{X0}: $99.611\%$), while the strictly strand-invariant mirror defect $\overline{\mathrm{JSD}}_R$ cleanly separates \texttt{44A+XX} ($6.62\times 10^{-3}\text{ bits}$, $\overline{\mathcal{R}}_{T/R} = 7.29\times$) from \texttt{44A+XY} ($8.58\times 10^{-3}\text{ bits}$, $5.87\times$) and lethal \texttt{44A+YY} ($1.06\times 10^{-2}\text{ bits}$, $4.95\times$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 11-karyotype and 46-chromosome diploid Klein $V_4$ audit across Whole Chromosome (\texttt{ALL}), Pure Euchromatin (\texttt{EUCH}), and Full Diploid ($2\times\mathrm{Auto}+\mathrm{Sex}$, \texttt{ALL}) compartments ($d=3\text{ bp}$, Zero-RNG).}
+\label{tab:karyotypes}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrrr|rrrr|rrrr@{}}
+\toprule
+ & \multicolumn{5}{c|}{\textbf{Whole Chromosome (\texttt{ALL})}} & \multicolumn{4}{c|}{\textbf{Euchromatin (\texttt{EUCH})}} & \multicolumn{4}{c}{\textbf{Full Diploid ($2\times\mathrm{Auto} + \mathrm{Sex}$, \texttt{ALL})}} \\
+\textbf{Karyotype} & $H_6$ & \textbf{Eff6} & $\JSDR$ & \textbf{PR2-ok} & \textbf{NonEnv} & $H_6$ & \textbf{Eff6} & $\JSDR$ & \textbf{PR2-ok} & $H_6$ & $\JSDR^{\mathrm{lin}}$ & $\overline{\mathrm{JSD}}_R^{\mathrm{inv}}$ & $\overline{\mathcal{R}}_{T/R}^{\mathrm{inv}}$ \\
+\midrule
+\texttt{XX} (Female, $2X$) & 11.5292 & 2955.5 & $6.96\text{e-}4$ & 98.90\% & 34.6\% & 11.5197 & 2936.2 & $1.52\text{e-}5$ & 99.99\% & 11.5586 & $2.48\text{e-}4$ & $6.62\text{e-}3$ & $7.29\times$ \\
+$X + R(X)$ [mirror]        & 11.5299 & 2957.0 & $0.00\text{e+}0$ & 100.00\% & 34.6\% & 11.5198 & 2936.3 & $0.00\text{e+}0$ & 100.00\% & 11.5586 & $2.67\text{e-}4$ & $6.62\text{e-}3$ & $7.29\times$ \\
+\texttt{XY} (Male, $X+Y$)  & 11.4091 & 2719.5 & $3.32\text{e-}2$ & 60.42\% & 70.4\% & 11.5230 & 2942.8 & $2.56\text{e-}5$ & 99.98\% & 11.5570 & $2.70\text{e-}4$ & $8.58\text{e-}3$ & $5.87\times$ \\
+\texttt{XY} (50/50 $N_{\mathrm{eff}}$) & 11.2401 & 2418.8 & $6.99\text{e-}2$ & 57.67\% & 74.6\% & 11.5293 & 2955.7 & $1.26\text{e-}4$ & 99.84\% & --- & --- & --- & --- \\
+$X + R(Y)$ [flip ctrl]     & 11.4092 & 2719.6 & $3.32\text{e-}2$ & 60.38\% & 70.4\% & 11.5230 & 2942.8 & $1.92\text{e-}5$ & 99.99\% & 11.5569 & $4.11\text{e-}4$ & $8.58\text{e-}3$ & $5.87\times$ \\
+\texttt{YY} ($2Y$, lethal) & 10.6705 & 1629.9 & $1.80\text{e-}1$ & 56.86\% & 75.9\% & 11.5359 & 2969.3 & $4.26\text{e-}4$ & 99.39\% & 11.5550 & $4.44\text{e-}4$ & $1.06\text{e-}2$ & $4.95\times$ \\
+$Y + R(Y)$ [mirror]        & 10.8510 & 1847.1 & $0.00\text{e+}0$ & 100.00\% & 75.9\% & 11.5363 & 2970.2 & $0.00\text{e+}0$ & 100.00\% & 11.5551 & $2.80\text{e-}4$ & $1.06\text{e-}2$ & $4.95\times$ \\
+\texttt{XXY} (Klinefelter) & 11.4798 & 2856.1 & $1.60\text{e-}2$ & 67.36\% & 61.1\% & 11.5215 & 2939.8 & $1.81\text{e-}5$ & 99.99\% & 11.5567 & $2.49\text{e-}4$ & $8.38\text{e-}3$ & $5.96\times$ \\
+\texttt{XXX} (Trisomy X)   & 11.5292 & 2955.5 & $6.96\text{e-}4$ & 98.90\% & 34.6\% & 11.5197 & 2936.2 & $1.52\text{e-}5$ & 99.99\% & 11.5582 & $2.28\text{e-}4$ & $6.47\text{e-}3$ & $7.40\times$ \\
+\texttt{XYY} (Jacobs)      & 11.2866 & 2498.0 & $6.02\text{e-}2$ & 57.99\% & 74.1\% & 11.5252 & 2947.3 & $4.68\text{e-}5$ & 99.95\% & 11.5548 & $4.15\text{e-}4$ & $1.03\text{e-}2$ & $5.03\times$ \\
+\texttt{X0} (Turner)       & 11.5292 & 2955.5 & $6.96\text{e-}4$ & 98.91\% & 34.6\% & 11.5197 & 2936.2 & $1.52\text{e-}5$ & 100.00\% & 11.5589 & $2.70\text{e-}4$ & $6.77\text{e-}3$ & $7.17\times$ \\
+Autosome Ref (22 chr)      & 11.5593 & 3017.8 & $2.95\text{e-}4$ & 99.58\% & 49.5\% & 11.5567 & 3012.4 & $2.34\text{e-}6$ & 100.00\% & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_sex_chr_mirror/fig1_karyotype_and_multilag.png}
+  \caption{Human T2T-CHM13v2.0 sex-chromosome karyotype and multi-lag audit (\texttt{v2.0.8}, Zero-RNG). (A) Effective 6-mer vocabulary ($2^{H_6}$) before and after KI-BIC satellite stripping. (B) PR2-compliant flux share across sex-chromosome combinations. (C) Self-mirror distance $\JSDR(C, R(C))$ across all 25 human chromosomes (\texttt{THM-S3}). (D) 10-lag spectrum illustrating $\bmod\,5$ \texttt{DYZ1}/HSat3 aliasing on whole \texttt{chrY} vs.\ smooth decay in pure euchromatin (\texttt{THM-S8}).}
+  \label{fig:fig1_karyo}
+\end{figure}
+
+\subsection{Complete 25-Chromosome Three-Phase Law, Local Nuclear Phase~III Hinge, and Blind P1--P8 Palindrome Detection}
+Evaluating Theorem~\ref{thm:three_phase} across all $25$ human chromosomes (Table~\ref{tab:human25}, Figure~\ref{fig:fig3_zoom}) reveals a four-order-of-magnitude hierarchy separating biparental nuclear euchromatin from uniparental paternal \texttt{chrY} and maternal \texttt{chrM}:
+\begin{itemize}
+  \item \textbf{Genome-Wide Three-Phase Partition (\texttt{THM-S17}, \texttt{H9}):} In $\pm 200\text{-kb}$ guard-band core euchromatin, $24/24$ nuclear chromosomes sit firmly in \textbf{Phase~I} ($\RTR \in [133.0\times, 4216.6\times]$). On whole chromosomes, $21/22$ autosomes and \texttt{chrX} ($50.81\times$) remain in Phase~I, while paternal \texttt{chrY} drops to $\RTR = 1.20\times$ (\textbf{Phase~II}) and maternal \texttt{chrM} inverts to $\RTR = 0.29\times$ (\textbf{Phase~III}, $\JSDR = 0.3808 > \JSDT = 0.1101\text{ bits}$). Stress-testing all autosomes reveals that whole \texttt{chr16} ($16.5\%$ pericentromeric HSat2, $0$ polarity flips) also crosses into Phase~II ($\RTR = 1.55\times$), whereas \texttt{chr9} ($20.8\%$ HSat3, $64$ polarity flips, peak internal mirror pair $\Delta_{\mathrm{mir}} = +0.8387\text{ bits}$ at $49.25\leftrightarrow 50.25\text{ Mb}$) self-cancels to $\RTR = 161.23\times$ (and \texttt{chr1} shows a $+0.8739\text{-bit}$ internal mirror inversion at $127.25\leftrightarrow 129.75\text{ Mb}$), explained quantitatively by Theorem~\ref{thm:ferro}.
+  \item \textbf{Regional \texttt{chrX} Strata, \texttt{chrY} Domains, and Blind P1--P8 Palindromes (\texttt{THM-S9}, \texttt{S13}):} Along \texttt{chrX} (Table~\ref{tab:xy_domains}), $\RTR$ rises monotonically with evolutionary stratum age from \texttt{PAR1} ($12.7\times$) and young \texttt{S5/S4} ($80.6\times$) through \texttt{S3\_Xp} ($251.1\times$) and \texttt{S2\_Xq\_XIC} ($324.9\times$) to the oldest stratum \texttt{S1\_Xq} ($877.3\times$, $\JSDR = 3.77\times 10^{-5}\text{ bits}$), interrupted only by \texttt{Centromere\_X} ($1.3\times$). Along \texttt{chrY}, the $10.70\text{-Mb}$ ampliconic palindrome region (\texttt{AMP\_palindromes}, $16.50\text{--}27.20\text{ Mb}$) maintains $\JSDR = 2.70\times 10^{-3}\text{ bits}$ ($\RTR = 14.2\times$; $2.07\times 10^{-4}\text{ bits}$ / $174.2\times$ in Guard $\pm 200\text{ kb}$)---$16.9\times$ more mirror-symmetric than the $1.20\text{-Mb}$ tandem \texttt{TSPY} array ($\JSDR = 4.57\times 10^{-2}\text{ bits}$, $\RTR = 1.73\times$), quantifying P1--P8 arm-to-arm gene conversion (\texttt{H8}). Moreover, our $100\text{-kb}$ satellite-masked euchromatin zoom (\texttt{THM-S9}, Figure~\ref{fig:fig3_zoom}A) blindly pinpoints the inverted ampliconic palindrome arms directly from raw DNA at $18.55\leftrightarrow 19.15\text{ Mb}$ ($\Delta_{\mathrm{mir}} = +0.0698\text{ bits}$) and $23.85\leftrightarrow 25.85\text{ Mb}$ ($+0.0692\text{ bits}$).
+  \item \textbf{A Localized Nuclear Phase~III Pocket at the $11.0\text{--}11.5\text{ Mb}$ Inverted Hinge (\texttt{THM-S11}):} At $11.00\text{--}11.50\text{ Mb}$ (\texttt{Hinge\_11Mb}), \texttt{chrY} harbors an inverted HSat3 block dominated by \texttt{TCCATT} ($2.29\%$ vs.\ mirror \texttt{AATGGA} $0.02\%$), \texttt{CATTCC} ($2.14\%$), and \texttt{ATTCCA} ($2.12\%$)---the exact reverse complement of the $34.62\text{-Mb}$ \texttt{Yq12} crystal ($27.50\text{--}62.12\text{ Mb}$), dominated by \texttt{AATGGA} ($3.60\%$ vs.\ \texttt{TCCATT} $0.14\%$), \texttt{ATGGAA} ($3.06\%$), and \texttt{TGGAAT} ($3.01\%$). Crucially, \texttt{Hinge\_11Mb} is the \textbf{only nuclear sub-domain on \texttt{chrX} or \texttt{chrY} to cross into local Phase~III} ($\RTR = 0.90\times < 1$, $\JSDR = 0.2880 > \JSDT = 0.2588\text{ bits}$). Comparing \texttt{Hinge\_11Mb} against \texttt{Yq12} cuts $\mathrm{JSD}(11\text{ Mb}, \text{Yq12}) = 0.51503\text{ bits}$ by $\Delta_{\mathrm{mir}} = +0.21555\text{ bits}$ to $\mathrm{JSD}(11\text{ Mb}, R(\text{Yq12})) = 0.29948\text{ bits}$, with antiparallel chiral dipoles ($\cos\Wpm = -0.7949$, $\cos\Wmm = -0.7722$; Figure~\ref{fig:fig2_xray}).
+  \item \textbf{Pure-Euchromatin \texttt{XDR\_p\_SRY} and Orthogonal \texttt{PAR2} Anomalies (\texttt{THM-U4}):} Within \texttt{chrY}'s euchromatic short arm, the $640\text{-kb}$ \textit{SRY}-harboring \texttt{XDR\_p\_SRY} segment ($2.46\text{--}3.10\text{ Mb}$) has pure euchromatic screen memory ($\Inb = 0.01630\text{ nats}$) yet exhibits an anomalously high mirror divergence $\JSDR = 1.18\times 10^{-2}\text{ bits}$ ($\RTR = 3.11\times$) driven by a sharp $\text{AT-skew} = -0.0646$ ($\mathrm{Pu/Py} = -0.0362$, $\mathrm{Am/Ke} = -0.0448$). At the opposite tip, \texttt{PAR2} ($337\text{ kb}$) aligns at $89.8^\circ$ ($\mathrm{Pu/Py} = +0.0001$, $\mathrm{Am/Ke} = -0.0355$), strictly orthogonal to the adjacent \texttt{Yq12} crystal ($0.8^\circ$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 25-chromosome human Klein $V_4$ three-phase audit (\texttt{THM-S17}), $\pm 200\text{-kb}$ guard-band core euchromatin (\texttt{THM-S12}), orthogonal base skews (\texttt{THM-S15}), and cached RefSeq \texttt{.fna.gz} SHA-256 digests.}
+\label{tab:human25}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrrl@{}}
+\toprule
+\textbf{Chr} & \textbf{RefSeq} & \textbf{Len (Mb)} & \textbf{Sat\%} & \textbf{Whole $\JSDR$} & \textbf{Whole $\RTR$} & \textbf{Phase} & \textbf{Guard $\JSDR$} & \textbf{Guard $\RTR$} & \textbf{Guard Eff6} & \textbf{Pu/Py} & \textbf{Am/Ke} & \textbf{SHA-256} \\
+\midrule
+\texttt{chr1}  & \texttt{NC\_060925.1} & 248.39 &  8.6 & $1.85\text{e-}2$ &   2.93$\times$ & Phase I   & $9.60\text{e-}6$ & 4216.6$\times$ & 3029.9 & $+0.0118$ & $+0.0034$ & \texttt{8a3ea5d60459c30a} \\
+\texttt{chr2}  & \texttt{NC\_060926.1} & 242.70 &  3.5 & $3.06\text{e-}4$ & 120.73$\times$ & Phase I   & $1.26\text{e-}5$ & 2854.1$\times$ & 2973.5 & $-0.0001$ & $-0.0015$ & \texttt{e5115461f12a8f07} \\
+\texttt{chr3}  & \texttt{NC\_060927.1} & 201.11 &  5.7 & $1.24\text{e-}3$ &  29.65$\times$ & Phase I   & $1.29\text{e-}5$ & 2699.8$\times$ & 2930.6 & $+0.0015$ & $+0.0031$ & \texttt{bce9b7ad8f7e259f} \\
+\texttt{chr4}  & \texttt{NC\_060928.1} & 193.57 &  6.3 & $1.55\text{e-}3$ &  22.20$\times$ & Phase I   & $1.10\text{e-}5$ & 2934.6$\times$ & 2854.2 & $-0.0009$ & $-0.0030$ & \texttt{175f67e6738fd62a} \\
+\texttt{chr5}  & \texttt{NC\_060929.1} & 182.05 &  5.5 & $7.79\text{e-}4$ &  46.06$\times$ & Phase I   & $1.12\text{e-}5$ & 3059.6$\times$ & 2921.9 & $-0.0018$ & $-0.0018$ & \texttt{9def70a031523b7c} \\
+\texttt{chr6}  & \texttt{NC\_060930.1} & 172.13 &  4.1 & $6.81\text{e-}4$ &  53.16$\times$ & Phase I   & $1.23\text{e-}5$ & 2827.7$\times$ & 2937.2 & $+0.0002$ & $-0.0011$ & \texttt{ee2ff87ba7ad1176} \\
+\texttt{chr7}  & \texttt{NC\_060931.1} & 160.57 &  7.9 & $1.27\text{e-}3$ &  31.50$\times$ & Phase I   & $2.35\text{e-}5$ & 1540.0$\times$ & 2967.7 & $-0.0013$ & $-0.0015$ & \texttt{11479c9f19a6c50d} \\
+\texttt{chr8}  & \texttt{NC\_060932.1} & 146.26 &  3.6 & $4.85\text{e-}4$ &  74.81$\times$ & Phase I   & $1.49\text{e-}5$ & 2391.7$\times$ & 2976.0 & $+0.0007$ & $-0.0005$ & \texttt{90eba3711e8387a5} \\
+\texttt{chr9}  & \texttt{NC\_060933.1} & 150.62 & 20.8 & $8.05\text{e-}4$ & 161.23$\times$ & Phase I   & $1.70\text{e-}5$ & 2278.3$\times$ & 3027.5 & $+0.0010$ & $-0.0010$ & \texttt{cdc44333a1f22461} \\
+\texttt{chr10} & \texttt{NC\_060934.1} & 134.76 &  4.4 & $1.33\text{e-}3$ &  30.23$\times$ & Phase I   & $1.54\text{e-}5$ & 2552.8$\times$ & 3029.5 & $+0.0006$ & $-0.0016$ & \texttt{26b7fc24134ed693} \\
+\texttt{chr11} & \texttt{NC\_060935.1} & 135.13 &  7.8 & $1.42\text{e-}3$ &  27.71$\times$ & Phase I   & $1.74\text{e-}5$ & 2073.7$\times$ & 3010.9 & $+0.0000$ & $-0.0013$ & \texttt{6bf65fdc888695cb} \\
+\texttt{chr12} & \texttt{NC\_060936.1} & 133.32 &  2.0 & $9.55\text{e-}4$ &  42.01$\times$ & Phase I   & $1.48\text{e-}5$ & 2669.6$\times$ & 3000.0 & $-0.0003$ & $+0.0016$ & \texttt{7fa36f3b4da670c1} \\
+\texttt{chr13} & \texttt{NC\_060937.1} & 113.57 & 21.0 & $1.22\text{e-}2$ &   3.52$\times$ & Phase I   & $2.99\text{e-}5$ & 1058.6$\times$ & 2832.9 & $-0.0047$ & $+0.0097$ & \texttt{364d79e8592be46d} \\
+\texttt{chr14} & \texttt{NC\_060938.1} & 101.16 & 18.4 & $1.93\text{e-}3$ &  20.84$\times$ & Phase I   & $8.51\text{e-}5$ &  410.8$\times$ & 2962.2 & $-0.0015$ & $-0.0023$ & \texttt{f62294de617b9b6f} \\
+\texttt{chr15} & \texttt{NC\_060939.1} &  99.75 & 17.8 & $3.21\text{e-}2$ &   2.04$\times$ & Phase I   & $2.26\text{e-}5$ & 1806.1$\times$ & 3048.8 & $-0.0388$ & $+0.0039$ & \texttt{22a9052ec9df363c} \\
+\texttt{chr16} & \texttt{NC\_060940.1} &  96.33 & 16.5 & $5.96\text{e-}2$ &   1.55$\times$ & Phase II  & $3.89\text{e-}5$ & 1233.7$\times$ & 3111.0 & $-0.0302$ & $-0.0140$ & \texttt{f8de288dc0dd501d} \\
+\texttt{chr17} & \texttt{NC\_060941.1} &  84.28 &  4.6 & $4.30\text{e-}3$ &  12.43$\times$ & Phase I   & $7.29\text{e-}5$ &  708.3$\times$ & 3097.5 & $+0.0004$ & $-0.0026$ & \texttt{186515545f831eea} \\
+\texttt{chr18} & \texttt{NC\_060942.1} &  80.54 &  6.8 & $8.11\text{e-}3$ &   5.21$\times$ & Phase I   & $3.23\text{e-}5$ & 1099.6$\times$ & 2973.0 & $+0.0018$ & $-0.0051$ & \texttt{8e1c9b2a260b4687} \\
+\texttt{chr19} & \texttt{NC\_060943.1} &  61.71 &  7.9 & $1.33\text{e-}2$ &   5.48$\times$ & Phase I   & $7.58\text{e-}5$ &  847.1$\times$ & 3045.0 & $-0.0008$ & $-0.0067$ & \texttt{5987b19c891769f7} \\
+\texttt{chr20} & \texttt{NC\_060944.1} &  66.21 &  7.6 & $5.34\text{e-}3$ &   8.95$\times$ & Phase I   & $1.18\text{e-}4$ &  371.0$\times$ & 3100.2 & $+0.0054$ & $-0.0056$ & \texttt{b7fbc39cdd193444} \\
+\texttt{chr21} & \texttt{NC\_060945.1} &  45.09 & 24.7 & $6.53\text{e-}3$ &   6.42$\times$ & Phase I   & $9.02\text{e-}5$ &  380.1$\times$ & 2969.8 & $-0.0041$ & $+0.0016$ & \texttt{52b6f3e7cf790f10} \\
+\texttt{chr22} & \texttt{NC\_060946.1} &  51.32 & 25.3 & $1.44\text{e-}2$ &   4.70$\times$ & Phase I   & $6.15\text{e-}5$ &  865.6$\times$ & 3101.6 & $+0.0029$ & $+0.0016$ & \texttt{24a582e38613f452} \\
+\texttt{chrX}  & \texttt{NC\_060947.1} & 154.26 &  5.5 & $6.96\text{e-}4$ &  50.81$\times$ & Phase I   & $1.34\text{e-}5$ & 2528.8$\times$ & 2927.3 & $-0.0008$ & $-0.0002$ & \texttt{e30bef40e1fb1837} \\
+\texttt{chrY}  & \texttt{NC\_060948.1} &  62.46 & 58.2 & $1.80\text{e-}1$ &   1.20$\times$ & Phase II  & $2.80\text{e-}4$ &  133.0$\times$ & 2960.5 & $+0.1312$ & $-0.0023$ & \texttt{61a663d6853d5fec} \\
+\texttt{chrM}  & \texttt{NC\_012920.1} & 0.0166 &  0.0 & $3.81\text{e-}1$ &   0.29$\times$ & Phase III & $3.81\text{e-}1$ &    0.3$\times$ & 2460.4 & $-0.1196$ & $+0.2440$ & \texttt{7fc433c011c29450} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem S13: Regional Klein $V_4$ and orthogonal chemical skew anatomy of human \texttt{chrX} evolutionary strata and \texttt{chrY} functional domains (highlighting the local Phase~III hinge \texttt{Hinge\_11Mb}).}
+\label{tab:xy_domains}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr|lrrrrrrr@{}}
+\toprule
+\textbf{\texttt{chrX} Stratum} & \textbf{Mb} & $H_6$ & $\JSDR$ & $\RTR$ & \textbf{PR2\%} & \textbf{Pu/Py} & \textbf{Am/Ke} & \textbf{\texttt{chrY} Domain} & \textbf{Mb} & $H_6$ & $\JSDR$ & $\RTR$ & \textbf{PR2\%} & \textbf{Pu/Py} & \textbf{Am/Ke} \\
+\midrule
+\texttt{PAR1}         &  2.39 & 11.526 & $6.32\text{e-}3$ &  12.7$\times$ & 97.39 & $-0.0012$ & $-0.0022$ & \texttt{PAR1}        &  2.46 & 11.524 & $7.24\text{e-}3$ & 11.1$\times$ & 97.10 & $+0.0012$ & $-0.0020$ \\
+\texttt{S5\_S4}       &  6.10 & 11.526 & $4.66\text{e-}4$ &  80.6$\times$ & 99.70 & $+0.0036$ & $+0.0006$ & \texttt{XDR\_p\_SRY} &  0.64 & 11.433 & $1.18\text{e-}2$ &  3.1$\times$ & 98.21 & $-0.0362$ & $-0.0448$ \\
+\texttt{S3\_Xp}       & 40.50 & 11.536 & $1.49\text{e-}4$ & 251.1$\times$ & 99.96 & $-0.0037$ & $-0.0042$ & \texttt{XTR\_trans}  &  3.30 & 11.421 & $6.60\text{e-}4$ & 48.5$\times$ & 99.83 & $-0.0000$ & $-0.0025$ \\
+\texttt{S2\_Xp}       &  8.50 & 11.548 & $5.80\text{e-}4$ &  66.9$\times$ & 99.49 & $-0.0051$ & $-0.0065$ & \texttt{XDR\_p\_mid} &  2.50 & 11.530 & $1.34\text{e-}3$ & 32.1$\times$ & 99.58 & $-0.0064$ & $-0.0094$ \\
+\texttt{Cen\_X}       &  4.50 & 10.600 & $2.82\text{e-}1$ &   1.3$\times$ & 61.95 & $-0.0094$ & $+0.0367$ & \texttt{TSPY\_tand}  &  1.20 & 11.585 & $4.57\text{e-}2$ &  1.7$\times$ & 73.12 & $-0.0158$ & $-0.0093$ \\
+\texttt{S2\_XIC}      & 14.00 & 11.534 & $1.17\text{e-}4$ & 324.9$\times$ & 100.0 & $+0.0011$ & $+0.0013$ & \texttt{Hinge\_11Mb} &  0.50 & 10.485 & $2.88\text{e-}1$ & \textbf{0.9$\times$} & 50.64 & $-0.2279$ & $+0.0964$ \\
+\texttt{Xq21\_don}    &  6.00 & 11.409 & $5.88\text{e-}4$ &  51.4$\times$ & 99.79 & $+0.0003$ & $-0.0029$ & \texttt{XDR\_q\_anc} &  3.70 & 11.503 & $4.89\text{e-}4$ & 78.7$\times$ & 99.95 & $+0.0019$ & $-0.0018$ \\
+\texttt{S1\_Xq}       & 77.93 & 11.507 & $3.77\text{e-}5$ & 877.3$\times$ & 99.99 & $+0.0009$ & $+0.0003$ & \texttt{AMP\_pal}    & 10.70 & 11.498 & $2.70\text{e-}3$ & 14.2$\times$ & 94.22 & $-0.0018$ & $-0.0011$ \\
+\texttt{PAR2}         &  0.33 & 11.531 & $1.38\text{e-}2$ &   2.9$\times$ & 98.47 & $-0.0033$ & $-0.0293$ & \texttt{Yq12\_crys}  & 34.62 &  9.320 & $4.54\text{e-}1$ &  1.1$\times$ & 55.86 & $+0.2311$ & $-0.0032$ \\
+---                   &   --- &    --- &              --- &           --- &   --- &       --- &       --- & \texttt{PAR2}        &  0.34 & 11.506 & $2.25\text{e-}2$ &  1.7$\times$ & 98.46 & $+0.0001$ & $-0.0355$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_sex_chr_mirror/fig2_internal_self_mirror_xray.png}
+  \caption{Theorem S7: Bit-exact internal self-mirror X-ray ($\Delta_{\mathrm{mir}}(i,j) = \mathrm{JSD}(P_i,P_j) - \mathrm{JSD}(P_i,R(P_j))$ in bits, $500\text{-kb}$ blocks) comparing \texttt{chrX} (left) and \texttt{chrY} (right). Red bands on \texttt{chrY} highlight the $11.0\text{--}11.5\text{ Mb}$ inverted HSat3 hinge (peak $500\text{-kb}$ block $\Delta_{\mathrm{mir}} = +0.405\text{ bits}$ at $11.25\leftrightarrow 27.75\text{ Mb}$; whole-domain $+0.21555\text{ bits}$) opposite the $34.6\text{-Mb}$ \texttt{Yq12} crystal.}
+  \label{fig:fig2_xray}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_sex_chr_mirror/fig3_chrY_zoom_and_V4_orbits.png}
+  \caption{Theorems S9 and S10 across Human T2T-CHM13v2.0. (A) $100\text{-kb}$ pure-euchromatin self-mirror zoom of \texttt{chrY} ($0\text{--}28\text{ Mb}$, satellites masked gray), resolving P1--P8 palindromes ($18.55\leftrightarrow 19.15\text{ Mb}$, $23.85\leftrightarrow 25.85\text{ Mb}$). (B) Complete Klein $V_4$ three-involution spectrum ($\JSDR, \JSDT, \JSDS$) demonstrating the three-phase hierarchy from autosomal/core euchromatin (Phase~I) through paternal \texttt{chrY} (Phase~II) to maternal \texttt{chrM} (Phase~III).}
+  \label{fig:fig3_zoom}
+\end{figure}
+
+% =====================================================================
+\section{Physical Cell and Gamete Budgets, Ontogeny, and \texttt{Yq12} Polymorphism}
+\label{sec:cells}
+% =====================================================================
+
+\subsection{The Gamete Paradox, 1-Cell Zygote Entropy Maximum, Orthogonal Axes, and Pre-ZGA Cleavage Transition (\texttt{THM-S14}, \texttt{S15}, \texttt{S18}, \texttt{U3})}
+When chromosomes are weighted by their true physical copy numbers in living human cells and gametes (Table~\ref{tab:cells}, Figures~\ref{fig:fig4_cells} and~\ref{fig:fig5_scaling}), four physical principles emerge:
+\begin{enumerate}[label=(\roman*),noitemsep,topsep=2pt]
+  \item \textbf{Maternal Oocyte Dominance at Fertilization (\texttt{H5}, \texttt{THM-U3}):} Whereas haploid paternal Y-sperm ($22\text{A}+Y$, $2.963\text{ Gb}$, $0\text{ Mb}$ mtDNA) carries a small whole-cell mirror defect ($\JSDR = 4.44\times 10^{-4}\text{ bits}$, $\RTR = 94.06\times$; strictly strand-invariant $\overline{\mathrm{JSD}}_R = 1.06\times 10^{-2}\text{ bits}$, $\overline{\mathcal{R}}_{T/R} = 4.95\times$), a mature human oocyte ($22\text{A}+X + 200{,}000\,\texttt{chrM} = 3.314\text{ Gb}$ maternal mtDNA out of $6.366\text{ Gb}$ total DNA) is driven deep into inverted Phase~III ($\JSDR = 0.1044\text{ bits}$, $\RTR = 0.39\times$; strictly strand-invariant $\overline{\mathrm{JSD}}_R = 0.2013\text{ bits}$, $\overline{\mathcal{R}}_{T/R} = 0.40\times$), exceeding paternal Y-sperm mirror breaking by \textbf{$235.0\times$} in linear summation and \textbf{$19.0\times$} in the strictly strand-invariant metric. Flipping FASTA polarity $\texttt{chrY}\to R(\texttt{chrY})$ spuriously inflates Y-sperm linear $\JSDR$ by $1.62\times$ ($4.44\times 10^{-4}\to 7.20\times 10^{-4}\text{ bits}$), whereas $\overline{\mathrm{JSD}}_R$ changes by $0.00\times 10^0\text{ bits}$ (Theorem~\ref{thm:cell_budget}, Figure~\ref{fig:fig8_unified}C).
+  \item \textbf{The 1-Cell Zygote 6-mer Entropy Maximum (\texttt{THM-S14}):} Every individual human chromosome has $N_{\mathrm{eff},6} \le 3111$ and adult somatic cells sit at $3018.7$--$3029.9$ effective 6-mers. At fertilization, however, mixing biparental nuclear DNA ($6.11\text{ Gb}$, Phase~I) with $3.314\text{ Gb}$ of chemically divergent maternal \texttt{chrM} (Phase~III, $\mathrm{JSD} \approx 0.188\text{ bits}$) adds strictly positive Jensen--Shannon mixing entropy (Theorem~\ref{thm:cell_budget}), driving the 1-cell zygote to \textbf{$H_6 = 11.6250\text{ bits}$ ($3158.4$ effective 6-mers female; $3156.7$ male)}---the highest effective 6-mer vocabulary of any human cellular state.
+  \item \textbf{Near-Orthogonal Maternal vs.\ Paternal Chemical Skew Axes (\texttt{H6}, \texttt{THM-S15}):} In the orthogonal $(\mathrm{Pu/Py}, \mathrm{Am/Ke})$ plane of Theorem~\ref{thm:skew_axes}, Father's \texttt{Yq12} crystal polarizes almost purely along the Purine--Pyrimidine axis ($\mathrm{Pu/Py} = +0.2311$, $\mathrm{Am/Ke} = -0.0032$, axis angle $0.8^\circ$; whole \texttt{chrY} $1.0^\circ$), whereas Mother's \texttt{chrM} polarizes strongly along the Amino--Keto axis ($\mathrm{Am/Ke} = +0.2440$, $\mathrm{Pu/Py} = -0.1196$, axis angle $63.9^\circ$). By Eq.~\eqref{eq:axis_angle}, the strand-invariant angle between Mother's \texttt{chrM} and Father's \texttt{chrY} is \textbf{$62.9^\circ$} ($63.1^\circ$ vs.\ \texttt{Yq12}; Figure~\ref{fig:fig4_cells}D).
+  \item \textbf{Exact Pre-ZGA Cleavage Phase Transition (\texttt{H10}, \texttt{THM-S18}):} A newly fertilized 1-cell zygote ($200{,}000\,\texttt{chrM}$) begins embryogenesis in maternal Phase~III ($\RTR = 0.67\times$ linear; $\overline{\mathcal{R}}_{T/R} = 0.51\times$ strand-invariant). Because early mammalian blastomeres halve maternal mtDNA per division prior to mitochondrial biogenesis, solving Eq.~\eqref{eq:ontogeny_exact} yields an exact Phase~III $\to$ Phase~I crossing at $N_{\mathrm{mt}}^* = 56{,}748$ copies ($13.33\%$ mtDNA mass threshold, $\sim 3.52$-cell stage at $N_0=200\text{k}$; $2$--$8$ cell window across physiological $N_0\in[10^5, 4\times 10^5]$) for \texttt{44A+XX} and $N_{\mathrm{mt}}^* = 56{,}065$ copies ($13.36\%$, $\sim 3.57$-cell stage) for \texttt{44A+XY} ($139{,}948$ and $139{,}375$ copies under linear matrix sum)---placing the physical symmetry restoration within the early $2\text{--}8$-blastomere cleavage window ($\sim 4$-cell stage for $N_0=200\text{k}$), prior to or coinciding with major human zygotic genome activation (ZGA) at the 8-cell stage (Table~\ref{tab:cells}, Figure~\ref{fig:fig5_scaling}C).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Theorems S14, S18 \& U3: Physical cellular, gametic, and complete embryonic cleavage Klein $V_4$ budgets (Linear Sum vs.\ Strictly Strand-Invariant $\overline{\mathrm{JSD}}_R$, $\overline{\mathcal{R}}_{T/R}$).}
+\label{tab:cells}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Physical Human Cell / Gamete / Cleavage State} & \textbf{\texttt{chrM} Copies (Mb)} & \textbf{Total Gb} & \textbf{Eff6} & $\JSDR^{\mathrm{lin}}$ & $\RTR^{\mathrm{lin}}$ & $\overline{\mathrm{JSD}}_R^{\mathrm{inv}}$ & $\overline{\mathcal{R}}_{T/R}^{\mathrm{inv}}$ & \textbf{PR2-ok} \\
+\midrule
+Father X-Sperm ($22\text{A}+X$, Girl-forming)     & $0$ ($0.0\text{ Mb}$)            & 3.05 & 3016.3 & $2.48\text{e-}4$ & 162.92$\times$ & $6.62\text{e-}3$ & 7.29$\times$ & 99.64\% \\
+Father Y-Sperm ($22\text{A}+Y$, Boy-forming)      & $0$ ($0.0\text{ Mb}$)            & 2.96 & 3008.8 & $4.44\text{e-}4$ &  94.06$\times$ & $1.06\text{e-}2$ & 4.95$\times$ & 99.17\% \\
+Father Y-Sperm* ($22\text{A}+R(Y)$ Flip Ctrl)     & $0$ ($0.0\text{ Mb}$)            & 2.96 & 3008.2 & $7.20\text{e-}4$ &  58.18$\times$ & $1.06\text{e-}2$ & 4.95$\times$ & 98.15\% \\
+Female Somatic ($44\text{A}+XX + 2\text{k}\,M$)   & $2{,}000$ ($33.1\text{ Mb}$)     & 6.14 & 3021.9 & $2.62\text{e-}4$ & 152.73$\times$ & $8.64\text{e-}3$ & 5.63$\times$ & 99.63\% \\
+Male Somatic ($44\text{A}+XY + 2\text{k}\,M$)     & $2{,}000$ ($33.1\text{ Mb}$)     & 6.05 & 3018.7 & $2.82\text{e-}4$ & 143.79$\times$ & $1.06\text{e-}2$ & 4.77$\times$ & 99.64\% \\
+Male Somatic* ($44\text{A}+X+R(Y)+2\text{k}\,M$)  & $2{,}000$ ($33.1\text{ Mb}$)     & 6.05 & 3018.4 & $4.27\text{e-}4$ &  95.25$\times$ & $1.06\text{e-}2$ & 4.77$\times$ & 99.10\% \\
+Female Heart/Brain ($44\text{A}+XX+5\text{k}\,M$) & $5{,}000$ ($82.8\text{ Mb}$)     & 6.19 & 3029.9 & $3.45\text{e-}4$ & 114.24$\times$ & $1.16\text{e-}2$ & 4.22$\times$ & 99.60\% \\
+Male Heart/Brain ($44\text{A}+XY+5\text{k}\,M$)   & $5{,}000$ ($82.8\text{ Mb}$)     & 6.10 & 3026.9 & $3.65\text{e-}4$ & 109.81$\times$ & $1.36\text{e-}2$ & 3.75$\times$ & 99.62\% \\
+\midrule
+Mother Oocyte / Egg ($22\text{A}+X+200\text{k}\,M$) & $200{,}000$ ($3313.8\text{ Mb}$) & 6.37 & 3092.3 & $1.04\text{e-}1$ & 0.39$\times$ & $2.01\text{e-}1$ & \textbf{0.40$\times$} & 67.37\% \\
+1-Cell Female Zygote ($44\text{A}+XX+200\text{k}\,M$) & $200{,}000$ ($3313.8\text{ Mb}$) & 9.42 & \textbf{3158.4} & $5.15\text{e-}2$ & 0.67$\times$ & $1.38\text{e-}1$ & \textbf{0.51$\times$} & 82.00\% \\
+1-Cell Male Zygote ($44\text{A}+XY+200\text{k}\,M$)   & $200{,}000$ ($3313.8\text{ Mb}$) & 9.33 & \textbf{3156.7} & $5.24\text{e-}2$ & 0.66$\times$ & $1.41\text{e-}1$ & \textbf{0.51$\times$} & 82.24\% \\
+2-Cell Cleavage ($44\text{A}+XX+100\text{k}\,M$)      & $100{,}000$ ($1656.9\text{ Mb}$) & 7.77 & --- & $2.10\text{e-}2$ & 1.58$\times$ & $8.64\text{e-}2$ & 0.71$\times$ & --- \\
+4-Cell Cleavage ($44\text{A}+XX+50\text{k}\,M$)       & $50{,}000$ ($828.5\text{ Mb}$)   & 6.94 & --- & $7.34\text{e-}3$ & 4.72$\times$ & $5.13\text{e-}2$ & \textbf{1.09$\times$} & --- \\
+8-Cell Human ZGA ($44\text{A}+XX+25\text{k}\,M$)      & $25{,}000$ ($414.2\text{ Mb}$)   & 6.52 & --- & $2.39\text{e-}3$ & 15.33$\times$ & $3.04\text{e-}2$ & 1.72$\times$ & --- \\
+16-Cell Morula ($44\text{A}+XX+12.5\text{k}\,M$)      & $12{,}500$ ($207.1\text{ Mb}$)   & 6.32 & --- & $8.40\text{e-}4$ & 45.52$\times$ & $1.89\text{e-}2$ & 2.66$\times$ & --- \\
+32-Cell Blastocyst ($44\text{A}+XX+6.25\text{k}\,M$)  & $6{,}250$ ($103.6\text{ Mb}$)    & 6.21 & --- & $4.01\text{e-}4$ & 97.91$\times$ & $1.29\text{e-}2$ & 3.83$\times$ & --- \\
+64-Cell Blastocyst ($44\text{A}+XX+3.125\text{k}\,M$) & $3{,}125$ ($51.8\text{ Mb}$)     & 6.16 & --- & $2.85\text{e-}4$ & 139.75$\times$ & $9.76\text{e-}3$ & 5.00$\times$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_sex_chr_mirror/fig4_guardband_strata_and_cells.png}
+  \caption{Theorems S12--S15: Guard-band core euchromatin, X/Y regional domains, physical cell budgets, and parental chemical axes. (A) Raw KI-BIC euchromatin vs.\ $\pm 200\text{-kb}$ guard-band core $\JSDR$. (B) $\JSDR$ vs.\ $H_6$ across \texttt{chrX} evolutionary strata and \texttt{chrY} functional domains. (C) Physical gamete and somatic cell Klein $V_4$ budgets. (D) Orthogonal $(\mathrm{Pu/Py}, \mathrm{Am/Ke})$ chiral skew plane showing the $62.9^\circ$ angle between Mother \texttt{chrM} and Father \texttt{chrY}.}
+  \label{fig:fig4_cells}
+\end{figure}
+
+\subsection{Boy-vs-Girl Biophysics, Blind $\bmod\,5$ Barometer, and \texttt{Yq12} Pangenome Polymorphism (\texttt{THM-S20}, \texttt{S22})}
+Evaluating exact anhydrous base-pair masses ($617.41\text{ Da}$ per A$\cdot$T pair, $618.39\text{ Da}$ per G$\cdot$C pair) across the complete $46$-chromosome T2T assembly shows that X-bearing (girl-forming) sperm ($3{,}054{,}815{,}472\text{ bp}$, $40.848\%\text{ GC}$, $3.1339\text{ pg}$, $7.3575\times 10^9$ hydrogen bonds) exceeds Y-bearing (boy-forming) sperm ($2{,}963{,}015{,}935\text{ bp}$, $40.819\%\text{ GC}$, $3.0398\text{ pg}$, $7.1355\times 10^9$ H-bonds) by $+91{,}799{,}537\text{ bp}$ ($+3.098\%$, $+0.0942\text{ pg}$ dsDNA). Across the natural human male \texttt{chrY} length polymorphism range ($45.1\text{ Mb}$ Short-Y to $85.0\text{ Mb}$ Long-Y~\cite{Hallast2023}; Table~\ref{tab:yq12}), \texttt{chrY} stays robustly locked in Phase~II ($\RTR = 1.33\times$ to $1.15\times$), while only complete \texttt{Yq12} deletion ($27.8\text{ Mb}$) transitions into Phase~I ($\RTR = 8.05\times$).
+
+Furthermore, exploiting $\bmod\,5$ tandem aliasing on \texttt{DYZ1}/HSat3 (Theorem~\ref{thm:scanners}, \texttt{THM-S20}), the strand-invariant directional arrow ratio $\|\Wmp(11)\|^2_{\mathrm{unb}} / \|\Wmp(10)\|^2_{\mathrm{unb}}$ serves as a blind Zero-RNG sex barometer: it rises from $1.750\times$ in X-sperm and diploid \texttt{44A+XX} females to \textbf{$2.333\times$} in Y-sperm ($+33.3\%$) and \textbf{$2.018\times$} in diploid \texttt{44A+XY} males ($+15.3\%$). By contrast, the chiral ratio $\|\Wmm(11)\|^2 / \|\Wmm(10)\|^2$ is destructively cancelled in diploid males ($0.976\times$ vs.\ female $1.241\times$) specifically because of the antiparallel \texttt{chr15}--\texttt{chrY} orientation in the canonical $p\!\to\!q$ assembly ($\cos\Wmm = -0.9803$, $\mathrm{Pu/Py}=-0.0388$ on \texttt{chr15} and $-0.0302$ on \texttt{chr16}), illustrating why the strictly strand-invariant $\Wmp$ ratio is required for a blind sex barometer.
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem S22: Phase II stability and sperm DNA mass excess across natural human male \texttt{Yq12} length polymorphism ($28\text{--}85\text{ Mb}$).}
+\label{tab:yq12}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Human Male \texttt{chrY} Variant} & \textbf{\texttt{Yq12} Scale} & \textbf{\texttt{chrY} Mb} & \textbf{$H_6$ (Eff6)} & \textbf{\texttt{chrY} $\JSDR$} & \textbf{\texttt{chrY} $\RTR$} & \textbf{Sperm $X>Y$ \%} & \textbf{Sperm $X-Y$ pg} \\
+\midrule
+\texttt{Yq12}-Deleted Fertile Male ($\sim 27.8\text{ Mb}$) & $0.00\times$ & 27.8 & 11.5222 (2941) & $5.43\text{e-}3$ & \textbf{8.05$\times$} & $+4.317\%$ & $+0.1297$ \\
+Short-Y Human Male (T2T $45.2\text{ Mb}$)               & $0.50\times$ & 45.1 & 11.0252 (2084) & $1.11\text{e-}1$ & \textbf{1.33$\times$} & $+3.704\%$ & $+0.1119$ \\
+HG002 Reference Male (T2T $62.5\text{ Mb}$)             & $1.00\times$ & 62.5 & 10.6705 (1630) & $1.80\text{e-}1$ & \textbf{1.20$\times$} & $+3.098\%$ & $+0.0942$ \\
+Long-Y Human Male (T2T $84.9\text{ Mb}$)                & $1.65\times$ & 85.0 & 10.3825 (1335) & $2.36\text{e-}1$ & \textbf{1.15$\times$} & $+2.321\%$ & $+0.0711$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_sex_chr_mirror/fig5_full24_scaling_and_ontogeny.png}
+  \caption{Theorems S17--S21 across all 25 human chromosomes. (A) Whole-chromosome vs.\ Guard $\pm 200\text{-kb}$ Klein phase ratio $\RTR$. (B) Universal finite-size scaling $\JSDR \propto L_{\mathrm{eu}}^{-1.264}$ ($R^2 = 0.77$) vs.\ exact overlapping i.i.d.\ floor ($1.44\times 10^{-3}/L_{\mathrm{Mb}}$) and surgical \texttt{chrY} ($-\texttt{TSPY}$) ablation ($0.88\times$). (C) Exact ontogenetic phase transition curve $\RTR(N_{\mathrm{mt}})$ from 1-cell zygote through pre-ZGA cleavage to 64-cell blastocyst, contrasting linear matrix summation ($N_{\mathrm{mt}}^* = 139{,}948$) with the strand-invariant ratio $\overline{\mathcal{R}}_{T/R}$ ($N_{\mathrm{mt}}^* = 56{,}748$). (D) GC-controlled 6-mer redundancy $R_6 = 6H_1 - H_6$ across all 24 nuclear chromosomes, showing \texttt{chrX} at rank $\#20/24$ and resolving the raw-$H_6$ GC confounder (\texttt{H11}).}
+  \label{fig:fig5_scaling}
+\end{figure}
+
+% =====================================================================
+\section{Cross-Kingdom Evolutionary Audit and Unified Pan-Kingdom Laws}
+\label{sec:comparative}
+% =====================================================================
+
+\subsection{Cross-Kingdom Sex Systems: Great Apes, Inverted-\texttt{ZW} Birds, and 1-Sex Genomes (\texttt{THM-C1}--\texttt{C6})}
+Extending our audit across $27$ chromosomes in six landmark metazoan assemblies (Table~\ref{tab:comp27}, Figures~\ref{fig:fig_comp1} and~\ref{fig:fig_comp2}) tests whether the human Three-Phase Law is an evolutionary universal or a mammalian quirk:
+\begin{enumerate}[label=(\roman*),noitemsep,topsep=2pt]
+  \item \textbf{Universal Phase~III Mitochondrial Inversion and Vertebrate-vs-Invertebrate Skew Flip (\texttt{C1}, \texttt{C5}):} All $6/6$ animal mitochondrial genomes sit deep in Phase~III ($\RTR < 1$): Human ($0.29\times$), Chimp ($0.30\times$), Gorilla ($0.31\times$), Chicken ($0.28\times$), \textit{C.~elegans} ($0.42\times$), and bdelloid rotifer \textit{Philodina citrina} ($0.34\times$). Remarkably, all $4/4$ vertebrates (spanning $310\text{ Myr}$) lock onto an invariant chemical vector ($\mathrm{Pu/Py} \in [-0.1248, -0.1192]$, $\mathrm{Am/Ke} \in [+0.2330, +0.2541]$, axis angle \textbf{$62.9^\circ$--$63.9^\circ$}, GC-skew $\approx -0.41$). Whereas raw coordinate signs in Table~\ref{tab:comp27} depend on RefSeq L- vs.\ H-strand FASTA conventions, the strictly strand-invariant observables of Theorem~\ref{thm:u5_invariants} reveal a genuine $600\text{-Myr}$ evolutionary transition: all $6/6$ species obey $\Delta_{AT}\Delta_{GC} < 0$ (keeping both ultra-AT-rich protostomes, $22.3\%\text{--}23.8\%\text{ GC}$, locked in the \texttt{Am/Ke}-dominated sector at $69.2^\circ\text{--}71.9^\circ$ and in Phase~III), while $\Qchiral = \Delta_{AT}^2 - \Delta_{GC}^2$ flips sign from negative in all $4/4$ vertebrates (GC-skew dominated) to positive in both protostomes (AT-skew dominated; Table~\ref{tab:u5_laws}).
+  \item \textbf{$171\times\text{--}296\times$ Satellite Divergence Amplification and Autosomal Phase~II in Great Apes (\texttt{C2B}, \texttt{C3}, \texttt{C4}):} Between Human and Chimp, pure Guard euchromatin diverges $44\times$ faster on \texttt{chrY} ($8.91\times 10^{-4}\text{ bits}$) than on \texttt{chrX} ($2.03\times 10^{-5}\text{ bits}$, confirming male-driven evolution), yet whole-chromosome \texttt{chrY} divergence explodes by \textbf{$171.0\times$} to $0.15237\text{ bits}$ (and Chimp vs.\ Gorilla \texttt{chrY} explodes \textbf{$295.7\times$}, from $4.07\times 10^{-4}$ Guard to $0.12031\text{ bits}$ whole) due to species-specific satellite turnover. Furthermore, Chimp \texttt{chr22} ($51.35\text{ Mb}$, $29.4\%$ sat) crosses into Phase~II ($\RTR = 1.91\times$) alongside Human \texttt{chr16} ($1.55\times$), while Gorilla \texttt{chrY} ($67.41\text{ Mb}$, $68.1\%$ sat) exhibits the sharpest internal mirror contrast in the entire 6-species study ($\Delta_{\mathrm{mir}} = +0.9314\text{ bits}$ at $37.25\leftrightarrow 49.75\text{ Mb}$, Figure~\ref{fig:fig_comp2}), generating $85.4\%$ antiferromagnetic cancellation that keeps it in Phase~I ($3.95\times$).
+  \item \textbf{Sex-Inversion Flip Test and High-Vocabulary Paradox in \texttt{ZW} Birds (\texttt{C3}, \texttt{C5}):} In \textit{Gallus gallus} (\texttt{GRCg7b}), where females are heterogametic \texttt{ZW} and males are homogametic \texttt{ZZ}, the uniparental mirror-breaking law flips cleanly from father to mother: maternal \texttt{chrW} ($9.11\text{ Mb}$, $33.7\%$ satellite) breaks mirror symmetry \textbf{$157.2\times$} more strongly ($\JSDR = 8.35\times 10^{-3}\text{ bits}$, $\RTR = 4.51\times$) than male \texttt{chrZ} ($86.04\text{ Mb}$, $\JSDR = 5.31\times 10^{-5}\text{ bits}$, $\RTR = 687.3\times$). Unlike AT-rich mammalian \texttt{chrY} ($1629.9$ effective 6-mers), balanced-GC ($46.45\%$) Chicken \texttt{chrW} achieves the \textbf{highest 6-mer vocabulary across all $27$ comparative chromosomes} ($H_6 = 11.7051\text{ bits}$, $3338.8$ effective 6-mers whole; $3373.5$ Guard), while its tiny net skew norm ($0.0055$, axis $49.2^\circ$) yields a smaller unoriented angle vs.\ Chicken \texttt{chrM} ($14.7^\circ$) than in great apes ($56.3^\circ$--$65.3^\circ$).
+  \item \textbf{1-Sex Hermaphrodites vs.\ $40\text{-Myr}$ Obligate Asexuals (\texttt{C4}, \texttt{C6}, \texttt{C7}):} Both self-fertilizing \texttt{XX} \textit{Caenorhabditis elegans} (\texttt{WBcel235}, undergoing meiosis without a \texttt{chrY}; nuclear $\JSDR = 1.31\times 10^{-4}\text{ bits}$, $\RTR = 234.5\times$) and the obligate asexual bdelloid rotifer \textit{Adineta vaga} (\texttt{GCA\_021613535.1}, all $6$ chromosomes, $100.82\text{ Mb}$, $>40\text{ Myr}$ without males~\cite{Flot2013}; nuclear $\JSDR = 2.47\times 10^{-5}\text{ bits}$, $\RTR = 741.3\times$ whole and $762.6\times$ Guard) preserve deep Phase~I mirror symmetry alongside Phase~III mtDNA. Strikingly, even though KI-BIC flags $54.5\%$ of holocentric \textit{C.~elegans} \texttt{chrI} as repetitive arms, whole \texttt{chrI} stays deep in Phase~I ($200.94\times$) and its $4.25\text{-Mb}$ Guard core reaches $\Kmir = 1.52\times 10^{-3}\text{ Mb}\cdot\text{bits} = \mathbf{1.05\times}$ the exact overlapping i.i.d.\ floor.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem C1: Complete 27-chromosome cross-kingdom Klein $V_4$ three-phase atlas across six metazoan lineages (\texttt{v2.0.8}, Zero-RNG).}
+\label{tab:comp27}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllrrrrrrrrr@{}}
+\toprule
+\textbf{Species} & \textbf{System} & \textbf{Role} & \textbf{Chr (Acc)} & \textbf{Len (Mb)} & \textbf{Sat\%} & \textbf{Whole $\JSDR$} & \textbf{Whole $\RTR$} & \textbf{Phase} & \textbf{Guard $\JSDR$} & \textbf{Guard $\RTR$} & \textbf{Pu/Py} & \textbf{Am/Ke} \\
+\midrule
+\textit{H. sapiens} & \texttt{XY\_Mammal} & autosome & \texttt{chr8} (\texttt{NC\_060932.1}) & 146.26 &  3.6 & $4.85\text{e-}4$ &  74.81$\times$ & Phase I   & $1.49\text{e-}5$ & 2391.7$\times$ & $+0.0007$ & $-0.0005$ \\
+\textit{H. sapiens} & \texttt{XY\_Mammal} & auto\_Zhom & \texttt{chr9} (\texttt{NC\_060933.1}) & 150.62 & 20.8 & $8.05\text{e-}4$ & 161.23$\times$ & Phase I   & $1.70\text{e-}5$ & 2278.3$\times$ & $+0.0010$ & $-0.0010$ \\
+\textit{H. sapiens} & \texttt{XY\_Mammal} & homogam. & \texttt{chrX} (\texttt{NC\_060947.1}) & 154.26 &  5.5 & $6.96\text{e-}4$ &  50.81$\times$ & Phase I   & $1.34\text{e-}5$ & 2528.8$\times$ & $-0.0008$ & $-0.0002$ \\
+\textit{H. sapiens} & \texttt{XY\_Mammal} & heterogam. & \texttt{chrY} (\texttt{NC\_060948.1}) &  62.46 & 58.2 & $1.80\text{e-}1$ &   1.20$\times$ & Phase II  & $2.80\text{e-}4$ &  133.0$\times$ & $+0.1312$ & $-0.0023$ \\
+\textit{H. sapiens} & \texttt{XY\_Mammal} & mito & \texttt{chrM} (\texttt{NC\_012920.1}) & 0.0166 &  0.0 & $3.81\text{e-}1$ &   0.29$\times$ & Phase III & $3.81\text{e-}1$ &    0.3$\times$ & $-0.1196$ & $+0.2440$ \\
+\midrule
+\textit{P. troglodytes} & \texttt{XY\_Ape} & autosome & \texttt{chr22} (\texttt{NC\_072420.2}) &  51.35 & 29.4 & $3.90\text{e-}2$ &   1.91$\times$ & Phase II  & $1.00\text{e-}4$ &  355.4$\times$ & $-0.0093$ & $-0.0058$ \\
+\textit{P. troglodytes} & \texttt{XY\_Ape} & homogam. & \texttt{chrX} (\texttt{NC\_072421.2}) & 153.90 &  4.0 & $4.26\text{e-}4$ &  82.61$\times$ & Phase I   & $1.50\text{e-}5$ & 2296.8$\times$ & $-0.0008$ & $-0.0001$ \\
+\textit{P. troglodytes} & \texttt{XY\_Ape} & heterogam. & \texttt{chrY} (\texttt{NC\_072422.2}) &  36.45 & 39.6 & $5.09\text{e-}2$ &   1.96$\times$ & Phase II  & $1.21\text{e-}4$ &  295.2$\times$ & $-0.0507$ & $+0.0063$ \\
+\textit{P. troglodytes} & \texttt{XY\_Ape} & mito & \texttt{chrM} (\texttt{NC\_001643.1}) & 0.0166 &  0.0 & $3.82\text{e-}1$ &   0.30$\times$ & Phase III & $3.82\text{e-}1$ &    0.3$\times$ & $-0.1196$ & $+0.2387$ \\
+\midrule
+\textit{G. gorilla} & \texttt{XY\_Ape} & autosome & \texttt{chr21} (\texttt{NC\_073245.2}) &  84.44 & 28.6 & $1.04\text{e-}2$ &  10.89$\times$ & Phase I   & $1.41\text{e-}4$ &  309.7$\times$ & $-0.0028$ & $-0.0020$ \\
+\textit{G. gorilla} & \texttt{XY\_Ape} & homogam. & \texttt{chrX} (\texttt{NC\_073247.2}) & 177.56 & 28.1 & $1.45\text{e-}3$ &  41.50$\times$ & Phase I   & $1.75\text{e-}5$ & 1829.3$\times$ & $-0.0003$ & $-0.0026$ \\
+\textit{G. gorilla} & \texttt{XY\_Ape} & heterogam. & \texttt{chrY} (\texttt{NC\_073248.2}) &  67.41 & 68.1 & $6.22\text{e-}2$ &   3.95$\times$ & Phase I   & $1.37\text{e-}4$ &  267.1$\times$ & $+0.0216$ & $+0.0275$ \\
+\textit{G. gorilla} & \texttt{XY\_Ape} & mito & \texttt{chrM} (\texttt{NC\_011120.1}) & 0.0164 &  0.0 & $3.62\text{e-}1$ &   0.31$\times$ & Phase III & $3.62\text{e-}1$ &    0.3$\times$ & $-0.1192$ & $+0.2330$ \\
+\midrule
+\textit{G. gallus} & \texttt{ZW\_Bird} & autosome & \texttt{chr3} (\texttt{NC\_052534.1}) & 110.64 &  0.8 & $1.29\text{e-}4$ & 279.78$\times$ & Phase I   & $6.84\text{e-}5$ &  529.0$\times$ & $-0.0008$ & $-0.0036$ \\
+\textit{G. gallus} & \texttt{ZW\_Bird} & homogam. & \texttt{chrZ} (\texttt{NC\_052572.1}) &  86.04 &  1.2 & $5.31\text{e-}5$ & 687.29$\times$ & Phase I   & $3.03\text{e-}5$ & 1211.8$\times$ & $+0.0013$ & $+0.0011$ \\
+\textit{G. gallus} & \texttt{ZW\_Bird} & heterogam. & \texttt{chrW} (\texttt{NC\_052571.1}) &   9.11 & 33.7 & $8.35\text{e-}3$ &   4.51$\times$ & Phase I   & $6.59\text{e-}4$ &   42.5$\times$ & $+0.0036$ & $-0.0042$ \\
+\textit{G. gallus} & \texttt{ZW\_Bird} & mito & \texttt{chrM} (\texttt{NC\_053523.1}) & 0.0168 &  0.0 & $4.00\text{e-}1$ &   0.28$\times$ & Phase III & $4.00\text{e-}1$ &    0.3$\times$ & $-0.1248$ & $+0.2541$ \\
+\midrule
+\textit{C. elegans} & \texttt{1Sex\_Meio} & autosome & \texttt{chrI} (\texttt{NC\_003279.8}) &  15.07 & 54.5 & $2.03\text{e-}4$ & 200.94$\times$ & Phase I   & $3.57\text{e-}4$ &   75.0$\times$ & $-0.0011$ & $-0.0006$ \\
+\textit{C. elegans} & \texttt{1Sex\_Meio} & homogam. & \texttt{chrX} (\texttt{NC\_003284.9}) &  17.72 &  7.9 & $3.09\text{e-}4$ &  81.85$\times$ & Phase I   & $1.76\text{e-}4$ &  139.6$\times$ & $+0.0006$ & $+0.0008$ \\
+\textit{C. elegans} & \texttt{1Sex\_Meio} & mito & \texttt{chrM} (\texttt{NC\_001328.1}) & 0.0138 &  0.0 & $2.77\text{e-}1$ &   0.42$\times$ & Phase III & $2.77\text{e-}1$ &    0.4$\times$ & $-0.0735$ & $-0.1939$ \\
+\midrule
+\textit{A. vaga} & \texttt{1Sex\_Asex} & asexual & \texttt{chr1..6} (\texttt{CP075492--97}) & 100.82 & 0.0 & $2.47\text{e-}5$ & 741.26$\times$ & Phase I & $2.41\text{e-}5$ & 762.6$\times$ & $+0.0001$ & $+0.0002$ \\
+\textit{P. citrina} & \texttt{1Sex\_Asex} & mito & \texttt{chrM} (\texttt{FR856884.1}) & 0.0140 & 0.0 & $3.02\text{e-}1$ &   0.34$\times$ & Phase III & $3.02\text{e-}1$ &    0.3$\times$ & $-0.0738$ & $-0.2256$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_comparative_sex_mirror/fig_comp1_cross_species_phases.png}
+  \caption{Cross-kingdom Klein $V_4$ mirror and three-phase audit across six metazoan species (\texttt{v2.0.8}, Zero-RNG; bdelloid rotifer mtDNA representative \textit{Philodina citrina}, \texttt{FR856884.1}, labeled \texttt{Pcit\_chrM}/\texttt{P.citrina\_chrM}). (A) Klein phase ratio $\RTR = \JSDT/\JSDR$ across all 27 chromosomes. (B) Pan-kingdom $(\mathrm{Pu/Py}, \mathrm{Am/Ke})$ chiral skew plane highlighting the $310\text{-Myr}$ vertebrate mtDNA cluster vs.\ protostome mtDNA (RefSeq H-strand sign; strand-invariant $\Qchiral$ flip in Table~\ref{tab:u5_laws}). (C) Strand-invariant blind $1\text{-Mb}$ \texttt{XTR} transposition scanner $\min(\mathrm{JSD}_{\mathrm{dir}}, \mathrm{JSD}_{\mathrm{mir}})$ against Human \texttt{chrX(Xq21)}, showing a sharp needle drop exclusively in Human \texttt{chrY} at $3\text{--}6\text{ Mb}$. (D) $(\JSDR, \JSDT)$ three-phase diagram.}
+  \label{fig:fig_comp1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_comparative_sex_mirror/fig_comp2_xray_spotlight.png}
+  \caption{Bit-exact internal self-mirror X-ray ($\Delta_{\mathrm{mir}}$ in bits) across four evolutionary landmarks: Chimpanzee T2T \texttt{chrY} ($36.4\text{ Mb}$, lacking human \texttt{Yq12}), Gorilla T2T \texttt{chrY} ($67.4\text{ Mb}$, antiferromagnetic repeat blocks peaking at $\Delta_{\mathrm{mir}} = +0.931\text{ bits}$), Chicken \texttt{GRCg7b} maternal \texttt{chrW} ($9.11\text{ Mb}$), and $40\text{-Myr}$ obligate asexual \textit{Adineta vaga} \texttt{chr1} ($18.15\text{ Mb}$).}
+  \label{fig:fig_comp2}
+\end{figure}
+
+\subsection{Unified Pan-Kingdom Laws (\texttt{THM-U1}--\texttt{THM-U5})}
+Synthesizing all $25$ human chromosomes and $27$ cross-kingdom chromosomes yields five unifying laws (Tables~\ref{tab:unified_u} and~\ref{tab:u5_laws}, Figure~\ref{fig:fig8_unified}):
+\begin{enumerate}[label=(\arabic*),noitemsep,topsep=2pt]
+  \item \textbf{Pan-Kingdom Universal $1/L$ Law and Surgical \texttt{TSPY} Ablation (\texttt{THM-U1}, \texttt{THM-S21}):} Across all $41$ real individual pure-euchromatin chromosomes spanning $6$ species ($2.80\text{ Mb}$ Chicken \texttt{chrW} to $222.80\text{ Mb}$ Human \texttt{chr1}, zero double-counting), $\JSDR$ obeys
+  \begin{equation}
+    \JSDR(L_{\mathrm{eu}}) \propto L_{\mathrm{eu}}^{-0.976} \qquad (R^2 = 0.8452;\quad \alpha = 0.959,\; R^2 = 0.8553\text{ excl.\ Human }\texttt{chrY}),
+  \end{equation}
+  establishing a universal pan-kingdom mirror constant $\Kmir = L_{\mathrm{eu}}\JSDR = 2.27\times 10^{-3}\text{ Mb}\cdot\text{bits}$ ($1.57\times$ above the exact GC-independent overlapping i.i.d.\ floor $K_{\mathrm{iid,overlap}} = 1.443\times 10^{-3}\text{ Mb}\cdot\text{bits}$ of Theorem~\ref{thm:iid_floor}; range $1.52\times 10^{-3}$ in \textit{C.~elegans} \texttt{chrI} to $8.25\times 10^{-3}$ in Gorilla \texttt{chr21}). Notably, even \emph{before} \texttt{TSPY} ablation, Human \texttt{chrY} Guard $\pm 200\text{ kb}$ ($\Kmir = 6.77\times 10^{-3}$, $4.69\times$ floor) sits \emph{below} Human \texttt{chr20} ($7.02\times 10^{-3}$, $4.86\times$), Chicken \texttt{chr3} ($7.31\times 10^{-3}$, $5.07\times$), and Gorilla \texttt{chr21} ($8.25\times 10^{-3}$, $5.71\times$). Within the $22$ human autosomes alone ($\alpha = 1.264$, $R^2 = 0.7688$), Human \texttt{chrY} sits at $1.81\times$ above the autosomal trend, and surgically ablating its $1.20\text{-Mb}$ \texttt{TSPY} tandem array ($23.00\text{ Mb}$, $\JSDR = 1.45\times 10^{-4}\text{ bits}$, $\RTR = 257.6\times$, $\Kmir = 3.35\times 10^{-3}$) drops \texttt{chrY} to \textbf{$0.88\times$} of the scaling curve---cleaner than Human \texttt{chr19} ($4.25\times 10^{-3}$), \texttt{chr14} ($5.78\times 10^{-3}$), \texttt{chr17} ($5.82\times 10^{-3}$), and \texttt{chr20} ($7.02\times 10^{-3}$).
+  \item \textbf{Chiral Ferromagnetism vs.\ Antiferromagnetic Self-Cancellation (\texttt{THM-U2}):} Evaluating the strict Jensen coherence index $\Phiferro$ of Theorem~\ref{thm:ferro} across $1\text{-Mb}$ bins resolves the Great Ape \texttt{chrY} paradox: Human \texttt{chrY} ($62$ bins) is strongly ferromagnetic ($\Phiferro = 0.601$, $39.9\%$ cancellation, Phase~II $\RTR = 1.20\times$), Chimp \texttt{chrY} ($36$ bins) is semi-ferromagnetic ($\Phiferro = 0.337$, $66.3\%$ cancellation, Phase~II $\RTR = 1.96\times$), and Gorilla \texttt{chrY} ($67$ bins) is antiferromagnetically self-canceling ($\Phiferro = 0.146$, $85.4\%$ cancellation, Phase~I $\RTR = 3.95\times$). Identically across human satellite-rich chromosomes using the exact $100\text{-kb}$ strict-Jensen satellite index $\Phisat$ (Theorem~\ref{thm:ferro}), Phase~II entry requires \emph{both} high satellite mass and high ferromagnetic coherence: un-flipped \texttt{chr16} ($16.5\%$ sat, $0$ flips, $\Phisat = 0.776$, $1\text{-Mb }\Phiferro = 0.476$) and \texttt{chrY} ($58.2\%$ sat, $5$ flips, $\Phisat = 0.667$, $\Phiferro = 0.601$) cross into Phase~II ($1.55\times$ and $1.20\times$), whereas moderately flipped \texttt{chr15} ($17.8\%$ sat, $4$ flips, $\Phisat = 0.527$, $\RTR = 2.04\times$) and \texttt{chr1} ($8.6\%$ sat, $3$ flips, $\Phisat = 0.516$, $\RTR = 2.93\times$) sit near the Phase~I/II boundary, low-satellite \texttt{chr12}/\texttt{chr17}/\texttt{chr18}/\texttt{chr19} ($2.0\text{--}7.9\%$ sat, $\Phisat = 0.882\text{--}0.971$) remain in Phase~I ($5.21\text{--}42.01\times$), and heavily flipped \texttt{chr9} ($20.8\%$ sat, $64$ flips, $\Phisat = 0.062$, $93.8\%$ cancellation) self-cancels to $\RTR = 161.23\times$.
+  \item \textbf{6-mer Amelioration Clock ($3\text{--}4\text{ Myr}$ vs.\ $310\text{ Myr}$) and Blind \texttt{XTR} Scanner (\texttt{THM-U4}, \texttt{THM-C2}):} Applying the strand-invariant $1\text{-Mb}$ scanner $\mathrm{JSD}_{\mathrm{either}}$ of Theorem~\ref{thm:scanners} against donor \texttt{chrX(Xq21)} detects a needle-sharp match exclusively on Human \texttt{chrY} at $3\text{--}6\text{ Mb}$ ($\min\mathrm{JSD} = 0.00108\text{ bits}$, sharpness $350.4\times$) versus Chimp \texttt{chrY} ($0.00441\text{ bits}$, $4.1\times$ higher) and Gorilla \texttt{chrY} ($0.00413\text{ bits}$, $3.8\times$ higher). At $3\text{--}4\text{ Myr}$ post-transposition, Human \texttt{Y\_XTR} remains \textbf{$12.8\times$ closer} to its donor \texttt{chrX(Xq21)} ($0.00044\text{ bits}$) than to neighboring \texttt{chrY(XDR\_q)} ($0.00560\text{ bits}$); by contrast, over $310\text{ Myr}$ of sauropsid--synapsid divergence, Chicken \texttt{chrZ} has completely ameliorated to its host genome, standing \textbf{$12.5\times$ closer} to Chicken \texttt{chr3} ($0.00087\text{ bits}$) than to its ancestral homolog Human \texttt{chr9} ($0.01087\text{ bits}$).
+  \item \textbf{Phase~II Synergy $\PsiS$, Arm Compensation, $600\text{-Myr}$ mtDNA Invariants, and $\JSDT$ Ladder (\texttt{THM-U5}):} Evaluating Theorem~\ref{thm:u5_invariants} across all $47$ unique audited chromosomes (Table~\ref{tab:u5_laws}) establishes four additional pan-kingdom regularities: (a)~the synergy order parameter $\PsiS$ peaks cleanly in all four Phase~II chromosomes (\texttt{Human chrY} $+15.32\%$, \texttt{Human chr16} $+9.67\%$, \texttt{Chimp chr22} $+7.50\%$, \texttt{Chimp chrY} $+6.70\%$) versus $<0.2\%$ in Guard euchromatin; (b)~all $6/6$ metazoan mtDNAs obey $\Delta_{AT}\Delta_{GC} < 0$ ($-0.01224$ to $-0.00804$), while $\Qchiral = \Delta_{AT}^2 - \Delta_{GC}^2$ partitions vertebrates ($\Qchiral \in [-0.0317, -0.0278]$) from protostomes ($[+0.0143, +0.0166]$) without any strand convention; (c)~within human pure euchromatin, left-half vs.\ right-half chiral alignment $\cos\Wpm$ correlates strongly with $\Kmir$ excess over the overlapping i.i.d.\ floor ($r = +0.540$ across $24$ nuclear chromosomes; $r = +0.643$ across $23$ excl.\ \texttt{TSPY}-driven \texttt{chrY}), with co-aligned arms (\texttt{chr20} $+0.7657 \to 4.86\times$, \texttt{chr14} $+0.5588 \to 4.00\times$) amplifying $\Kmir$ while antiparallel arms (\texttt{chr15} $-0.6318 \to 1.20\times$, \texttt{chrX} $-0.4856 \to 1.28\times$, \texttt{chr10} $-0.7155 \to 1.33\times$) self-cancel toward the i.i.d.\ floor; and (d)~Guard $\JSDT$ and GC-controlled redundancy $R_6 = 6H_1 - H_6$ rise monotonically across $600\text{ Myr}$ from \textit{A.~vaga} ($0.0173\text{--}0.0198\text{ bits}$, $R_6 = 0.134\text{--}0.163$) and \textit{C.~elegans} ($0.0246\text{--}0.0268$, $0.171\text{--}0.188$) through balanced amniote euchromatin ($0.0320\text{--}0.0388$) to GC-rich \texttt{Human chr19} ($0.06418\text{ bits}$, $R_6 = 0.4240$). Finally, on \texttt{Avaga\_chr1} ($n_{\mathrm{sat}} = 0$), the $46{,}847\text{-bp}$ terminal remainder ($L \bmod 50\text{ kb} = 0.26\%$ of the chromosome) drives $16.48\%$ of total $\JSDR$ ($1.99\times 10^{-4}\to 1.67\times 10^{-4}\text{ bits}$), pinpointing a compact, polarized terminal chiral tract.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Theorems U1--U2: Pan-kingdom universal $1/L$ mirror constant $\Kmir = L_{\mathrm{eu}}\JSDR$ (representatives from $41$ real chromosomes + $2$ starred reference markers) and exact strict-Jensen chiral coherence ($1\text{-Mb}$ $\Phiferro$ for Great Ape \texttt{chrY} and exact $100\text{-kb}$ $\Phisat$ for Human satellites; \texttt{v2.0.8}).}
+\label{tab:unified_u}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr|lrrrrr@{}}
+\toprule
+\textbf{Chromosome (\texttt{THM-U1})} & $L_{\mathrm{eu}}$ & $\JSDR$ & $\Kmir$ & \textbf{/ Floor} & \textbf{Carrier (\texttt{THM-U2})} & \textbf{Strict-Jensen Scope} & $\JSDR^{\mathrm{sum}}$ & \textbf{W-Mean} & $\Phi$ & $\RTR$ \\
+\midrule
+Human \texttt{chr1}       & 222.80 & $9.60\text{e-}6$ & $2.14\text{e-}3$ & $1.48\times$ & Human \texttt{chrY} (1-Mb)   & $\Phiferro$ (62 bins) & 0.18259 & 0.30365 & \textbf{0.601} & 1.20$\times$ \\
+Human \texttt{chrX}       & 137.80 & $1.34\text{e-}5$ & $1.85\text{e-}3$ & $1.28\times$ & Chimp \texttt{chrY} (1-Mb)   & $\Phiferro$ (36 bins) & 0.05007 & 0.14864 & \textbf{0.337} & 1.96$\times$ \\
+Human \texttt{chrY}       &  24.20 & $2.80\text{e-}4$ & $6.77\text{e-}3$ & $4.69\times$ & Gorilla \texttt{chrY} (1-Mb) & $\Phiferro$ (67 bins) & 0.06279 & 0.43044 & \textbf{0.146} & 3.95$\times$ \\
+Human \texttt{chrY} ($-\texttt{TSPY}$)* & 23.00 & $1.45\text{e-}4$ & $3.35\text{e-}3$ & $2.32\times$ & Human \texttt{chr18} (Sat) & $\Phisat$ (6.8\%, 0 fl.) & 0.6936 & 0.7477 & \textbf{0.928} & 5.21$\times$ \\
+Chimp \texttt{chrY}       &  13.90 & $1.21\text{e-}4$ & $1.69\text{e-}3$ & $1.17\times$ & Human \texttt{chr19} (Sat) & $\Phisat$ (7.9\%, 0 fl.) & 0.6595 & 0.7478 & \textbf{0.882} & 5.48$\times$ \\
+Gorilla \texttt{chrY}     &  17.50 & $1.37\text{e-}4$ & $2.41\text{e-}3$ & $1.67\times$ & Human \texttt{chr16} (Sat) & $\Phisat$ (16.5\%, 0 fl.) & 0.6108 & 0.7866 & \textbf{0.776} & 1.55$\times$ \\
+Chicken \texttt{chrW}     &   2.80 & $6.59\text{e-}4$ & $1.85\text{e-}3$ & $1.28\times$ & Human \texttt{chrY} (Sat)  & $\Phisat$ (58.2\%, 5 fl.) & 0.4305 & 0.6450 & \textbf{0.667} & 1.20$\times$ \\
+\textit{C.~elegans} \texttt{chrI} & 4.25 & $3.57\text{e-}4$ & $1.52\text{e-}3$ & $1.05\times$ & Human \texttt{chr15} (Sat) & $\Phisat$ (17.8\%, 4 fl.) & 0.3188 & 0.6052 & \textbf{0.527} & 2.04$\times$ \\
+\textit{A.~vaga} pooled (6 chr)* & 100.65 & $2.41\text{e-}5$ & $2.42\text{e-}3$ & $1.68\times$ & Human \texttt{chr9} (Sat) & $\Phisat$ (20.8\%, 64 fl.) & 0.0347 & 0.5551 & \textbf{0.062} & 161.23$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Theorem U5: Parameter-free Phase~II synergy $\PsiS$ (top carriers across 47 unique chromosomes) and strictly strand-invariant $600\text{-Myr}$ mitochondrial chiral laws ($\Delta_{AT}\Delta_{GC}<0$ and $\Qchiral = \Delta_{AT}^2 - \Delta_{GC}^2$; \texttt{v2.0.8}).}
+\label{tab:u5_laws}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr|lrrrrl@{}}
+\toprule
+\textbf{Top $\PsiS$ Carrier (\texttt{U5A})} & $\RTR^{\mathrm{all}}$ & $\PsiS^{\mathrm{all}}$ & $\PsiS^{\mathrm{gd}}$ & \textbf{mtDNA Species (\texttt{U5B})} & \textbf{GC\%} & $\Delta_{AT}\Delta_{GC}$ & $\Qchiral$ & $\RTR$ & \textbf{Dominance Regime} \\
+\midrule
+Human \texttt{chrY} (Phase~II)   & 1.20$\times$ & \textbf{+15.32\%} & $+0.108\%$ & \textit{H. sapiens}        & 44.4 & $-0.01130$ & \textbf{$-$0.02919} & 0.289$\times$ & GC-skew (Vertebrate) \\
+Human \texttt{chr16} (Phase~II)  & 1.55$\times$ & \textbf{+9.67\%}  & $+0.027\%$ & \textit{P. troglodytes}    & 43.7 & $-0.01067$ & \textbf{$-$0.02855} & 0.297$\times$ & GC-skew (Vertebrate) \\
+Chimp \texttt{chr22} (Phase~II)  & 1.91$\times$ & \textbf{+7.50\%}  & $+0.114\%$ & \textit{G. gorilla}        & 43.8 & $-0.01002$ & \textbf{$-$0.02777} & 0.309$\times$ & GC-skew (Vertebrate) \\
+Chimp \texttt{chrY} (Phase~II)   & 1.96$\times$ & \textbf{+6.70\%}  & $+0.104\%$ & \textit{G. gallus}         & 46.0 & $-0.01224$ & \textbf{$-$0.03170} & 0.282$\times$ & GC-skew (Vertebrate) \\
+Human \texttt{chr15} (border)    & 2.04$\times$ & +5.58\%           & $+0.005\%$ & \textit{C. elegans}        & 23.8 & $-0.00804$ & \textbf{+0.01425}   & 0.421$\times$ & AT-skew (Protostome) \\
+Gorilla \texttt{chrY} (antifer.) & 3.95$\times$ & +5.05\%           & $+0.079\%$ & \textit{P. citrina} (Bdel.)& 22.3 & $-0.01136$ & \textbf{+0.01664}   & 0.338$\times$ & AT-skew (Protostome) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{results_unified_klein_v2/fig8_unified_pan_kingdom_laws.png}
+  \caption{Unified Pan-Kingdom Klein $V_4$ Synthesis Laws (\texttt{THM-U1}--\texttt{THM-U4}, Engine \texttt{v2.0.8}; \texttt{THM-U5} is tabulated in Table~\ref{tab:u5_laws}). (A) Universal $1/L$ scaling ($\alpha = 0.976$, $R^2 = 0.8452$) across $41$ real pure-euchromatin chromosomes in six species against the exact GC-independent overlapping i.i.d.\ floor. (B) Exact strict-Jensen chiral ferromagnetism index $\Phiferro$ ($1\text{-Mb}$ bins) in Great Ape \texttt{chrY} and exact $100\text{-kb}$ strict-Jensen $\Phisat$ in human satellite blocks. (C) Elimination of FASTA \texttt{chrY}$\leftrightarrow R(\texttt{chrY})$ flip artifacts by the strand-invariant cellular budget $\overline{\mathrm{JSD}}_R$. (D) Quantitative 6-mer amelioration clock comparing $3\text{--}4\text{ Myr}$ Human \texttt{XTR} against $310\text{ Myr}$ Avian \texttt{chrZ}/\texttt{chr9}.}
+  \label{fig:fig8_unified}
+\end{figure}
+
+% =====================================================================
+\section{Discussion, Limitations, and Falsification Firewall}
+\label{sec:discussion}
+% =====================================================================
+
+Unifying gapless human T2T genomics with five comparative metazoan genomes under a single parameter-free Klein $V_4$ algebraic engine reveals why sex chromosomes and mitochondrial genomes behave as a coupled physical symmetry system rather than isolated sequence anomalies:
+
+\paragraph{1. Why Meiotic Arrest Creates Phase~II Crystals While Asexuality Preserves Phase~I.}
+A longstanding evolutionary expectation holds that the absence of recombination or males leads inexorably to mutational degeneration. Our comparative audit demonstrates a sharp structural distinction: in $40\text{-Myr}$ obligate asexual \textit{Adineta vaga} (which undergoes ameiotic gene-conversion maintenance across homologous chromosome pairs) and self-fertilizing \textit{Caenorhabditis elegans}, nuclear chromosomes retain deep Phase~I mirror symmetry ($\RTR = 741.3\times$ and $234.5\times$) and $\Kmir$ values indistinguishable from human autosomes. Conversely, in heterogametic sex chromosomes (\texttt{chrY} in apes, maternal \texttt{chrW} in birds) and specific satellite-rich autosomes (Human \texttt{chr16}, Chimp \texttt{chr22}), localized tandem-repeat expansion (\texttt{DYZ1/2} in human \texttt{Yq12}, \texttt{chrW} satellites in chicken) amplifies evolutionary sequence divergence by $171\times\text{--}296\times$ relative to euchromatin. When those tandem arrays expand ferromagnetically in a single strand orientation ($\Phiferro > 0.45$ and $\Phisat > 0.65$ with high satellite mass, as in Human \texttt{chrY} and \texttt{chr16}), the whole chromosome crosses into Phase~II ($1 \le \RTR < 2$, marked by $\PsiS \ge +6.7\%$); when inverted sub-arrays accumulate with alternating polarities ($\Phiferro \ll 0.5$, as in Gorilla \texttt{chrY} $\Phiferro = 0.146$ or Human \texttt{chr9} $\Phisat = 0.062$), chiral parity defects self-cancel globally while local $500\text{-kb}$ blocks remain strongly polarized (up to $+0.931\text{ bits}$).
+
+\paragraph{2. Physical Symmetry Reset at the Pre-ZGA Cleavage Boundary.}
+Because maternal oocytes pack $200{,}000$ copies of chiral Phase~III mtDNA ($3.314\text{ Gb}$, polarized along the \texttt{Am/Ke} chemical axis) alongside a haploid nuclear complement, fertilization initiates development in a maternal chiral state ($\overline{\mathcal{R}}_{T/R} = 0.51\times$) while simultaneously boosting total cellular 6-mer vocabulary to its peak ($3158.4$ effective 6-mers). Early cleavage divisions dilute maternal mtDNA per blastomere without replication, driving an exact algebraic phase transition across $\overline{\mathcal{R}}_{T/R} = 1$ at the invariant $13.33\%$ mtDNA mass threshold ($N_{\mathrm{mt}}^* \approx 5.6\times 10^4$ copies; $2\text{--}8$-cell window across physiological oocyte loads $N_0\in[10^5, 4\times 10^5]$, $\sim 3.5$-cell at $N_0=200\text{k}$), restoring Phase~I nuclear mirror symmetry during early pre-ZGA cleavage.
+
+\paragraph{3. Scope Boundaries and Epistemic Firewall.}
+Four explicit boundaries govern interpretation: (a) T2T-CHM13v2.0 combines haploid-derived \texttt{CHM13hTERT} autosomes/\texttt{chrX} with the \texttt{HG002} male \texttt{chrY} and \texttt{rCRS} \texttt{chrM}; (b) all reported observables are exact sequence-level $V_4$ invariants computed blindly without RepeatMasker or gene annotations; (c) the empirical $1/L$ constant $\Kmir \approx 2.27\times 10^{-3}\text{ Mb}\cdot\text{bits}$ ($1.57\times$ above the exact overlapping i.i.d.\ floor $1.443\times 10^{-3}\text{ Mb}\cdot\text{bits}$) reflects finite-size megabase isochore/domain heterogeneity superimposed on the exact $1/N$ sampling floor; and (d) the binomial couples sex-ratio reference table in module \texttt{S22} serves solely as an analytical baseline model and is not inferred from FASTA counts.
+
+% =====================================================================
+\section{Reproducibility and Cryptographic Provenance}
+\label{sec:repro}
+% =====================================================================
+
+All tables, JSON/Markdown reports, and figures in this manuscript are produced deterministically from public NCBI RefSeq FASTA records by \texttt{klein\_sex\_mirror\_unified\_v2.0.8.py} (\texttt{script\_sha256}: \texttt{96e4bc16a6b4a181}\allowbreak\texttt{05424a4f41ce6837}\allowbreak\texttt{36e0b15a4f40a102}\allowbreak\texttt{2a677dc620901214}; identical numerical core to \texttt{v2.0.6}--\texttt{v2.0.8} with integrated Pearson arm-compensation statistics, deterministic \texttt{mtime=0} gzip downloads, and synchronized figure labels; full fresh-download + compute runtime $5555.95\text{ s}$ [$4448.7\text{ s}$ Human 25-chr compute + $1072.7\text{ s}$ Comparative 27-chr compute + plotting and unified synthesis] under Python 3.12.1, NumPy 2.3.2, Matplotlib 3.10.6 on macOS x86\_64; $p=0$, resuming from cached matrices in $<30\text{ s}$). Per-chromosome SHA-256 digests in Table~\ref{tab:human25} and the JSON audit archives correspond to the cached gzip-compressed RefSeq FASTA archives (\texttt{*.fna.gz}; fresh downloads in \texttt{v2.0.8} write deterministic \texttt{mtime=0} gzip headers for byte-reproducible archive digests).
+
+\FloatBarrier
+\begin{thebibliography}{11}
+\bibitem{Nurk2022}
+S.~Nurk \textit{et al.}, ``The complete sequence of a human genome,'' \textit{Science} \textbf{376}(6588), 44--53 (2022).
+\bibitem{Rhie2023}
+A.~Rhie \textit{et al.}, ``The complete sequence of a human Y chromosome,'' \textit{Nature} \textbf{621}, 344--354 (2023).
+\bibitem{Altemose2022}
+N.~Altemose \textit{et al.}, ``Complete genomic and epigenetic maps of human centromeres,'' \textit{Science} \textbf{376}(6588), eabl4178 (2022).
+\bibitem{Makova2024}
+K.~D.~Makova \textit{et al.}, ``The complete sequence and comparative analysis of ape sex chromosomes,'' \textit{Nature} \textbf{630}, 401--411 (2024).
+\bibitem{Hallast2023}
+P.~Hallast \textit{et al.}, ``Assembly of 43 human Y chromosomes reveals extensive complexity and variation,'' \textit{Nature} \textbf{621}, 355--364 (2023).
+\bibitem{Flot2013}
+J.-F.~Flot \textit{et al.}, ``Genomic evidence for ameiotic evolution in the bdelloid rotifer \textit{Adineta vaga},'' \textit{Nature} \textbf{500}, 453--457 (2013).
+\bibitem{Chargaff1968}
+R.~Rudner, J.~D.~Karkas, and E.~Chargaff, ``Separation of \textit{B.~subtilis} DNA into complementary strands, III.\ Direct analysis,'' \textit{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{60}(3), 921--922 (1968).
+\bibitem{Kittler1986}
+J.~Kittler and J.~Illingworth, ``Minimum error thresholding,'' \textit{Pattern Recognition} \textbf{19}(1), 41--47 (1986).
+\bibitem{Logvinovich2026}
+V.~Logvinovich and J.-C.~Perez, ``The Double-Stranded Codon Torus and Codon Memory Spectrum (Papers~1--3),'' Zenodo Open-Access Preprints (2026), \texttt{doi:10.5281/zenodo.23287684}, \texttt{doi:10.5281/zenodo.23508080}, \texttt{doi:10.5281/zenodo.23695321}.
+\bibitem{Logvinovich2026b}
+V.~Logvinovich and J.-C.~Perez, ``Codon Torus Syntax: Zero-RNG Bioinformatics Verification Suite (Papers~1--3),'' GitHub Repository (2026), \url{https://github.com/Dr-Logvinovich/codon-torus-syntax}.
+\bibitem{Logvinovich2026Atlas}
+V.~Logvinovich and J.-C.~Perez, ``A Complete Zero-RNG Toric Disk Atlas of the Human T2T-CHM13v2.0 Genome: Klein $V_4$ Irreversibility, Satellite Partitioning, and Multi-Lag Syntax Across All 24 Chromosomes (Paper~4),'' GitHub Repository (2026), \url{https://github.com/Dr-Logvinovich/human-t2t-torus-atlas}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Automated AST Zero-RNG Guard (\texttt{S0}) and 31/31 Startup Algebraic Verification Matrix (\texttt{S1}--\texttt{S31})}
+\label{app:selftest_p5}
+Prior to auditing any chromosome, \texttt{klein\_sex\_mirror\_unified\_v2.0.8.py} executes the AST-level Zero-RNG source guard (\texttt{S0}) followed by $31$ exact algebraic and analytical startup proofs (\texttt{S1}--\texttt{S31}, \texttt{n\_tests\_passed = 31}, \texttt{all\_passed = true}, archived in Table~\ref{tab:selftest_p5}).
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{@{}lllp{7.2cm}@{}}
+\caption{Complete AST Zero-RNG guard (\texttt{S0}) and 31-gate automated algebraic verification matrix (\texttt{S1}--\texttt{S31}) recorded by \texttt{klein\_sex\_mirror\_unified\_v2.0.8.py}.}
+\label{tab:selftest_p5} \\
+\toprule
+\textbf{Gate} & \textbf{Check Identifier} & \textbf{Observed} & \textbf{Exact Invariant / Analytical Proof} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Table~\ref{tab:selftest_p5} (continued)}} \\
+\toprule
+\textbf{Gate} & \textbf{Check Identifier} & \textbf{Observed} & \textbf{Exact Invariant / Analytical Proof} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{S0}  & \texttt{S0\_ast\_zero\_rng\_verified} & \texttt{true} & AST source audit confirms zero RNG imports or calls. \\
+\texttt{S1}  & \texttt{S1\_revcomp\_equals\_R\_err} & $0.0$ & Exact $B^{(d)}(\mathrm{rc}(s)) = R(B^{(d)}(s))$ \& \texttt{R\_FLAT\_PERM} identity. \\
+\texttt{S2}  & \texttt{S2\_X\_plus\_RX\_chiral\_zero} & $0.0$ & $X + R(X)$ annihilates $\Wpm,\Wmm$ and sets $\JSDR = 0.0$. \\
+\texttt{S3}  & \texttt{S3\_screen\_4term\_and\_PR2\_err} & $1.11\text{e-}16$ & Exact 4-term screen chain, $|D_{5'}-D_{3'}|=0$, \& bit-exact fast screen ($0.0$ diff). \\
+\texttt{S4}  & \texttt{S4\_Pi\_env\_V4\_comm\_err} & $2.17\text{e-}19$ & Exact $V_4$ commutation and idempotence of $\Pienv$. \\
+\texttt{S5}  & \texttt{S5\_mirror\_dipole\_cancellation\_ok} & \texttt{true} & $(X, R(X))$ gives $\eta_{+-}=\eta_{--}=0$, $\eta_{-+}=2.0$. \\
+\texttt{S6}  & \texttt{S6\_delta\_mir\_entropy\_identity\_err} & $2.22\text{e-}16$ & Exact $\Delta_{\mathrm{mir}}$ Shannon entropy difference identity. \\
+\texttt{S7}  & \texttt{S7\_mod5\_DYZ1\_aliasing\_ok} & \texttt{true} & Ideal $(\texttt{GGAAT})_n$: $\|\Wmp\|^2=0$ ($d=10$) vs.\ $>10^{-4}$ ($d=11$). \\
+\texttt{S8}  & \texttt{S8\_KI\_BIC\_partition\_ok} & \texttt{true} & Constrained KI-BIC plateau recovery \& zero false positives. \\
+\texttt{S9}  & \texttt{S9\_palindrome\_pos\_and\_PR2\_null\_zero\_ok} & \texttt{true} & Synthetic palindrome $\Delta_{\mathrm{mir}}>10^{-4}$; PR2 null $=0.0$. \\
+\texttt{S10} & \texttt{S10\_harmonic\_Neff\_exact\_ok} & \texttt{true} & Exact harmonic $N_{\mathrm{eff}} = 4N_X N_Y / (N_X + N_Y)$. \\
+\texttt{S11} & \texttt{S11\_klein\_V4\_3orbit\_group\_closure\_ok} & \texttt{true} & Exact $T^2=R^2=S^2=I$, $TR=RT=S$ group closure. \\
+\texttt{S12} & \texttt{S12\_chrM\_catalog\_and\_motif\_table\_ok} & \texttt{true} & Compact $16.5\text{-kb}$ mitochondrial catalog \& motif table. \\
+\texttt{S13} & \texttt{S13\_forensic\_GGAAT\_ATTCC\_mirror\_delta\_bits} & $1.0$ & Ideal $(\texttt{GGAAT})_n$ vs.\ $(\texttt{ATTCC})_n$ gives $\Delta_{\mathrm{mir}} = 1.0\text{ bit}$. \\
+\texttt{S14} & \texttt{S14\_guardband\_200kb\_erosion\_ok} & \texttt{true} & Exact $\pm 2$-sector morphological satellite-boundary erosion. \\
+\texttt{S15} & \texttt{S15\_strand\_convention\_immunity\_err} & $8.88\text{e-}16$ & Invariance of $H_6, \JSDR, \JSDT, \JSDS$ under $C \leftrightarrow R(C)$. \\
+\texttt{S16} & \texttt{S16\_orthogonal\_PuPy\_AmKe\_strand\_inv\_angle\_deg} & $90.0^\circ$ & Orthogonal $(\mathrm{Pu/Py}, \mathrm{Am/Ke})$ axes invariant under $R$. \\
+\texttt{S17} & \texttt{S17\_physical\_copy\_number\_scale\_exact\_ok} & \texttt{true} & Exact copy-number scale invariance of $H_6$ and $\JSDR$. \\
+\texttt{S18} & \texttt{S18\_batched\_multilag\_exact\_err} & $0.0$ & Batched 10-lag counter bit-identical to single-lag. \\
+\texttt{S19} & \texttt{S19\_ontogenetic\_bisection\_TR\_err} & $0.0$ & Exact bisection root $\RTR(N_{\mathrm{mt}}^*) = 1.0$. \\
+\texttt{S20} & \texttt{S20\_biophysics\_and\_scaling\_OLS\_ok} & \texttt{true} & Exact dsDNA molecular weights \& OLS $\alpha=1.0$ recovery. \\
+\texttt{S21} & \texttt{S21\_mod5\_barometer\_ok} & \texttt{true} & Blind lag $11 / 10$ $\bmod\,5$ resonance contrast verification. \\
+\texttt{S22} & \texttt{S22\_yq12\_polymorphism\_monotonic\_ok} & \texttt{true} & Strict monotonicity of $\JSDR$ under \texttt{Yq12} expansion. \\
+\texttt{S23} & \texttt{S23\_exact\_iid\_floor\_2016\_pairs} & $1454.2366$ & Independent-draw i.i.d.\ floor $2016/(2\ln 2\cdot N)\text{ bits}$. \\
+\texttt{S24} & \texttt{S24\_strand\_invariant\_cell\_budget\_err} & $2.22\text{e-}16$ & $\overline{\mathrm{JSD}}_R$ invariant under flipping any subset of chromosomes. \\
+\texttt{S25} & \texttt{S25\_ferromagnetism\_phi\_exact\_ok} & \texttt{true} & Exact Jensen $\Phiferro = 1.0$ (aligned) vs.\ $0.0$ (antiferro). \\
+\texttt{S26} & \texttt{S26\_blind\_XTR\_both\_strands\_ok} & \texttt{true} & $\min(\mathrm{JSD}_{\mathrm{dir}}, \mathrm{JSD}_{\mathrm{mir}})$ detects both orientations. \\
+\texttt{S27} & \texttt{S27\_exact\_overlap\_iid\_floor\_GC\_inv\_nats} & $1000.5$ & GC-independent overlapping i.i.d.\ floor $2001/(2\ln 2\cdot N)\text{ bits}$. \\
+\texttt{S28} & \texttt{S28\_strand\_invariant\_ontogenetic\_crossing\_err} & $0.0$ & Closed-form strand-invariant crossing $\overline{\mathcal{R}}_{T/R}(N_{\mathrm{mt}}^*)=1.0$. \\
+\texttt{S29} & \texttt{S29\_exact\_overlap\_floor\_3line\_proof\_err} & $6.37\text{e-}12$ & Exact 3-line proof of $1000.5\text{ nats}$ across $g\in\{0.23, 0.41, 0.77\}$. \\
+\texttt{S30} & \texttt{S30\_strand\_invariant\_PsiS\_Qchiral\_R6\_err} & $1.39\text{e-}17$ & Strict strand-convention invariance of $\PsiS$, $\Delta_{AT}\Delta_{GC}$, $\Qchiral$, \& $H_1$. \\
+\texttt{S31} & \texttt{S31\_strict\_jensen\_coherence\_helper\_ok} & \texttt{true} & Unified \texttt{strict\_jensen\_coherence()} on aligned ($1.0$), antiferro ($0.0$), \& 3:1 mixed. \\
+\end{longtable}
+\endgroup
+
+\end{document}

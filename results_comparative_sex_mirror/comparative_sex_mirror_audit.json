@@ -1,0 +1,4392 @@
+{
+  "version": "2.0.8",
+  "provenance": {
+    "engine": "klein_sex_mirror_unified_v2.0.8.py",
+    "version": "2.0.8",
+    "mode": "full",
+    "timestamp_utc": "2026-12-16T18:03:39Z",
+    "python_version": "3.12.1",
+    "numpy_version": "2.3.2",
+    "matplotlib_version": "3.10.6",
+    "platform": "macOS-15.7.7-x86_64-i386-64bit",
+    "script_sha256": "96e4bc16a6b4a18105424a4f41ce683736e0b15a4f40a1022a677dc620901214",
+    "zero_rng_ast_verified": true,
+    "free_parameters": 0
+  },
+  "self_test": {
+    "S0_ast_zero_rng_verified": true,
+    "S1_revcomp_equals_R_err": 0.0,
+    "S2_X_plus_RX_chiral_zero": 0.0,
+    "S2_self_mirror_jsd_mir_zero": 0.0,
+    "S3_screen_4term_and_PR2_err": 1.1102230246251565e-16,
+    "S4_Pi_env_V4_comm_err": 2.168404344971009e-19,
+    "S5_mirror_dipole_cancellation_ok": true,
+    "S6_delta_mir_entropy_identity_err": 2.220446049250313e-16,
+    "S7_mod5_DYZ1_aliasing_ok": true,
+    "S8_KI_BIC_partition_ok": true,
+    "S9_palindrome_pos_and_PR2_null_zero_ok": true,
+    "S10_harmonic_Neff_exact_ok": true,
+    "S11_klein_V4_3orbit_group_closure_ok": true,
+    "S12_chrM_catalog_and_motif_table_ok": true,
+    "S13_forensic_GGAAT_ATTCC_mirror_delta_bits": 1.0,
+    "S14_guardband_200kb_erosion_ok": true,
+    "S15_strand_convention_immunity_err": 8.881784197001252e-16,
+    "S16_orthogonal_PuPy_AmKe_strand_inv_angle_deg": 90.0,
+    "S17_physical_copy_number_scale_exact_ok": true,
+    "S18_batched_multilag_exact_err": 0.0,
+    "S19_ontogenetic_bisection_TR_err": 0.0,
+    "S20_biophysics_and_scaling_OLS_ok": true,
+    "S21_mod5_barometer_ok": true,
+    "S22_yq12_polymorphism_monotonic_ok": true,
+    "S23_exact_iid_floor_2016_pairs": 1454.236601,
+    "S24_strand_invariant_cell_budget_err": 2.220446049250313e-16,
+    "S25_ferromagnetism_phi_exact_ok": true,
+    "S26_blind_XTR_both_strands_ok": true,
+    "S27_exact_overlap_iid_floor_GC_inv_nats": 1000.5,
+    "S28_strand_invariant_ontogenetic_crossing_err": 0.0,
+    "S29_exact_overlap_floor_3line_proof_err": 6.366462912410498e-12,
+    "S30_strand_invariant_PsiS_Qchiral_R6_err": 1.3877787807814457e-17,
+    "S31_strict_jensen_coherence_helper_ok": true,
+    "n_tests_passed": 31,
+    "all_passed": true
+  },
+  "chromosomes": [
+    {
+      "key": "Human_chr8",
+      "species": "Homo sapiens",
+      "system": "XY_Mammal",
+      "role": "autosome",
+      "chr": "chr8",
+      "acc": "NC_060932.1",
+      "notes": "Human balanced autosome reference",
+      "fasta_file": "Human_T2T_chr8_NC_060932.1.fna.gz",
+      "fasta_sha256": "90eba3711e8387a521e605d44ef91a5a5f2d5c725a5b0966d6991fe5ecc3bfd7",
+      "length_bp": 146259331,
+      "valid_bp": 146259331,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.11553461984239446,
+        "delta_bic": 1023.4776896954139,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 1409,
+        "n_sat_sectors": 53,
+        "euch_fraction": 0.9637482900136799,
+        "sat_fraction": 0.03625170998632011
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.548271391560945,
+        "eff_6mers": 2994.8569767468025,
+        "jsd_R_mirror_bits": 0.00048536926387752127,
+        "jsd_T_time_bits": 0.03631023290756379,
+        "jsd_S_comp_bits": 0.036327213280221135,
+        "ratio_T_over_R": 74.80950198100382,
+        "psi_S_synergy": 0.00046764703218979,
+        "PR2_ok_pct": 99.28960148175713,
+        "A_PR2_L1": 0.013615617235922445,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 146259331,
+          "pA": 0.2988858468113737,
+          "pC": 0.2008802980235155,
+          "pG": 0.20145170772044624,
+          "pT": 0.2987821474446646,
+          "H1_bits": 1.9722977972139124,
+          "SW_GC_excess": -0.19533598851207656,
+          "PuPy_skew": 0.0006751090636398782,
+          "AmKe_skew": -0.0004677103302216379,
+          "delta_AT": 0.00010369936670912017,
+          "delta_GC": 0.0005714096969307303,
+          "dAT_times_dGC": 5.925482370316702e-08,
+          "Q_chiral": -3.157554830906282e-07,
+          "AT_skew": 0.0001735066419914328,
+          "GC_skew": 0.00142024419825642,
+          "chiral_skew_norm": 0.0008212948318385711,
+          "gc_pct": 40.23320057439618,
+          "axis_deg_from_PuPy": 34.71391731191105,
+          "mass_pg": 0.15004571475096176
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.3218789617559156,
+            "mirror_share_pct": 0.31769939921643015
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.31769939921643015,
+            "mirror_share_pct": 0.3218789617559156
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.15969101348108222,
+            "mirror_share_pct": 0.15966639966602883
+          },
+          {
+            "motif_6mer": "AAAAAT",
+            "mirror_6mer": "ATTTTT",
+            "share_pct": 0.15966639966602883,
+            "mirror_share_pct": 0.15969101348108222
+          },
+          {
+            "motif_6mer": "AAAATA",
+            "mirror_6mer": "TATTTT",
+            "share_pct": 0.14569669218905057,
+            "mirror_share_pct": 0.14403457595586075
+          },
+          {
+            "motif_6mer": "TATTTT",
+            "mirror_6mer": "AAAATA",
+            "share_pct": 0.14403457595586075,
+            "mirror_share_pct": 0.14569669218905057
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 1.4513493000716764e-05,
+        "jsd_T_time_bits": 0.036016994138397075,
+        "jsd_S_comp_bits": 0.03602149318014256,
+        "ratio_T_over_R": 2481.621353082841,
+        "psi_S_synergy": 0.00012491441479539655
+      },
+      "guard": {
+        "N_pairs": 135699935,
+        "L_mb": 135.699935,
+        "H6_bits": 11.539177008302143,
+        "eff_6mers": 2976.037537518104,
+        "jsd_R_mirror_bits": 1.4939630693018e-05,
+        "jsd_T_time_bits": 0.035730906275077134,
+        "jsd_S_comp_bits": 0.035735339120308206,
+        "ratio_T_over_R": 2391.6860469500016,
+        "psi_S_synergy": 0.00012406193106171703,
+        "PR2_ok_pct": 100.0,
+        "A_PR2_L1": 0.0033269065309427005,
+        "skews": {
+          "N_bp": 135700000,
+          "pA": 0.30044987472365514,
+          "pC": 0.1999270154753132,
+          "pG": 0.19968511422254975,
+          "pT": 0.29993799557848194,
+          "H1_bits": 1.9707228322111443,
+          "SW_GC_excess": -0.20077574060427406,
+          "PuPy_skew": 0.00026997789240978953,
+          "AmKe_skew": 0.0007537803979366653,
+          "delta_AT": 0.0005118791451731997,
+          "delta_GC": -0.00024190125276343788,
+          "dAT_times_dGC": -1.2382420648087468e-07,
+          "Q_chiral": 2.0350404317475337e-07,
+          "AT_skew": 0.0008525807573620756,
+          "GC_skew": -0.0006053401155423724,
+          "chiral_skew_norm": 0.0008006703133647391,
+          "gc_pct": 39.961212969786295,
+          "axis_deg_from_PuPy": 70.2942440604091,
+          "mass_pg": 0.13921242156199615
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 17.405005931854248
+    },
+    {
+      "key": "Human_chr9",
+      "species": "Homo sapiens",
+      "system": "XY_Mammal",
+      "role": "autosome_Zhom",
+      "chr": "chr9",
+      "acc": "NC_060933.1",
+      "notes": "Human DMRT1 / ancestral avian Z homolog",
+      "fasta_file": "Human_T2T_chr9_NC_060933.1.fna.gz",
+      "fasta_sha256": "cdc44333a1f22461e125c349f171f454a5394331359bf3a9932ba2ac8bbe0d1a",
+      "length_bp": 150617247,
+      "valid_bp": 150617247,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.21303549355024248,
+        "delta_bic": 1863.4867407715642,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 1192,
+        "n_sat_sectors": 314,
+        "euch_fraction": 0.7915006640106241,
+        "sat_fraction": 0.20849933598937584
+      },
+      "sat_polarity_flips": 64,
+      "all": {
+        "H6_bits": 11.219226628221875,
+        "eff_6mers": 2384.0960228496315,
+        "jsd_R_mirror_bits": 0.0008046090381434063,
+        "jsd_T_time_bits": 0.1297285831606906,
+        "jsd_S_comp_bits": 0.12974411992583307,
+        "ratio_T_over_R": 161.2318244150384,
+        "psi_S_synergy": 0.00011976362312702468,
+        "PR2_ok_pct": 99.96220981875565,
+        "A_PR2_L1": 0.017233518324548794,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 150617247,
+          "pA": 0.2932761146537222,
+          "pC": 0.20622496174027136,
+          "pG": 0.20723582870957666,
+          "pT": 0.29326309489642977,
+          "H1_bits": 1.9782802304542546,
+          "SW_GC_excess": -0.17307841910030403,
+          "PuPy_skew": 0.0010238867265977003,
+          "AmKe_skew": -0.0009978472120129034,
+          "delta_AT": 1.301975729245397e-05,
+          "delta_GC": 0.0010108669693053018,
+          "dAT_times_dGC": 1.3161242595313548e-08,
+          "Q_chiral": -1.021682515552533e-06,
+          "AT_skew": 2.2197590681856567e-05,
+          "GC_skew": 0.002444891976831641,
+          "chiral_skew_norm": 0.0014297003488230944,
+          "gc_pct": 41.346079044984805,
+          "axis_deg_from_PuPy": 44.26208302370437,
+          "mass_pg": 0.15451917684791877
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AATGGA",
+            "mirror_6mer": "TCCATT",
+            "share_pct": 1.0283815979049729,
+            "mirror_share_pct": 1.0158106599774281
+          },
+          {
+            "motif_6mer": "TCCATT",
+            "mirror_6mer": "AATGGA",
+            "share_pct": 1.0158106599774281,
+            "mirror_share_pct": 1.0283815979049729
+          },
+          {
+            "motif_6mer": "ATGGAA",
+            "mirror_6mer": "TTCCAT",
+            "share_pct": 0.996083834810891,
+            "mirror_share_pct": 0.985771602430484
+          },
+          {
+            "motif_6mer": "TTCCAT",
+            "mirror_6mer": "ATGGAA",
+            "share_pct": 0.985771602430484,
+            "mirror_share_pct": 0.996083834810891
+          },
+          {
+            "motif_6mer": "TGGAAT",
+            "mirror_6mer": "ATTCCA",
+            "share_pct": 0.9550772414223333,
+            "mirror_share_pct": 0.9417514098419091
+          },
+          {
+            "motif_6mer": "ATTCCA",
+            "mirror_6mer": "TGGAAT",
+            "share_pct": 0.9417514098419091,
+            "mirror_share_pct": 0.9550772414223333
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 1.849039768602197e-05,
+        "jsd_T_time_bits": 0.038764056135328386,
+        "jsd_S_comp_bits": 0.038765968549673804,
+        "ratio_T_over_R": 2096.442531608313,
+        "psi_S_synergy": 4.933473263846394e-05
+      },
+      "guard": {
+        "N_pairs": 117099970,
+        "L_mb": 117.09997,
+        "H6_bits": 11.563897136222515,
+        "eff_6mers": 3027.4703937094487,
+        "jsd_R_mirror_bits": 1.7044104499163417e-05,
+        "jsd_T_time_bits": 0.03883194785270335,
+        "jsd_S_comp_bits": 0.038834531100453304,
+        "ratio_T_over_R": 2278.3213899333555,
+        "psi_S_synergy": 6.652377469581677e-05,
+        "PR2_ok_pct": 99.99809467328522,
+        "A_PR2_L1": 0.003442930002458584,
+        "skews": {
+          "N_bp": 117100000,
+          "pA": 0.2933787446626815,
+          "pC": 0.20665336464560205,
+          "pG": 0.2065764047822374,
+          "pT": 0.29339148590947906,
+          "H1_bits": 1.9781652993484853,
+          "SW_GC_excess": -0.17354046114432103,
+          "PuPy_skew": -8.970111016215476e-05,
+          "AmKe_skew": 6.421861656713546e-05,
+          "delta_AT": -1.2741246797565164e-05,
+          "delta_GC": -7.695986336464511e-05,
+          "dAT_times_dGC": 9.805646126358371e-10,
+          "Q_chiral": -5.760481199149794e-09,
+          "AT_skew": -2.1714201119475944e-05,
+          "GC_skew": -0.00018623988167939647,
+          "chiral_skew_norm": 0.00011031917275850009,
+          "gc_pct": 41.322976942783946,
+          "axis_deg_from_PuPy": 35.5995478056269,
+          "mass_pg": 0.12013357924546421
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 14.420372009277344
+    },
+    {
+      "key": "Human_chrX",
+      "species": "Homo sapiens",
+      "system": "XY_Mammal",
+      "role": "homogametic",
+      "chr": "chrX",
+      "acc": "NC_060947.1",
+      "notes": "Human chrX (154.3 Mb)",
+      "fasta_file": "Human_T2T_chrX_NC_060947.1.fna.gz",
+      "fasta_sha256": "e30bef40e1fb1837a22f463ddd743f32ed2a69d8320d353b8dc50a9c67a706e1",
+      "length_bp": 154259566,
+      "valid_bp": 154259566,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.12979467702151648,
+        "delta_bic": 1208.8966653196221,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 1457,
+        "n_sat_sectors": 85,
+        "euch_fraction": 0.9448767833981842,
+        "sat_fraction": 0.05512321660181582
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.529204864604576,
+        "eff_6mers": 2955.537611146872,
+        "jsd_R_mirror_bits": 0.0006961951559368481,
+        "jsd_T_time_bits": 0.03537323105374656,
+        "jsd_S_comp_bits": 0.0354172715261247,
+        "ratio_T_over_R": 50.80936107081341,
+        "psi_S_synergy": 0.0012450226079495836,
+        "PR2_ok_pct": 98.90524455490636,
+        "A_PR2_L1": 0.01612836821180893,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 154259566,
+          "pA": 0.3021915153060913,
+          "pC": 0.19771762485057168,
+          "pG": 0.19738854315200136,
+          "pT": 0.3027023166913357,
+          "H1_bits": 1.968015294886246,
+          "SW_GC_excess": -0.20978766399485393,
+          "PuPy_skew": -0.0008398830838147742,
+          "AmKe_skew": -0.00018171968667402005,
+          "delta_AT": -0.0005108013852443971,
+          "delta_GC": -0.00032908169857032155,
+          "dAT_times_dGC": 1.6809538748829938e-07,
+          "Q_chiral": 1.5262329083363047e-07,
+          "AT_skew": -0.0008444479976885761,
+          "GC_skew": -0.0008328943590882603,
+          "chiral_skew_norm": 0.0008593169607328363,
+          "gc_pct": 39.5106168002573,
+          "axis_deg_from_PuPy": 12.20850707361601,
+          "mass_pg": 0.1582512471394641
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.318656423506871,
+            "mirror_share_pct": 0.31564396841502745
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.31564396841502745,
+            "mirror_share_pct": 0.318656423506871
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.1602694824212549,
+            "mirror_share_pct": 0.15852631656328905
+          },
+          {
+            "motif_6mer": "AAAAAT",
+            "mirror_6mer": "ATTTTT",
+            "share_pct": 0.15852631656328905,
+            "mirror_share_pct": 0.1602694824212549
+          },
+          {
+            "motif_6mer": "TATTTT",
+            "mirror_6mer": "AAAATA",
+            "share_pct": 0.14526036412096363,
+            "mirror_share_pct": 0.1449906887781173
+          },
+          {
+            "motif_6mer": "AAAATA",
+            "mirror_6mer": "TATTTT",
+            "share_pct": 0.1449906887781173,
+            "mirror_share_pct": 0.14526036412096363
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 1.5157423652380501e-05,
+        "jsd_T_time_bits": 0.03458074171162774,
+        "jsd_S_comp_bits": 0.03458539426981519,
+        "ratio_T_over_R": 2281.4392804938702,
+        "psi_S_synergy": 0.00013454188537211323
+      },
+      "guard": {
+        "N_pairs": 137799910,
+        "L_mb": 137.79991,
+        "H6_bits": 11.515362196248422,
+        "eff_6mers": 2927.314823870854,
+        "jsd_R_mirror_bits": 1.3446500889055928e-05,
+        "jsd_T_time_bits": 0.034003087006273996,
+        "jsd_S_comp_bits": 0.034006060874739175,
+        "ratio_T_over_R": 2528.7684347642457,
+        "psi_S_synergy": 8.74587788052712e-05,
+        "PR2_ok_pct": 99.99992261610657,
+        "A_PR2_L1": 0.003269632033867074,
+        "skews": {
+          "N_bp": 137800000,
+          "pA": 0.3043585123367199,
+          "pC": 0.19532370827285922,
+          "pG": 0.1955361901306241,
+          "pT": 0.3047815892597968,
+          "H1_bits": 1.965351934401582,
+          "SW_GC_excess": -0.21828020319303343,
+          "PuPy_skew": -0.00021059506531206917,
+          "AmKe_skew": -0.0006355587808417607,
+          "delta_AT": -0.0004230769230769149,
+          "delta_GC": 0.0002124818577648735,
+          "dAT_times_dGC": -8.989617059282935e-08,
+          "Q_chiral": 1.3384554296102963e-07,
+          "AT_skew": -0.0006945478092282181,
+          "GC_skew": 0.0005436266514748187,
+          "chiral_skew_norm": 0.0006695410707632951,
+          "gc_pct": 39.08598984034833,
+          "axis_deg_from_PuPy": 71.66716858110487,
+          "mass_pg": 0.14136481473428728
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 15.92856502532959
+    },
+    {
+      "key": "Human_chrY",
+      "species": "Homo sapiens",
+      "system": "XY_Mammal",
+      "role": "heterogametic",
+      "chr": "chrY",
+      "acc": "NC_060948.1",
+      "notes": "Human chrY (62.5 Mb, 35 Mb Yq12, Paternal)",
+      "fasta_file": "Human_T2T_chrY_NC_060948.1.fna.gz",
+      "fasta_sha256": "61a663d6853d5fec8843e77461927929416f669ac899c827336e36806dcda502",
+      "length_bp": 62460029,
+      "valid_bp": 62460029,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.3278031705661652,
+        "delta_bic": 1161.0479621493703,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 261,
+        "n_sat_sectors": 363,
+        "euch_fraction": 0.4182692307692308,
+        "sat_fraction": 0.5817307692307693
+      },
+      "sat_polarity_flips": 5,
+      "all": {
+        "H6_bits": 10.670535897421919,
+        "eff_6mers": 1629.8640287257747,
+        "jsd_R_mirror_bits": 0.1804909517846145,
+        "jsd_T_time_bits": 0.21711637908638798,
+        "jsd_S_comp_bits": 0.2503865764651125,
+        "ratio_T_over_R": 1.202921126735925,
+        "psi_S_synergy": 0.15323669968485745,
+        "PR2_ok_pct": 56.86131395697632,
+        "A_PR2_L1": 0.3567362382057362,
+        "phase": "Phase II (Critical)",
+        "skews": {
+          "N_bp": 62460029,
+          "pA": 0.3514978034992587,
+          "pC": 0.1473422786915453,
+          "pG": 0.21411155604810878,
+          "pT": 0.2870483617610872,
+          "H1_bits": 1.9302346836063529,
+          "SW_GC_excess": -0.2770923305206918,
+          "PuPy_skew": 0.13121871909473493,
+          "AmKe_skew": -0.0023198356183919966,
+          "delta_AT": 0.06444944173817146,
+          "delta_GC": 0.06676927735656349,
+          "dAT_times_dGC": 0.00430324265089165,
+          "Q_chiral": -0.0003044058583557401,
+          "AT_skew": 0.10093153047422085,
+          "GC_skew": 0.1847242190822396,
+          "chiral_skew_norm": 0.13123922385536768,
+          "gc_pct": 36.14538347396541,
+          "axis_deg_from_PuPy": 1.0128352554472442,
+          "mass_pg": 0.06407284872821538
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AATGGA",
+            "mirror_6mer": "TCCATT",
+            "share_pct": 2.10833572526325,
+            "mirror_share_pct": 0.12277132650477368
+          },
+          {
+            "motif_6mer": "ATGGAA",
+            "mirror_6mer": "TTCCAT",
+            "share_pct": 1.7926041783141167,
+            "mirror_share_pct": 0.10711651343585779
+          },
+          {
+            "motif_6mer": "TGGAAT",
+            "mirror_6mer": "ATTCCA",
+            "share_pct": 1.757354432012386,
+            "mirror_share_pct": 0.11043383524796596
+          },
+          {
+            "motif_6mer": "GAATGG",
+            "mirror_6mer": "CCATTC",
+            "share_pct": 1.7315235101414626,
+            "mirror_share_pct": 0.10205727746758471
+          },
+          {
+            "motif_6mer": "GGAATG",
+            "mirror_6mer": "CATTCC",
+            "share_pct": 1.5018662176626765,
+            "mirror_share_pct": 0.09360867360537678
+          },
+          {
+            "motif_6mer": "ATATAT",
+            "mirror_6mer": "ATATAT",
+            "share_pct": 0.8237829047263895,
+            "mirror_share_pct": 0.8237829047263895
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.0004255883800443409,
+        "jsd_T_time_bits": 0.03705501038878802,
+        "jsd_S_comp_bits": 0.03709592397261053,
+        "ratio_T_over_R": 87.06772112745973,
+        "psi_S_synergy": 0.0011041309499912394
+      },
+      "guard": {
+        "N_pairs": 24199975,
+        "L_mb": 24.199975,
+        "H6_bits": 11.53161077814254,
+        "eff_6mers": 2960.470531958314,
+        "jsd_R_mirror_bits": 0.0002797252097247734,
+        "jsd_T_time_bits": 0.03718983556513998,
+        "jsd_S_comp_bits": 0.03722992027626878,
+        "ratio_T_over_R": 132.95131890948164,
+        "psi_S_synergy": 0.0010778405045267533,
+        "PR2_ok_pct": 99.78179649775976,
+        "A_PR2_L1": 0.014030427717384004,
+        "skews": {
+          "N_bp": 24200000,
+          "pA": 0.2988892975206612,
+          "pC": 0.19977512396694214,
+          "pG": 0.20006202479338844,
+          "pT": 0.30127355371900827,
+          "H1_bits": 1.970848271828988,
+          "SW_GC_excess": -0.2003257024793389,
+          "PuPy_skew": -0.002097355371900811,
+          "AmKe_skew": -0.0026711570247934247,
+          "delta_AT": -0.00238425619834709,
+          "delta_GC": 0.0002869008264463069,
+          "dAT_times_dGC": -6.840450737655099e-07,
+          "Q_chiral": 5.602365535141077e-06,
+          "AT_skew": -0.00397268207024523,
+          "GC_skew": 0.0007175441985213842,
+          "chiral_skew_norm": 0.0033961712864848926,
+          "gc_pct": 39.98371487603306,
+          "axis_deg_from_PuPy": 51.86148953835326,
+          "mass_pg": 0.024826395020730137
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 5.768762111663818
+    },
+    {
+      "key": "Human_chrM",
+      "species": "Homo sapiens",
+      "system": "XY_Mammal",
+      "role": "mitochondrial",
+      "chr": "chrM",
+      "acc": "NC_012920.1",
+      "notes": "Human rCRS mtDNA (Maternal)",
+      "fasta_file": "Human_T2T_chrM_NC_012920.1.fna.gz",
+      "fasta_sha256": "7fc433c011c294505d9c2384c4fe0b7487538ba057865798632c71007bfd31f3",
+      "length_bp": 16569,
+      "valid_bp": 16568,
+      "n_gaps": 1,
+      "partition": {
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0,
+        "inb_raw_threshold": null,
+        "delta_bic": null
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.264677984093922,
+        "eff_6mers": 2460.401395677494,
+        "jsd_R_mirror_bits": 0.38079109827859814,
+        "jsd_T_time_bits": 0.11013113479809437,
+        "jsd_S_comp_bits": 0.3881128265206205,
+        "ratio_T_over_R": 0.2892166736458717,
+        "psi_S_synergy": 0.01922767699959619,
+        "PR2_ok_pct": 76.36282394995517,
+        "A_PR2_L1": 0.5732576398115714,
+        "phase": "Phase III (Inverted)",
+        "skews": {
+          "N_bp": 16568,
+          "pA": 0.3092708836310961,
+          "pC": 0.31271125060357313,
+          "pG": 0.13091501690004828,
+          "pT": 0.24710284886528247,
+          "H1_bits": 1.9304341319627096,
+          "SW_GC_excess": -0.11274746499275712,
+          "PuPy_skew": -0.11962819893771126,
+          "AmKe_skew": 0.24396426846933844,
+          "delta_AT": 0.062168034765813646,
+          "delta_GC": -0.18179623370352485,
+          "dAT_times_dGC": -0.011301914577174716,
+          "Q_chiral": -0.02918500604214322,
+          "AT_skew": 0.11173790410067265,
+          "GC_skew": -0.4097959183673469,
+          "chiral_skew_norm": 0.27171578951334435,
+          "gc_pct": 44.362626750362146,
+          "axis_deg_from_PuPy": 63.87891677017999,
+          "mass_pg": 1.6998028255985166e-05
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AACCCC",
+            "mirror_6mer": "GGGGTT",
+            "share_pct": 0.1992994322985868,
+            "mirror_share_pct": 0.0
+          },
+          {
+            "motif_6mer": "ACCCCC",
+            "mirror_6mer": "GGGGGT",
+            "share_pct": 0.19326005556226597,
+            "mirror_share_pct": 0.018118130208962434
+          },
+          {
+            "motif_6mer": "CACCCT",
+            "mirror_6mer": "AGGGTG",
+            "share_pct": 0.18722067882594517,
+            "mirror_share_pct": 0.0060393767363208116
+          },
+          {
+            "motif_6mer": "AAACCC",
+            "mirror_6mer": "GGGTTT",
+            "share_pct": 0.16910254861698273,
+            "mirror_share_pct": 0.024157506945283246
+          },
+          {
+            "motif_6mer": "CCTAGC",
+            "mirror_6mer": "GCTAGG",
+            "share_pct": 0.1630631718806619,
+            "mirror_share_pct": 0.0
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.1630631718806619,
+            "mirror_share_pct": 0.03019688368160406
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.38079109827859814,
+        "jsd_T_time_bits": 0.11013113479809437,
+        "jsd_S_comp_bits": 0.3881128265206205,
+        "ratio_T_over_R": 0.2892166736458717,
+        "psi_S_synergy": 0.01922767699959619
+      },
+      "guard": {
+        "N_pairs": 16558,
+        "L_mb": 0.016558,
+        "H6_bits": 11.264677984093922,
+        "eff_6mers": 2460.401395677494,
+        "jsd_R_mirror_bits": 0.38079109827859814,
+        "jsd_T_time_bits": 0.11013113479809437,
+        "jsd_S_comp_bits": 0.3881128265206205,
+        "ratio_T_over_R": 0.2892166736458717,
+        "psi_S_synergy": 0.01922767699959619,
+        "PR2_ok_pct": 76.36282394995517,
+        "A_PR2_L1": 0.5732576398115714,
+        "skews": {
+          "N_bp": 16568,
+          "pA": 0.3092708836310961,
+          "pC": 0.31271125060357313,
+          "pG": 0.13091501690004828,
+          "pT": 0.24710284886528247,
+          "H1_bits": 1.9304341319627096,
+          "SW_GC_excess": -0.11274746499275712,
+          "PuPy_skew": -0.11962819893771126,
+          "AmKe_skew": 0.24396426846933844,
+          "delta_AT": 0.062168034765813646,
+          "delta_GC": -0.18179623370352485,
+          "dAT_times_dGC": -0.011301914577174716,
+          "Q_chiral": -0.02918500604214322,
+          "AT_skew": 0.11173790410067265,
+          "GC_skew": -0.4097959183673469,
+          "chiral_skew_norm": 0.27171578951334435,
+          "gc_pct": 44.362626750362146,
+          "axis_deg_from_PuPy": 63.87891677017999,
+          "mass_pg": 1.6998028255985166e-05
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 0.02740192413330078
+    },
+    {
+      "key": "Chimp_chr22",
+      "species": "Pan troglodytes",
+      "system": "XY_GreatApe",
+      "role": "autosome",
+      "chr": "chr22",
+      "acc": "NC_072420.2",
+      "notes": "Chimp T2T autosome (51.4 Mb)",
+      "fasta_file": "Chimp_chr22_NC_072420.2.fna.gz",
+      "fasta_sha256": "8b2a837b8c1c621379c4dcd9e239a3f6dbc5489326b369da8e3acc3620e78d1d",
+      "length_bp": 51350302,
+      "valid_bp": 50350302,
+      "n_gaps": 1000000,
+      "partition": {
+        "inb_raw_threshold": 0.12436524553773458,
+        "delta_bic": 603.7943818557305,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 355,
+        "n_sat_sectors": 148,
+        "euch_fraction": 0.705765407554672,
+        "sat_fraction": 0.294234592445328
+      },
+      "sat_polarity_flips": 4,
+      "all": {
+        "H6_bits": 11.433977019574211,
+        "eff_6mers": 2766.750853709,
+        "jsd_R_mirror_bits": 0.03898079282712534,
+        "jsd_T_time_bits": 0.07447145971920997,
+        "jsd_S_comp_bits": 0.08005619521426457,
+        "ratio_T_over_R": 1.9104654964171983,
+        "psi_S_synergy": 0.07499162116751171,
+        "PR2_ok_pct": 67.41479453629069,
+        "A_PR2_L1": 0.12724063248729522,
+        "phase": "Phase II (Critical)",
+        "skews": {
+          "N_bp": 50350302,
+          "pA": 0.29789457866608227,
+          "pC": 0.1992293313354903,
+          "pG": 0.19747881551931903,
+          "pT": 0.30539727447910836,
+          "H1_bits": 1.9689195046365118,
+          "SW_GC_excess": -0.20658370629038125,
+          "PuPy_skew": -0.009253211629197455,
+          "AmKe_skew": -0.005752179996854789,
+          "delta_AT": -0.0075026958130260946,
+          "delta_GC": -0.0017505158161712775,
+          "dAT_times_dGC": 1.31335876846242e-05,
+          "Q_chiral": 5.322613884013372e-05,
+          "AT_skew": -0.012436262439003077,
+          "GC_skew": -0.004412603648424559,
+          "chiral_skew_norm": 0.010895388940782765,
+          "gc_pct": 39.670814685480934,
+          "axis_deg_from_PuPy": 31.866797584031797,
+          "mass_pg": 0.051653317458026336
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "ATATTT",
+            "mirror_6mer": "AAATAT",
+            "share_pct": 0.38641483946110977,
+            "mirror_share_pct": 0.2692933737107225
+          },
+          {
+            "motif_6mer": "TTCCAT",
+            "mirror_6mer": "ATGGAA",
+            "share_pct": 0.3860235805583809,
+            "mirror_share_pct": 0.08075623474040627
+          },
+          {
+            "motif_6mer": "TTTATA",
+            "mirror_6mer": "TATAAA",
+            "share_pct": 0.2802327343007266,
+            "mirror_share_pct": 0.08129247790658295
+          },
+          {
+            "motif_6mer": "AAATAT",
+            "mirror_6mer": "ATATTT",
+            "share_pct": 0.2692933737107225,
+            "mirror_share_pct": 0.38641483946110977
+          },
+          {
+            "motif_6mer": "ATGTTT",
+            "mirror_6mer": "AAACAT",
+            "share_pct": 0.2689140313227975,
+            "mirror_share_pct": 0.05570573453675303
+          },
+          {
+            "motif_6mer": "CATGTT",
+            "mirror_6mer": "AACATG",
+            "share_pct": 0.25982173052740193,
+            "mirror_share_pct": 0.03682401682993219
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 9.281864576444359e-05,
+        "jsd_T_time_bits": 0.03620884404782461,
+        "jsd_S_comp_bits": 0.03624907023024876,
+        "ratio_T_over_R": 390.1031279826674,
+        "psi_S_synergy": 0.001110949092189158
+      },
+      "guard": {
+        "N_pairs": 30899975,
+        "L_mb": 30.899975,
+        "H6_bits": 11.558726802261553,
+        "eff_6mers": 3016.639956688539,
+        "jsd_R_mirror_bits": 0.00010030101564577111,
+        "jsd_T_time_bits": 0.035648534461839604,
+        "jsd_S_comp_bits": 0.03568914544035392,
+        "ratio_T_over_R": 355.4154883908458,
+        "psi_S_synergy": 0.0011392047142298983,
+        "PR2_ok_pct": 99.97693171203916,
+        "A_PR2_L1": 0.009057903768530558,
+        "skews": {
+          "N_bp": 30900000,
+          "pA": 0.2983452427184466,
+          "pC": 0.20324941747572817,
+          "pG": 0.2022611003236246,
+          "pT": 0.29614423948220064,
+          "H1_bits": 1.9740752945627011,
+          "SW_GC_excess": -0.18897896440129447,
+          "PuPy_skew": 0.001212686084142378,
+          "AmKe_skew": 0.0031893203883495147,
+          "delta_AT": 0.0022010032362459464,
+          "delta_GC": -0.0009883171521035683,
+          "dAT_times_dGC": -2.175289250217331e-06,
+          "Q_chiral": 3.867644452823021e-06,
+          "AT_skew": 0.003702341760695914,
+          "GC_skew": -0.0024372170602800225,
+          "chiral_skew_norm": 0.0034120920383563036,
+          "gc_pct": 40.55105177993528,
+          "axis_deg_from_PuPy": 69.18152523528853,
+          "mass_pg": 0.031700103717768296
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 4.541536808013916
+    },
+    {
+      "key": "Chimp_chrX",
+      "species": "Pan troglodytes",
+      "system": "XY_GreatApe",
+      "role": "homogametic",
+      "chr": "chrX",
+      "acc": "NC_072421.2",
+      "notes": "Chimp T2T chrX (153.9 Mb)",
+      "fasta_file": "Chimp_chrX_NC_072421.2.fna.gz",
+      "fasta_sha256": "7597b0615d0624de30d764667b0a0feedf4a78122b0b6042239cf1a673adee10",
+      "length_bp": 153896354,
+      "valid_bp": 153896354,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.1529231762304041,
+        "delta_bic": 990.3385732432143,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 1476,
+        "n_sat_sectors": 62,
+        "euch_fraction": 0.9596879063719116,
+        "sat_fraction": 0.04031209362808843
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.530090060243198,
+        "eff_6mers": 2957.3515993523624,
+        "jsd_R_mirror_bits": 0.00042611489210144806,
+        "jsd_T_time_bits": 0.035202393572641794,
+        "jsd_S_comp_bits": 0.0352266821906017,
+        "ratio_T_over_R": 82.6124461387304,
+        "psi_S_synergy": 0.0006899706382121151,
+        "PR2_ok_pct": 99.34270734679188,
+        "A_PR2_L1": 0.012747917755995628,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 153896354,
+          "pA": 0.3021331031663037,
+          "pC": 0.19781583649473594,
+          "pG": 0.1974471273049133,
+          "pT": 0.30260393303404703,
+          "H1_bits": 1.9681115588816147,
+          "SW_GC_excess": -0.2094740724007016,
+          "PuPy_skew": -0.0008395390575659523,
+          "AmKe_skew": -0.00010212067792064738,
+          "delta_AT": -0.0004708298677433276,
+          "delta_GC": -0.00036870918982265244,
+          "dAT_times_dGC": 1.7359929907994892e-07,
+          "Q_chiral": 8.573429769949645e-08,
+          "AT_skew": -0.0007785695923332543,
+          "GC_skew": -0.0009328199795859034,
+          "chiral_skew_norm": 0.0008457271794365485,
+          "gc_pct": 39.52629637996492,
+          "axis_deg_from_PuPy": 6.9353291852431385,
+          "mass_pg": 0.15787867579096573
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.3153888985371576,
+            "mirror_share_pct": 0.31011521917261337
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.31011521917261337,
+            "mirror_share_pct": 0.3153888985371576
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.16120330443966543,
+            "mirror_share_pct": 0.1588978566346626
+          },
+          {
+            "motif_6mer": "AAAAAT",
+            "mirror_6mer": "ATTTTT",
+            "share_pct": 0.1588978566346626,
+            "mirror_share_pct": 0.16120330443966543
+          },
+          {
+            "motif_6mer": "TATTTT",
+            "mirror_6mer": "AAAATA",
+            "share_pct": 0.14660321798797188,
+            "mirror_share_pct": 0.14429322166700653
+          },
+          {
+            "motif_6mer": "AAAATA",
+            "mirror_6mer": "TATTTT",
+            "share_pct": 0.14429322166700653,
+            "mirror_share_pct": 0.14660321798797188
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 1.719146943557603e-05,
+        "jsd_T_time_bits": 0.03475144489299207,
+        "jsd_S_comp_bits": 0.0347570307567779,
+        "ratio_T_over_R": 2021.435399877885,
+        "psi_S_synergy": 0.00016073759819282849
+      },
+      "guard": {
+        "N_pairs": 142399935,
+        "L_mb": 142.399935,
+        "H6_bits": 11.519567692059029,
+        "eff_6mers": 2935.8604766262415,
+        "jsd_R_mirror_bits": 1.4950624657435108e-05,
+        "jsd_T_time_bits": 0.03433916375908094,
+        "jsd_S_comp_bits": 0.03434286283474369,
+        "ratio_T_over_R": 2296.8380616794966,
+        "psi_S_synergy": 0.00010772177472643098,
+        "PR2_ok_pct": 99.99853710037115,
+        "A_PR2_L1": 0.00351463643575399,
+        "skews": {
+          "N_bp": 142400000,
+          "pA": 0.3036405547752809,
+          "pC": 0.19596648876404493,
+          "pG": 0.19615514747191012,
+          "pT": 0.30423780898876407,
+          "H1_bits": 1.966154586257596,
+          "SW_GC_excess": -0.21575672752808994,
+          "PuPy_skew": -0.0004085955056178925,
+          "AmKe_skew": -0.0007859129213483307,
+          "delta_AT": -0.0005972542134831671,
+          "delta_GC": 0.00018865870786519134,
+          "dAT_times_dGC": -1.1267720818277544e-07,
+          "Q_chiral": 3.2112048746995614e-07,
+          "AT_skew": -0.0009825225720897647,
+          "GC_skew": 0.0004811229231729206,
+          "chiral_skew_norm": 0.0008857818056120868,
+          "gc_pct": 39.21216362359551,
+          "axis_deg_from_PuPy": 62.530114324676084,
+          "mass_pg": 0.1460841067397767
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 18.14525008201599
+    },
+    {
+      "key": "Chimp_chrY",
+      "species": "Pan troglodytes",
+      "system": "XY_GreatApe",
+      "role": "heterogametic",
+      "chr": "chrY",
+      "acc": "NC_072422.2",
+      "notes": "Chimp T2T chrY (36.4 Mb, NO human Yq12, NO XTR)",
+      "fasta_file": "Chimp_chrY_NC_072422.2.fna.gz",
+      "fasta_sha256": "5585e1dc2fcb31df5e24ec52b0b657243c801be7d9b76a6853ab9627136ffa52",
+      "length_bp": 36447294,
+      "valid_bp": 36447294,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.06979947271014855,
+        "delta_bic": 370.97149059952307,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 220,
+        "n_sat_sectors": 144,
+        "euch_fraction": 0.6043956043956044,
+        "sat_fraction": 0.3956043956043956
+      },
+      "sat_polarity_flips": 5,
+      "all": {
+        "H6_bits": 11.30096188436319,
+        "eff_6mers": 2523.065394788995,
+        "jsd_R_mirror_bits": 0.05093527286810006,
+        "jsd_T_time_bits": 0.10002468046888678,
+        "jsd_S_comp_bits": 0.10673100677864222,
+        "ratio_T_over_R": 1.9637605697707103,
+        "psi_S_synergy": 0.06704671565375789,
+        "PR2_ok_pct": 61.17062475911902,
+        "A_PR2_L1": 0.13707795935110564,
+        "phase": "Phase II (Critical)",
+        "skews": {
+          "N_bp": 36447294,
+          "pA": 0.28249175370879387,
+          "pC": 0.22066118269301419,
+          "pG": 0.1921568443462497,
+          "pT": 0.3046902192519423,
+          "H1_bits": 1.9759301480755163,
+          "SW_GC_excess": -0.1743639459214723,
+          "PuPy_skew": -0.050702803889912884,
+          "AmKe_skew": 0.006305872803616053,
+          "delta_AT": -0.022198465543148416,
+          "delta_GC": -0.028504338346764496,
+          "dAT_times_dGC": 0.0006327525726208958,
+          "Q_chiral": -0.00031972543211647984,
+          "AT_skew": -0.037805086949821584,
+          "GC_skew": -0.06904819189025725,
+          "chiral_skew_norm": 0.05109342769979667,
+          "gc_pct": 41.28180270392639,
+          "axis_deg_from_PuPy": 7.089433729306808,
+          "mass_pg": 0.03739146902062781
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TCCATT",
+            "mirror_6mer": "AATGGA",
+            "share_pct": 1.1945415199467921,
+            "mirror_share_pct": 0.15727644379805586
+          },
+          {
+            "motif_6mer": "ATTCCA",
+            "mirror_6mer": "TGGAAT",
+            "share_pct": 1.1708826958295855,
+            "mirror_share_pct": 0.14612335090272421
+          },
+          {
+            "motif_6mer": "TTCCAT",
+            "mirror_6mer": "ATGGAA",
+            "share_pct": 1.1584812247626977,
+            "mirror_share_pct": 0.12750468217265762
+          },
+          {
+            "motif_6mer": "CCATTC",
+            "mirror_6mer": "GAATGG",
+            "share_pct": 1.1030175659978443,
+            "mirror_share_pct": 0.13110440120800204
+          },
+          {
+            "motif_6mer": "CATTCC",
+            "mirror_6mer": "GGAATG",
+            "share_pct": 1.054742370550523,
+            "mirror_share_pct": 0.1304788402780794
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.2465094180255766,
+            "mirror_share_pct": 0.24511288068640716
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 6.860621931357324e-05,
+        "jsd_T_time_bits": 0.036311864766358885,
+        "jsd_S_comp_bits": 0.03632752984732872,
+        "ratio_T_over_R": 529.2794899598097,
+        "psi_S_synergy": 0.0004314039246022406
+      },
+      "guard": {
+        "N_pairs": 13899945,
+        "L_mb": 13.899945,
+        "H6_bits": 11.515795232515028,
+        "eff_6mers": 2928.1936123262767,
+        "jsd_R_mirror_bits": 0.00012135006346959645,
+        "jsd_T_time_bits": 0.035826600949363796,
+        "jsd_S_comp_bits": 0.035863996022284315,
+        "ratio_T_over_R": 295.23347516287,
+        "psi_S_synergy": 0.001043779536143338,
+        "PR2_ok_pct": 100.0,
+        "A_PR2_L1": 0.00969011028460904,
+        "skews": {
+          "N_bp": 13900000,
+          "pA": 0.30385755395683456,
+          "pC": 0.19747928057553957,
+          "pG": 0.19647143884892088,
+          "pT": 0.302191726618705,
+          "H1_bits": 1.9672966544115271,
+          "SW_GC_excess": -0.21209856115107906,
+          "PuPy_skew": 0.0006579856115108695,
+          "AmKe_skew": 0.0026736690647481964,
+          "delta_AT": 0.001665827338129533,
+          "delta_GC": -0.0010078417266186912,
+          "dAT_times_dGC": -1.678890300709087e-06,
+          "Q_chiral": 1.7592357745460366e-06,
+          "AT_skew": 0.002748666472382521,
+          "GC_skew": -0.002558293910697994,
+          "chiral_skew_norm": 0.00275344354086784,
+          "gc_pct": 39.395071942446044,
+          "axis_deg_from_PuPy": 76.17434576715411,
+          "mass_pg": 0.014259655725317186
+        }
+      },
+      "xray": {
+        "n_blocks": 72,
+        "block_kb": 500,
+        "frac_mirror_pref_gt_1e4": 0.45539906103286387,
+        "max_delta_mir_bits": 0.5236328148074563,
+        "top5_mirror_pairs": [
+          {
+            "delta_mir_bits": 0.52363,
+            "i_mb": 3.25,
+            "j_mb": 23.25
+          },
+          {
+            "delta_mir_bits": 0.52142,
+            "i_mb": 4.25,
+            "j_mb": 23.25
+          },
+          {
+            "delta_mir_bits": 0.51996,
+            "i_mb": 1.75,
+            "j_mb": 23.25
+          },
+          {
+            "delta_mir_bits": 0.51962,
+            "i_mb": 2.75,
+            "j_mb": 23.25
+          },
+          {
+            "delta_mir_bits": 0.51685,
+            "i_mb": 1.25,
+            "j_mb": 23.25
+          }
+        ]
+      },
+      "runtime_seconds": 3.94761323928833
+    },
+    {
+      "key": "Chimp_chrM",
+      "species": "Pan troglodytes",
+      "system": "XY_GreatApe",
+      "role": "mitochondrial",
+      "chr": "chrM",
+      "acc": "NC_001643.1",
+      "notes": "Chimp complete mtDNA (Maternal)",
+      "fasta_file": "Chimp_chrM_NC_001643.1.fna.gz",
+      "fasta_sha256": "0be5a8426a05282110f8f9b87126b399dadfc519749f77a1e77c242f12628716",
+      "length_bp": 16554,
+      "valid_bp": 16554,
+      "n_gaps": 0,
+      "partition": {
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0,
+        "inb_raw_threshold": null,
+        "delta_bic": null
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.257519298786132,
+        "eff_6mers": 2448.2230680561893,
+        "jsd_R_mirror_bits": 0.3820461209644934,
+        "jsd_T_time_bits": 0.11365130525788304,
+        "jsd_S_comp_bits": 0.3859131725682496,
+        "ratio_T_over_R": 0.29748058944026173,
+        "psi_S_synergy": 0.010121949658835987,
+        "PR2_ok_pct": 66.69394435351846,
+        "A_PR2_L1": 0.5718170282192279,
+        "phase": "Phase III (Inverted)",
+        "skews": {
+          "N_bp": 16554,
+          "pA": 0.31134469010511057,
+          "pC": 0.3080222302766703,
+          "pG": 0.12885103298296485,
+          "pT": 0.25178204663525433,
+          "H1_bits": 1.929315971070396,
+          "SW_GC_excess": -0.1262534734807298,
+          "PuPy_skew": -0.11960855382384927,
+          "AmKe_skew": 0.2387338407635617,
+          "delta_AT": 0.059562643469856236,
+          "delta_GC": -0.17917119729370545,
+          "dAT_times_dGC": -0.010671910144472248,
+          "Q_chiral": -0.02855460944254273,
+          "AT_skew": 0.10577129371379532,
+          "GC_skew": -0.4101216814159292,
+          "chiral_skew_norm": 0.2670206974628639,
+          "gc_pct": 43.68732632596352,
+          "axis_deg_from_PuPy": 63.388574264442525,
+          "mass_pg": 1.698348296329095e-05
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "ACCCCC",
+            "mirror_6mer": "GGGGGT",
+            "share_pct": 0.1691945132636413,
+            "mirror_share_pct": 0.01208532237597438
+          },
+          {
+            "motif_6mer": "CCCCCT",
+            "mirror_6mer": "AGGGGG",
+            "share_pct": 0.1631518520756541,
+            "mirror_share_pct": 0.0
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.1631518520756541,
+            "mirror_share_pct": 0.04834128950389752
+          },
+          {
+            "motif_6mer": "CCTACT",
+            "mirror_6mer": "AGTAGG",
+            "share_pct": 0.1631518520756541,
+            "mirror_share_pct": 0.03625596712792314
+          },
+          {
+            "motif_6mer": "TACCCC",
+            "mirror_6mer": "GGGGTA",
+            "share_pct": 0.15710919088766692,
+            "mirror_share_pct": 0.01208532237597438
+          },
+          {
+            "motif_6mer": "CCTAGC",
+            "mirror_6mer": "GCTAGG",
+            "share_pct": 0.15710919088766692,
+            "mirror_share_pct": 0.00604266118798719
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.3820461209644934,
+        "jsd_T_time_bits": 0.11365130525788304,
+        "jsd_S_comp_bits": 0.3859131725682496,
+        "ratio_T_over_R": 0.29748058944026173,
+        "psi_S_synergy": 0.010121949658835987
+      },
+      "guard": {
+        "N_pairs": 16549,
+        "L_mb": 0.016549,
+        "H6_bits": 11.257519298786132,
+        "eff_6mers": 2448.2230680561893,
+        "jsd_R_mirror_bits": 0.3820461209644934,
+        "jsd_T_time_bits": 0.11365130525788304,
+        "jsd_S_comp_bits": 0.3859131725682496,
+        "ratio_T_over_R": 0.29748058944026173,
+        "psi_S_synergy": 0.010121949658835987,
+        "PR2_ok_pct": 66.69394435351846,
+        "A_PR2_L1": 0.5718170282192279,
+        "skews": {
+          "N_bp": 16554,
+          "pA": 0.31134469010511057,
+          "pC": 0.3080222302766703,
+          "pG": 0.12885103298296485,
+          "pT": 0.25178204663525433,
+          "H1_bits": 1.929315971070396,
+          "SW_GC_excess": -0.1262534734807298,
+          "PuPy_skew": -0.11960855382384927,
+          "AmKe_skew": 0.2387338407635617,
+          "delta_AT": 0.059562643469856236,
+          "delta_GC": -0.17917119729370545,
+          "dAT_times_dGC": -0.010671910144472248,
+          "Q_chiral": -0.02855460944254273,
+          "AT_skew": 0.10577129371379532,
+          "GC_skew": -0.4101216814159292,
+          "chiral_skew_norm": 0.2670206974628639,
+          "gc_pct": 43.68732632596352,
+          "axis_deg_from_PuPy": 63.388574264442525,
+          "mass_pg": 1.698348296329095e-05
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 0.030034780502319336
+    },
+    {
+      "key": "Gorilla_chr21",
+      "species": "Gorilla gorilla",
+      "system": "XY_GreatApe",
+      "role": "autosome",
+      "chr": "chr21",
+      "acc": "NC_073245.2",
+      "notes": "Gorilla T2T autosome (84.4 Mb)",
+      "fasta_file": "Gorilla_chr21_NC_073245.2.fna.gz",
+      "fasta_sha256": "d25c233e85ef334d9437d502f47302bcdd12eb844659911f7740951714a982e6",
+      "length_bp": 84443219,
+      "valid_bp": 84443219,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.28384080619114943,
+        "delta_bic": 1097.037471386638,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 603,
+        "n_sat_sectors": 241,
+        "euch_fraction": 0.7144549763033176,
+        "sat_fraction": 0.28554502369668244
+      },
+      "sat_polarity_flips": 1,
+      "all": {
+        "H6_bits": 11.391326948808299,
+        "eff_6mers": 2686.1552024228,
+        "jsd_R_mirror_bits": 0.01041307011897993,
+        "jsd_T_time_bits": 0.11340482174778173,
+        "jsd_S_comp_bits": 0.11470462350515298,
+        "ratio_T_over_R": 10.89062307772983,
+        "psi_S_synergy": 0.011461609280265697,
+        "PR2_ok_pct": 97.44050260681901,
+        "A_PR2_L1": 0.07087101161260868,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 84443219,
+          "pA": 0.2869687381292274,
+          "pC": 0.2120374520540246,
+          "pG": 0.21162914218132778,
+          "pT": 0.2893646676354202,
+          "H1_bits": 1.9831140471394977,
+          "SW_GC_excess": -0.1526668115292953,
+          "PuPy_skew": -0.002804239378889628,
+          "AmKe_skew": -0.0019876196334959184,
+          "delta_AT": -0.0023959295061927732,
+          "delta_GC": -0.00040830987269682706,
+          "dAT_times_dGC": 9.78281671664143e-07,
+          "Q_chiral": 5.573761246503424e-06,
+          "AT_skew": -0.0041571935310846415,
+          "GC_skew": -0.0009637528147192214,
+          "chiral_skew_norm": 0.0034372067586302887,
+          "gc_pct": 42.36665942353524,
+          "axis_deg_from_PuPy": 35.328671038092764,
+          "mass_pg": 0.08663222959665591
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AAATAT",
+            "mirror_6mer": "ATATTT",
+            "share_pct": 0.3214716578646568,
+            "mirror_share_pct": 0.27272528968402365
+          },
+          {
+            "motif_6mer": "TGGAAA",
+            "mirror_6mer": "TTTCCA",
+            "share_pct": 0.31558959847264934,
+            "mirror_share_pct": 0.2414143071342595
+          },
+          {
+            "motif_6mer": "GAAATA",
+            "mirror_6mer": "TATTTC",
+            "share_pct": 0.2974495973116324,
+            "mirror_share_pct": 0.24038876587525435
+          },
+          {
+            "motif_6mer": "GGAAAT",
+            "mirror_6mer": "ATTTCC",
+            "share_pct": 0.290808447911516,
+            "mirror_share_pct": 0.23318629250658318
+          },
+          {
+            "motif_6mer": "ATATCT",
+            "mirror_6mer": "AGATAT",
+            "share_pct": 0.28735879238324585,
+            "mirror_share_pct": 0.22978163763401996
+          },
+          {
+            "motif_6mer": "AATATC",
+            "mirror_6mer": "GATATT",
+            "share_pct": 0.27618797171789317,
+            "mirror_share_pct": 0.2269833073857184
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00013243286768118524,
+        "jsd_T_time_bits": 0.04349730792759273,
+        "jsd_S_comp_bits": 0.0435773409238915,
+        "ratio_T_over_R": 328.44798039340805,
+        "psi_S_synergy": 0.0018399528640253412
+      },
+      "guard": {
+        "N_pairs": 58299985,
+        "L_mb": 58.299985,
+        "H6_bits": 11.598452645571715,
+        "eff_6mers": 3100.8599342048074,
+        "jsd_R_mirror_bits": 0.00014144020136977448,
+        "jsd_T_time_bits": 0.04380382663901143,
+        "jsd_S_comp_bits": 0.043909196676711344,
+        "ratio_T_over_R": 309.698559637177,
+        "psi_S_synergy": 0.0024054984640559042,
+        "PR2_ok_pct": 99.9854968784367,
+        "A_PR2_L1": 0.011236795343943912,
+        "skews": {
+          "N_bp": 58300000,
+          "pA": 0.2770840308747856,
+          "pC": 0.22063451114922814,
+          "pG": 0.221288782161235,
+          "pT": 0.2809926758147513,
+          "H1_bits": 1.9902254079869794,
+          "SW_GC_excess": -0.11615341337907381,
+          "PuPy_skew": -0.0032543739279588535,
+          "AmKe_skew": -0.004562915951972446,
+          "delta_AT": -0.0039086449399656775,
+          "delta_GC": 0.0006542710120068518,
+          "dAT_times_dGC": -2.5573130804468045e-06,
+          "Q_chiral": 1.4849434709566681e-05,
+          "AT_skew": -0.007003777246234525,
+          "GC_skew": 0.0014805080924919897,
+          "chiral_skew_norm": 0.005604565250556278,
+          "gc_pct": 44.19232933104631,
+          "axis_deg_from_PuPy": 54.50268317050317,
+          "mass_pg": 0.05981303539879397
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 7.327505111694336
+    },
+    {
+      "key": "Gorilla_chrX",
+      "species": "Gorilla gorilla",
+      "system": "XY_GreatApe",
+      "role": "homogametic",
+      "chr": "chrX",
+      "acc": "NC_073247.2",
+      "notes": "Gorilla T2T chrX",
+      "fasta_file": "Gorilla_chrX_NC_073247.2.fna.gz",
+      "fasta_sha256": "5ceb1de54ae57ad95ea0d0e0f1dcc8dff48834cbf066b10f9d0993c913a3748f",
+      "length_bp": 177558554,
+      "valid_bp": 177558554,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.05686508913661499,
+        "delta_bic": 2742.3160281929154,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 1277,
+        "n_sat_sectors": 498,
+        "euch_fraction": 0.7194366197183099,
+        "sat_fraction": 0.28056338028169014
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.472870644736375,
+        "eff_6mers": 2842.354225282181,
+        "jsd_R_mirror_bits": 0.0014482729940577949,
+        "jsd_T_time_bits": 0.060101121350668356,
+        "jsd_S_comp_bits": 0.060262529745265185,
+        "ratio_T_over_R": 41.49847549271499,
+        "psi_S_synergy": 0.002685613695209936,
+        "PR2_ok_pct": 99.25813563101089,
+        "A_PR2_L1": 0.022513706169112704,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 177558554,
+          "pA": 0.30293463079227373,
+          "pC": 0.19575004536250054,
+          "pG": 0.19689938452641376,
+          "pT": 0.304415939318812,
+          "H1_bits": 1.9664830188822826,
+          "SW_GC_excess": -0.21470114022217146,
+          "PuPy_skew": -0.00033196936262508414,
+          "AmKe_skew": -0.0026306476904514042,
+          "delta_AT": -0.001481308526538272,
+          "delta_GC": 0.0011493391639132156,
+          "dAT_times_dGC": -1.7025259033890148e-06,
+          "Q_chiral": 8.732944370903023e-07,
+          "AT_skew": -0.00243896787034766,
+          "GC_skew": 0.002927138247057633,
+          "chiral_skew_norm": 0.002651511065222812,
+          "gc_pct": 39.26494298889143,
+          "axis_deg_from_PuPy": 82.80769046754791,
+          "mass_pg": 0.18215241904249344
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.27813248237346205,
+            "mirror_share_pct": 0.27543309108704195
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.27543309108704195,
+            "mirror_share_pct": 0.27813248237346205
+          },
+          {
+            "motif_6mer": "AAATAT",
+            "mirror_6mer": "ATATTT",
+            "share_pct": 0.2111483801323472,
+            "mirror_share_pct": 0.2094886459113833
+          },
+          {
+            "motif_6mer": "ATATTT",
+            "mirror_6mer": "AAATAT",
+            "share_pct": 0.2094886459113833,
+            "mirror_share_pct": 0.2111483801323472
+          },
+          {
+            "motif_6mer": "TGGAAA",
+            "mirror_6mer": "TTTCCA",
+            "share_pct": 0.18050834601041935,
+            "mirror_share_pct": 0.16376682600622064
+          },
+          {
+            "motif_6mer": "GAAATA",
+            "mirror_6mer": "TATTTC",
+            "share_pct": 0.17851801661208663,
+            "mirror_share_pct": 0.17050882748540597
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 1.65889267132745e-05,
+        "jsd_T_time_bits": 0.032741086350068414,
+        "jsd_S_comp_bits": 0.03274664005777188,
+        "ratio_T_over_R": 1973.6711672774416,
+        "psi_S_synergy": 0.0001696250284454013
+      },
+      "guard": {
+        "N_pairs": 101699775,
+        "L_mb": 101.699775,
+        "H6_bits": 11.48740643744234,
+        "eff_6mers": 2871.1369612735143,
+        "jsd_R_mirror_bits": 1.748287932715584e-05,
+        "jsd_T_time_bits": 0.03198153375598293,
+        "jsd_S_comp_bits": 0.031985495853322235,
+        "ratio_T_over_R": 1829.3058687596492,
+        "psi_S_synergy": 0.00012388703335921975,
+        "PR2_ok_pct": 100.0,
+        "A_PR2_L1": 0.0037052982663924286,
+        "skews": {
+          "N_bp": 101700000,
+          "pA": 0.3090435889872173,
+          "pC": 0.19055125860373648,
+          "pG": 0.19069734513274336,
+          "pT": 0.30970780727630287,
+          "H1_bits": 1.9589185460858183,
+          "SW_GC_excess": -0.23750279252704032,
+          "PuPy_skew": -0.0005181317600786439,
+          "AmKe_skew": -0.0008103048180925221,
+          "delta_AT": -0.000664218289085583,
+          "delta_GC": 0.00014608652900688357,
+          "dAT_times_dGC": -9.70333443554036e-08,
+          "Q_chiral": 4.1984466159848383e-07,
+          "AT_skew": -0.0010734816811673084,
+          "GC_skew": 0.0003831791843304927,
+          "chiral_skew_norm": 0.0009617974937720251,
+          "gc_pct": 38.124860373647984,
+          "axis_deg_from_PuPy": 57.40400438225126,
+          "mass_pg": 0.10432933574163085
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 19.377290964126587
+    },
+    {
+      "key": "Gorilla_chrY",
+      "species": "Gorilla gorilla",
+      "system": "XY_GreatApe",
+      "role": "heterogametic",
+      "chr": "chrY",
+      "acc": "NC_073248.2",
+      "notes": "Gorilla T2T chrY (satellite-rich ape Y)",
+      "fasta_file": "Gorilla_chrY_NC_073248.2.fna.gz",
+      "fasta_sha256": "ff9e894c6fe11fce2b67d45a5b886bf76e161e58cfabe19c4f7d3ce3537b3e08",
+      "length_bp": 67405748,
+      "valid_bp": 67405748,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.13148628440137133,
+        "delta_bic": 692.8790398431225,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 215,
+        "n_sat_sectors": 459,
+        "euch_fraction": 0.3189910979228487,
+        "sat_fraction": 0.6810089020771514
+      },
+      "sat_polarity_flips": 4,
+      "all": {
+        "H6_bits": 10.668540450749914,
+        "eff_6mers": 1627.6112597749272,
+        "jsd_R_mirror_bits": 0.062181305668292344,
+        "jsd_T_time_bits": 0.24574517041694657,
+        "jsd_S_comp_bits": 0.2581637378457913,
+        "ratio_T_over_R": 3.9520747880059006,
+        "psi_S_synergy": 0.05053432955681117,
+        "PR2_ok_pct": 92.90972594341241,
+        "A_PR2_L1": 0.1945097764147485,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 67405748,
+          "pA": 0.3323107103566301,
+          "pC": 0.18142559592989013,
+          "pG": 0.1785093164458319,
+          "pT": 0.30775437726764787,
+          "H1_bits": 1.9419323463815474,
+          "SW_GC_excess": -0.2801301752485559,
+          "PuPy_skew": 0.021640053604924048,
+          "AmKe_skew": 0.027472612573040456,
+          "delta_AT": 0.024556333088982252,
+          "delta_GC": -0.002916279484058232,
+          "dAT_times_dGC": -7.161313039109925e-05,
+          "Q_chiral": 0.0005945088087479059,
+          "AT_skew": 0.03836536871605934,
+          "GC_skew": -0.008102241221362936,
+          "chiral_skew_norm": 0.034971936772394616,
+          "gc_pct": 35.99349123757221,
+          "axis_deg_from_PuPy": 51.7726544745854,
+          "mass_pg": 0.06914610763937042
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "ATGGAA",
+            "mirror_6mer": "TTCCAT",
+            "share_pct": 1.3873743666025609,
+            "mirror_share_pct": 0.8108685931998405
+          },
+          {
+            "motif_6mer": "AATGGA",
+            "mirror_6mer": "TCCATT",
+            "share_pct": 1.2406405786521781,
+            "mirror_share_pct": 0.8628463601387792
+          },
+          {
+            "motif_6mer": "GAATGG",
+            "mirror_6mer": "CCATTC",
+            "share_pct": 1.165592077221076,
+            "mirror_share_pct": 0.8032920874412733
+          },
+          {
+            "motif_6mer": "TGGAAT",
+            "mirror_6mer": "ATTCCA",
+            "share_pct": 1.1634082870357203,
+            "mirror_share_pct": 0.8132096400153915
+          },
+          {
+            "motif_6mer": "GGAATG",
+            "mirror_6mer": "CATTCC",
+            "share_pct": 1.111528434602375,
+            "mirror_share_pct": 0.7590733032940532
+          },
+          {
+            "motif_6mer": "TCCATT",
+            "mirror_6mer": "AATGGA",
+            "share_pct": 0.8628463601387792,
+            "mirror_share_pct": 1.2406405786521781
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00011216025076002803,
+        "jsd_T_time_bits": 0.03697018232108604,
+        "jsd_S_comp_bits": 0.036991882556093106,
+        "ratio_T_over_R": 329.61929088572947,
+        "psi_S_synergy": 0.000586965863965785
+      },
+      "guard": {
+        "N_pairs": 17499965,
+        "L_mb": 17.499965,
+        "H6_bits": 11.524950184096031,
+        "eff_6mers": 2946.8342166466173,
+        "jsd_R_mirror_bits": 0.00013743187003768497,
+        "jsd_T_time_bits": 0.0367060317138192,
+        "jsd_S_comp_bits": 0.03673510837983727,
+        "ratio_T_over_R": 267.0852961816942,
+        "psi_S_synergy": 0.0007921495367510155,
+        "PR2_ok_pct": 99.93896592860399,
+        "A_PR2_L1": 0.010340706395698503,
+        "skews": {
+          "N_bp": 17500000,
+          "pA": 0.3000472571428571,
+          "pC": 0.19914022857142857,
+          "pG": 0.19914274285714287,
+          "pT": 0.30166977142857143,
+          "H1_bits": 1.969934175806392,
+          "SW_GC_excess": -0.20343405714285717,
+          "PuPy_skew": -0.0016199999999999548,
+          "AmKe_skew": -0.001625028571428544,
+          "delta_AT": -0.001622514285714305,
+          "delta_GC": 2.514285714294573e-06,
+          "dAT_times_dGC": -4.07946448981034e-09,
+          "Q_chiral": 2.6325462857141676e-06,
+          "AT_skew": -0.0026964739382005034,
+          "GC_skew": 6.312812484240211e-06,
+          "chiral_skew_norm": 0.0022945844630257017,
+          "gc_pct": 39.828297142857146,
+          "axis_deg_from_PuPy": 45.088786795825065,
+          "mass_pg": 0.01795292734565706
+        }
+      },
+      "xray": {
+        "n_blocks": 134,
+        "block_kb": 500,
+        "frac_mirror_pref_gt_1e4": 0.4863651666479632,
+        "max_delta_mir_bits": 0.9313627746662121,
+        "top5_mirror_pairs": [
+          {
+            "delta_mir_bits": 0.93136,
+            "i_mb": 37.25,
+            "j_mb": 49.75
+          },
+          {
+            "delta_mir_bits": 0.92956,
+            "i_mb": 37.25,
+            "j_mb": 49.25
+          },
+          {
+            "delta_mir_bits": 0.92853,
+            "i_mb": 37.25,
+            "j_mb": 47.75
+          },
+          {
+            "delta_mir_bits": 0.92809,
+            "i_mb": 37.25,
+            "j_mb": 50.25
+          },
+          {
+            "delta_mir_bits": 0.92739,
+            "i_mb": 36.75,
+            "j_mb": 49.75
+          }
+        ]
+      },
+      "runtime_seconds": 6.7426838874816895
+    },
+    {
+      "key": "Gorilla_chrM",
+      "species": "Gorilla gorilla",
+      "system": "XY_GreatApe",
+      "role": "mitochondrial",
+      "chr": "chrM",
+      "acc": "NC_011120.1",
+      "notes": "Gorilla complete mtDNA (Maternal)",
+      "fasta_file": "Gorilla_chrM_NC_011120.1.fna.gz",
+      "fasta_sha256": "7aa45751ab41816df3aed60ac6f37627db2b2ba81e1f01ea49c4cfde33872ad7",
+      "length_bp": 16412,
+      "valid_bp": 16412,
+      "n_gaps": 0,
+      "partition": {
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0,
+        "inb_raw_threshold": null,
+        "delta_bic": null
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.274661696381191,
+        "eff_6mers": 2477.486870299797,
+        "jsd_R_mirror_bits": 0.3624104754413087,
+        "jsd_T_time_bits": 0.11183239381071962,
+        "jsd_S_comp_bits": 0.37119938266435343,
+        "ratio_T_over_R": 0.30857936342634923,
+        "psi_S_synergy": 0.02425125049805036,
+        "PR2_ok_pct": 84.56973293768579,
+        "A_PR2_L1": 0.5582982873163893,
+        "phase": "Phase III (Inverted)",
+        "skews": {
+          "N_bp": 16412,
+          "pA": 0.30946868145259565,
+          "pC": 0.3070314404094565,
+          "pG": 0.13094077504265172,
+          "pT": 0.2525591030952961,
+          "H1_bits": 1.9321620015587788,
+          "SW_GC_excess": -0.12405556909578358,
+          "PuPy_skew": -0.1191810870095052,
+          "AmKe_skew": 0.23300024372410433,
+          "delta_AT": 0.05690957835729954,
+          "delta_GC": -0.1760906653668048,
+          "dAT_times_dGC": -0.01002124551868119,
+          "Q_chiral": -0.027769222320518393,
+          "AT_skew": 0.10125758889852558,
+          "GC_skew": -0.4020589872008904,
+          "chiral_skew_norm": 0.2617121416294232,
+          "gc_pct": 43.797221545210824,
+          "axis_deg_from_PuPy": 62.90997094928755,
+          "mass_pg": 1.683782821443051e-05
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "ACCCCC",
+            "mirror_6mer": "GGGGGT",
+            "share_pct": 0.17675382458706648,
+            "mirror_share_pct": 0.012189918937039069
+          },
+          {
+            "motif_6mer": "AACCCC",
+            "mirror_6mer": "GGGGTT",
+            "share_pct": 0.17675382458706648,
+            "mirror_share_pct": 0.0
+          },
+          {
+            "motif_6mer": "CCCCCT",
+            "mirror_6mer": "AGGGGG",
+            "share_pct": 0.17065886511854697,
+            "mirror_share_pct": 0.006094959468519534
+          },
+          {
+            "motif_6mer": "CCCCCC",
+            "mirror_6mer": "GGGGGG",
+            "share_pct": 0.17065886511854697,
+            "mirror_share_pct": 0.006094959468519534
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.17065886511854697,
+            "mirror_share_pct": 0.0365697568111172
+          },
+          {
+            "motif_6mer": "CCCCAC",
+            "mirror_6mer": "GTGGGG",
+            "share_pct": 0.16456390565002743,
+            "mirror_share_pct": 0.0
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.3624104754413087,
+        "jsd_T_time_bits": 0.11183239381071962,
+        "jsd_S_comp_bits": 0.37119938266435343,
+        "ratio_T_over_R": 0.30857936342634923,
+        "psi_S_synergy": 0.02425125049805036
+      },
+      "guard": {
+        "N_pairs": 16407,
+        "L_mb": 0.016407,
+        "H6_bits": 11.274661696381191,
+        "eff_6mers": 2477.486870299797,
+        "jsd_R_mirror_bits": 0.3624104754413087,
+        "jsd_T_time_bits": 0.11183239381071962,
+        "jsd_S_comp_bits": 0.37119938266435343,
+        "ratio_T_over_R": 0.30857936342634923,
+        "psi_S_synergy": 0.02425125049805036,
+        "PR2_ok_pct": 84.56973293768579,
+        "A_PR2_L1": 0.5582982873163893,
+        "skews": {
+          "N_bp": 16412,
+          "pA": 0.30946868145259565,
+          "pC": 0.3070314404094565,
+          "pG": 0.13094077504265172,
+          "pT": 0.2525591030952961,
+          "H1_bits": 1.9321620015587788,
+          "SW_GC_excess": -0.12405556909578358,
+          "PuPy_skew": -0.1191810870095052,
+          "AmKe_skew": 0.23300024372410433,
+          "delta_AT": 0.05690957835729954,
+          "delta_GC": -0.1760906653668048,
+          "dAT_times_dGC": -0.01002124551868119,
+          "Q_chiral": -0.027769222320518393,
+          "AT_skew": 0.10125758889852558,
+          "GC_skew": -0.4020589872008904,
+          "chiral_skew_norm": 0.2617121416294232,
+          "gc_pct": 43.797221545210824,
+          "axis_deg_from_PuPy": 62.90997094928755,
+          "mass_pg": 1.683782821443051e-05
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 0.030314922332763672
+    },
+    {
+      "key": "Chicken_chr3",
+      "species": "Gallus gallus",
+      "system": "ZW_Bird",
+      "role": "autosome",
+      "chr": "chr3",
+      "acc": "NC_052534.1",
+      "notes": "Chicken macro-autosome reference",
+      "fasta_file": "Chicken_chr3_NC_052534.1.fna.gz",
+      "fasta_sha256": "408d61d77619a8194dc9383c12e3961af7b030aceca1975061ae1ca7b4cd4379",
+      "length_bp": 110642502,
+      "valid_bp": 110629012,
+      "n_gaps": 13490,
+      "partition": {
+        "inb_raw_threshold": 0.11380056658065148,
+        "delta_bic": 785.4745078914098,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 1097,
+        "n_sat_sectors": 9,
+        "euch_fraction": 0.9918625678119349,
+        "sat_fraction": 0.0081374321880651
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.544697979638164,
+        "eff_6mers": 2987.448193502236,
+        "jsd_R_mirror_bits": 0.00012910543806197931,
+        "jsd_T_time_bits": 0.0361214753049217,
+        "jsd_S_comp_bits": 0.036225963743571815,
+        "ratio_T_over_R": 279.7827562273632,
+        "psi_S_synergy": 0.0028926957652773127,
+        "PR2_ok_pct": 99.98290895113945,
+        "A_PR2_L1": 0.00783577918354407,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 110629012,
+          "pA": 0.2978600405470493,
+          "pC": 0.20033818976888268,
+          "pG": 0.20174126656757993,
+          "pT": 0.30006050311648813,
+          "H1_bits": 1.972144635822131,
+          "SW_GC_excess": -0.19584108732707484,
+          "PuPy_skew": -0.00079738577074151,
+          "AmKe_skew": -0.0036035393681361216,
+          "delta_AT": -0.0022004625694388436,
+          "delta_GC": 0.0014030767986972503,
+          "dAT_times_dGC": -3.0874179775813786e-06,
+          "Q_chiral": 2.873411016458595e-06,
+          "AT_skew": -0.003680192280994932,
+          "GC_skew": 0.0034895510740124633,
+          "chiral_skew_norm": 0.003690707255403483,
+          "gc_pct": 40.20794563364626,
+          "axis_deg_from_PuPy": 77.5227295774411,
+          "mass_pg": 0.11349294718056373
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.3038499498689073,
+            "mirror_share_pct": 0.2957218782892329
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.2957218782892329,
+            "mirror_share_pct": 0.3038499498689073
+          },
+          {
+            "motif_6mer": "TTTTCT",
+            "mirror_6mer": "AGAAAA",
+            "share_pct": 0.12909369913825539,
+            "mirror_share_pct": 0.12705625770803006
+          },
+          {
+            "motif_6mer": "AGAAAA",
+            "mirror_6mer": "TTTTCT",
+            "share_pct": 0.12705625770803006,
+            "mirror_share_pct": 0.12909369913825539
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.12590194861024936,
+            "mirror_share_pct": 0.12256557047406408
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.12294250617788127,
+            "mirror_share_pct": 0.1212304768660593
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 6.247147063492864e-05,
+        "jsd_T_time_bits": 0.03620754113093804,
+        "jsd_S_comp_bits": 0.03625345745123633,
+        "ratio_T_over_R": 579.5852212688893,
+        "psi_S_synergy": 0.0012681424604957243
+      },
+      "guard": {
+        "N_pairs": 106899240,
+        "L_mb": 106.89924,
+        "H6_bits": 11.543582280022965,
+        "eff_6mers": 2985.138761347034,
+        "jsd_R_mirror_bits": 6.8399544254163e-05,
+        "jsd_T_time_bits": 0.03618285310432731,
+        "jsd_S_comp_bits": 0.03623406121772711,
+        "ratio_T_over_R": 528.9926051243407,
+        "psi_S_synergy": 0.0014152591353741588,
+        "PR2_ok_pct": 99.99233410409917,
+        "A_PR2_L1": 0.007690082735854809,
+        "skews": {
+          "N_bp": 106899300,
+          "pA": 0.297959088600206,
+          "pC": 0.20022728867261058,
+          "pG": 0.20161227435539802,
+          "pT": 0.3002013483717854,
+          "H1_bits": 1.9720069975003405,
+          "SW_GC_excess": -0.1963208739439828,
+          "PuPy_skew": -0.0008572740887919927,
+          "AmKe_skew": -0.0036272454543668786,
+          "delta_AT": -0.0022422597715794357,
+          "delta_GC": 0.001384985682787443,
+          "dAT_times_dGC": -3.1054976807277608e-06,
+          "Q_chiral": 3.1095435417172636e-06,
+          "AT_skew": -0.0037485925731400864,
+          "GC_skew": 0.003446613549823386,
+          "chiral_skew_norm": 0.003727174325080506,
+          "gc_pct": 40.18395630280086,
+          "axis_deg_from_PuPy": 76.70254924474713,
+          "mass_pg": 0.10966663963138583
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 11.795257091522217
+    },
+    {
+      "key": "Chicken_chrZ",
+      "species": "Gallus gallus",
+      "system": "ZW_Bird",
+      "role": "homogametic",
+      "chr": "chrZ",
+      "acc": "NC_052572.1",
+      "notes": "Chicken chrZ (Male ZZ homogametic, DMRT1)",
+      "fasta_file": "Chicken_chrZ_NC_052572.1.fna.gz",
+      "fasta_sha256": "3e042448bb1e8023db22147ced1d3469eeefdca17d8e815354a22e06a1e7940d",
+      "length_bp": 86044486,
+      "valid_bp": 85224712,
+      "n_gaps": 819774,
+      "partition": {
+        "inb_raw_threshold": 0.1762545305717158,
+        "delta_bic": 368.56083826626184,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 844,
+        "n_sat_sectors": 10,
+        "euch_fraction": 0.9882903981264637,
+        "sat_fraction": 0.0117096018735363
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.570510976846238,
+        "eff_6mers": 3041.381284901557,
+        "jsd_R_mirror_bits": 5.309919210997258e-05,
+        "jsd_T_time_bits": 0.03649467329958802,
+        "jsd_S_comp_bits": 0.036505884696735276,
+        "ratio_T_over_R": 687.2924398549171,
+        "psi_S_synergy": 0.0003072063984576941,
+        "PR2_ok_pct": 99.94921615567378,
+        "A_PR2_L1": 0.005685306846169002,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 85224712,
+          "pA": 0.2942067084955359,
+          "pC": 0.20635203789248358,
+          "pG": 0.20642741509059015,
+          "pT": 0.29301383852139035,
+          "H1_bits": 1.9779351554142766,
+          "SW_GC_excess": -0.17444109403385255,
+          "PuPy_skew": 0.0012682471722521016,
+          "AmKe_skew": 0.001117492776038953,
+          "delta_AT": 0.0011928699741455273,
+          "delta_GC": 7.537719810657428e-05,
+          "dAT_times_dGC": 8.991519635655156e-08,
+          "Q_chiral": 1.4172570532235533e-06,
+          "AT_skew": 0.002031383234468367,
+          "GC_skew": 0.00018260889092671279,
+          "chiral_skew_norm": 0.001690337538607215,
+          "gc_pct": 41.27794529830737,
+          "axis_deg_from_PuPy": 41.38429929025904,
+          "mass_pg": 0.08743247121596673
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.29792286855291306,
+            "mirror_share_pct": 0.29644323965182046
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.29644323965182046,
+            "mirror_share_pct": 0.29792286855291306
+          },
+          {
+            "motif_6mer": "AGAAAA",
+            "mirror_6mer": "TTTTCT",
+            "share_pct": 0.12563586494670193,
+            "mirror_share_pct": 0.12482506116347034
+          },
+          {
+            "motif_6mer": "AAGAAA",
+            "mirror_6mer": "TTTCTT",
+            "share_pct": 0.125606530511708,
+            "mirror_share_pct": 0.12190452481547702
+          },
+          {
+            "motif_6mer": "TTTTCT",
+            "mirror_6mer": "AGAAAA",
+            "share_pct": 0.12482506116347034,
+            "mirror_share_pct": 0.12563586494670193
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.12190452481547702,
+            "mirror_share_pct": 0.125606530511708
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 3.14181733728838e-05,
+        "jsd_T_time_bits": 0.0367344913057345,
+        "jsd_S_comp_bits": 0.036741631206726924,
+        "ratio_T_over_R": 1169.2115537639459,
+        "psi_S_synergy": 0.00019436504327768385
+      },
+      "guard": {
+        "N_pairs": 82016210,
+        "L_mb": 82.01621,
+        "H6_bits": 11.56676781521963,
+        "eff_6mers": 3033.5004608756003,
+        "jsd_R_mirror_bits": 3.0307620883531393e-05,
+        "jsd_T_time_bits": 0.03672774986237372,
+        "jsd_S_comp_bits": 0.03673359364597458,
+        "ratio_T_over_R": 1211.8321660256383,
+        "psi_S_synergy": 0.0001591108527683024,
+        "PR2_ok_pct": 99.98509518263134,
+        "A_PR2_L1": 0.004486978854545947,
+        "skews": {
+          "N_bp": 82016850,
+          "pA": 0.29445293253764315,
+          "pC": 0.2056828200546595,
+          "pG": 0.20600465636024792,
+          "pT": 0.2938595910474494,
+          "H1_bits": 1.9773774464012344,
+          "SW_GC_excess": -0.17662504717018512,
+          "PuPy_skew": 0.0009151777957821516,
+          "AmKe_skew": 0.00027150518460539175,
+          "delta_AT": 0.0005933414901937439,
+          "delta_GC": 0.00032183630558843546,
+          "dAT_times_dGC": 1.9095883315629146e-07,
+          "Q_chiral": 2.484755163905886e-07,
+          "AT_skew": 0.0010085481209510985,
+          "GC_skew": 0.0007817490791584876,
+          "chiral_skew_norm": 0.0009546022539048845,
+          "gc_pct": 41.16874764149075,
+          "axis_deg_from_PuPy": 16.524007750990275,
+          "mass_pg": 0.08414136331529387
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 12.389855861663818
+    },
+    {
+      "key": "Chicken_chrW",
+      "species": "Gallus gallus",
+      "system": "ZW_Bird",
+      "role": "heterogametic",
+      "chr": "chrW",
+      "acc": "NC_052571.1",
+      "notes": "Chicken chrW (MATERNAL heterogametic W!)",
+      "fasta_file": "Chicken_chrW_NC_052571.1.fna.gz",
+      "fasta_sha256": "5c94a6306635992b36f034b5f48d5229c4b64d96dc95d18d55210a7ba6d3cf82",
+      "length_bp": 9109940,
+      "valid_bp": 8748182,
+      "n_gaps": 361758,
+      "partition": {
+        "inb_raw_threshold": 0.06892520006239623,
+        "delta_bic": 355.70381928278584,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 116,
+        "n_sat_sectors": 59,
+        "euch_fraction": 0.6628571428571428,
+        "sat_fraction": 0.33714285714285713
+      },
+      "sat_polarity_flips": 7,
+      "all": {
+        "H6_bits": 11.705112717166768,
+        "eff_6mers": 3338.7971221690714,
+        "jsd_R_mirror_bits": 0.008346066825642713,
+        "jsd_T_time_bits": 0.03764877271279717,
+        "jsd_S_comp_bits": 0.039143866316170194,
+        "ratio_T_over_R": 4.51095989276337,
+        "psi_S_synergy": 0.03971161596098522,
+        "PR2_ok_pct": 86.2542840705065,
+        "A_PR2_L1": 0.06476817379666491,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 8748182,
+          "pA": 0.2676077155230652,
+          "pC": 0.23030762277236574,
+          "pG": 0.2341923156148329,
+          "pT": 0.2678923460897361,
+          "H1_bits": 1.9963370684222648,
+          "SW_GC_excess": -0.07100012322560278,
+          "PuPy_skew": 0.003600062275796234,
+          "AmKe_skew": -0.004169323409138004,
+          "delta_AT": -0.0002846305666708848,
+          "delta_GC": 0.0038846928424671467,
+          "dAT_times_dGC": -1.1057023250937542e-06,
+          "Q_chiral": -1.5009823920831876e-05,
+          "AT_skew": -0.0005315229391638983,
+          "GC_skew": 0.008363171921949618,
+          "chiral_skew_norm": 0.005508512147540142,
+          "gc_pct": 46.44999383871986,
+          "axis_deg_from_PuPy": 49.19056057009638,
+          "mass_pg": 0.008975541295750117
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "ATGGGG",
+            "mirror_6mer": "CCCCAT",
+            "share_pct": 0.22354665524775658,
+            "mirror_share_pct": 0.13619016417579116
+          },
+          {
+            "motif_6mer": "TATGGG",
+            "mirror_6mer": "CCCATA",
+            "share_pct": 0.20454816163854347,
+            "mirror_share_pct": 0.0805778468419634
+          },
+          {
+            "motif_6mer": "GGAAAG",
+            "mirror_6mer": "CTTTCC",
+            "share_pct": 0.15979539239662452,
+            "mirror_share_pct": 0.08222392571063168
+          },
+          {
+            "motif_6mer": "TGGGGT",
+            "mirror_6mer": "ACCCCA",
+            "share_pct": 0.15977253019011525,
+            "mirror_share_pct": 0.07903464790258688
+          },
+          {
+            "motif_6mer": "GAAAGG",
+            "mirror_6mer": "CCTTTC",
+            "share_pct": 0.15435418724741548,
+            "mirror_share_pct": 0.08225821902039561
+          },
+          {
+            "motif_6mer": "AGGAAA",
+            "mirror_6mer": "TTTCCT",
+            "share_pct": 0.14477492272002646,
+            "mirror_share_pct": 0.08952840069034719
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00041006282877748354,
+        "jsd_T_time_bits": 0.02709245700252737,
+        "jsd_S_comp_bits": 0.02716385014423165,
+        "ratio_T_over_R": 66.06903894044203,
+        "psi_S_synergy": 0.0026351667439250587
+      },
+      "guard": {
+        "N_pairs": 2799845,
+        "L_mb": 2.799845,
+        "H6_bits": 11.720044590545342,
+        "eff_6mers": 3373.533073638552,
+        "jsd_R_mirror_bits": 0.000659434254254663,
+        "jsd_T_time_bits": 0.028022848106498098,
+        "jsd_S_comp_bits": 0.028181564252903787,
+        "ratio_T_over_R": 42.49528732499862,
+        "psi_S_synergy": 0.00566381210798075,
+        "PR2_ok_pct": 100.0,
+        "A_PR2_L1": 0.023128066017940284,
+        "skews": {
+          "N_bp": 2799900,
+          "pA": 0.27405943069395333,
+          "pC": 0.22624593735490553,
+          "pG": 0.22446301653630488,
+          "pT": 0.27523161541483626,
+          "H1_bits": 1.9929713440645371,
+          "SW_GC_excess": -0.09858209221757924,
+          "PuPy_skew": -0.002955105539483638,
+          "AmKe_skew": 0.0006107360977176679,
+          "delta_AT": -0.0011721847208829295,
+          "delta_GC": -0.0017829208186006529,
+          "dAT_times_dGC": 2.0899125421077706e-06,
+          "Q_chiral": -1.8047896255281007e-06,
+          "AT_skew": -0.0021339956825925993,
+          "GC_skew": -0.0039558140640600726,
+          "chiral_skew_norm": 0.0030175565165448497,
+          "gc_pct": 45.07089538912104,
+          "axis_deg_from_PuPy": 11.677003476590041,
+          "mass_pg": 0.002872604658613127
+        }
+      },
+      "xray": {
+        "n_blocks": 45,
+        "block_kb": 200,
+        "frac_mirror_pref_gt_1e4": 0.48731501057082455,
+        "max_delta_mir_bits": 0.07958774944323821,
+        "top5_mirror_pairs": [
+          {
+            "delta_mir_bits": 0.07959,
+            "i_mb": 4.5,
+            "j_mb": 5.3
+          },
+          {
+            "delta_mir_bits": 0.05861,
+            "i_mb": 0.3,
+            "j_mb": 0.7
+          },
+          {
+            "delta_mir_bits": 0.0561,
+            "i_mb": 6.3,
+            "j_mb": 8.5
+          },
+          {
+            "delta_mir_bits": 0.03235,
+            "i_mb": 0.3,
+            "j_mb": 3.5
+          },
+          {
+            "delta_mir_bits": 0.03001,
+            "i_mb": 0.7,
+            "j_mb": 5.3
+          }
+        ]
+      },
+      "runtime_seconds": 1.1818921566009521
+    },
+    {
+      "key": "Chicken_chrM",
+      "species": "Gallus gallus",
+      "system": "ZW_Bird",
+      "role": "mitochondrial",
+      "chr": "chrM",
+      "acc": "NC_053523.1",
+      "notes": "Chicken complete mtDNA (Maternal)",
+      "fasta_file": "Chicken_chrM_NC_053523.1.fna.gz",
+      "fasta_sha256": "a0a788c472cf74700c2f9620e82105f563222df8595be21ae52ba5ca874e13e7",
+      "length_bp": 16784,
+      "valid_bp": 16784,
+      "n_gaps": 0,
+      "partition": {
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0,
+        "inb_raw_threshold": null,
+        "delta_bic": null
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.225406076448285,
+        "eff_6mers": 2394.329643965203,
+        "jsd_R_mirror_bits": 0.39969815114233104,
+        "jsd_T_time_bits": 0.11269545702844584,
+        "jsd_S_comp_bits": 0.402953653567471,
+        "ratio_T_over_R": 0.28195140934818935,
+        "psi_S_synergy": 0.008144902386552877,
+        "PR2_ok_pct": 56.4809550881182,
+        "A_PR2_L1": 0.5942547231658621,
+        "phase": "Phase III (Inverted)",
+        "skews": {
+          "N_bp": 16784,
+          "pA": 0.3025500476644423,
+          "pC": 0.3244756911344137,
+          "pG": 0.13506911344137273,
+          "pT": 0.2379051477597712,
+          "H1_bits": 1.9316549756545633,
+          "SW_GC_excess": -0.08091039084842705,
+          "PuPy_skew": -0.12476167778836983,
+          "AmKe_skew": 0.25405147759771207,
+          "delta_AT": 0.06464489990467112,
+          "delta_GC": -0.18940657769304098,
+          "dAT_times_dGC": -0.012244169256252949,
+          "Q_chiral": -0.03169588858970501,
+          "AT_skew": 0.11961195017087424,
+          "GC_skew": -0.41216128614028263,
+          "chiral_skew_norm": 0.2830329124221242,
+          "gc_pct": 45.95448045757865,
+          "axis_deg_from_PuPy": 63.84489091841301,
+          "mass_pg": 1.7220069396053107e-05
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "CCTCCT",
+            "mirror_6mer": "AGGAGG",
+            "share_pct": 0.23839322963227844,
+            "mirror_share_pct": 0.023839322963227844
+          },
+          {
+            "motif_6mer": "TCCTCC",
+            "mirror_6mer": "GGAGGA",
+            "share_pct": 0.20859407592824364,
+            "mirror_share_pct": 0.029799153704034805
+          },
+          {
+            "motif_6mer": "CCCCCA",
+            "mirror_6mer": "TGGGGG",
+            "share_pct": 0.19667441444662973,
+            "mirror_share_pct": 0.017879492222420884
+          },
+          {
+            "motif_6mer": "CTAGCC",
+            "mirror_6mer": "GGCTAG",
+            "share_pct": 0.19667441444662973,
+            "mirror_share_pct": 0.0
+          },
+          {
+            "motif_6mer": "TCCCCC",
+            "mirror_6mer": "GGGGGA",
+            "share_pct": 0.19667441444662973,
+            "mirror_share_pct": 0.005959830740806961
+          },
+          {
+            "motif_6mer": "CCCCCC",
+            "mirror_6mer": "GGGGGG",
+            "share_pct": 0.19667441444662973,
+            "mirror_share_pct": 0.017879492222420884
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.39969815114233104,
+        "jsd_T_time_bits": 0.11269545702844584,
+        "jsd_S_comp_bits": 0.402953653567471,
+        "ratio_T_over_R": 0.28195140934818935,
+        "psi_S_synergy": 0.008144902386552877
+      },
+      "guard": {
+        "N_pairs": 16779,
+        "L_mb": 0.016779,
+        "H6_bits": 11.225406076448285,
+        "eff_6mers": 2394.329643965203,
+        "jsd_R_mirror_bits": 0.39969815114233104,
+        "jsd_T_time_bits": 0.11269545702844584,
+        "jsd_S_comp_bits": 0.402953653567471,
+        "ratio_T_over_R": 0.28195140934818935,
+        "psi_S_synergy": 0.008144902386552877,
+        "PR2_ok_pct": 56.4809550881182,
+        "A_PR2_L1": 0.5942547231658621,
+        "skews": {
+          "N_bp": 16784,
+          "pA": 0.3025500476644423,
+          "pC": 0.3244756911344137,
+          "pG": 0.13506911344137273,
+          "pT": 0.2379051477597712,
+          "H1_bits": 1.9316549756545633,
+          "SW_GC_excess": -0.08091039084842705,
+          "PuPy_skew": -0.12476167778836983,
+          "AmKe_skew": 0.25405147759771207,
+          "delta_AT": 0.06464489990467112,
+          "delta_GC": -0.18940657769304098,
+          "dAT_times_dGC": -0.012244169256252949,
+          "Q_chiral": -0.03169588858970501,
+          "AT_skew": 0.11961195017087424,
+          "GC_skew": -0.41216128614028263,
+          "chiral_skew_norm": 0.2830329124221242,
+          "gc_pct": 45.95448045757865,
+          "axis_deg_from_PuPy": 63.84489091841301,
+          "mass_pg": 1.7220069396053107e-05
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 0.035819053649902344
+    },
+    {
+      "key": "Celegans_chrI",
+      "species": "Caenorhabditis elegans",
+      "system": "1Sex_SelfMeiosis",
+      "role": "autosome",
+      "chr": "chrI",
+      "acc": "NC_003279.8",
+      "notes": "C. elegans autosome I (15.1 Mb)",
+      "fasta_file": "Celegans_chrI_NC_003279.8.fna.gz",
+      "fasta_sha256": "3b6f001dd8703cb187b4ebfbd8fa6d28bde4be73283004e07c454dc89c46b6e4",
+      "length_bp": 15072434,
+      "valid_bp": 15072434,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.0628632031400236,
+        "delta_bic": 92.69541185905729,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 137,
+        "n_sat_sectors": 164,
+        "euch_fraction": 0.45514950166112955,
+        "sat_fraction": 0.5448504983388704
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.397980356324297,
+        "eff_6mers": 2698.5717972599573,
+        "jsd_R_mirror_bits": 0.00020304674437185,
+        "jsd_T_time_bits": 0.04079953843588542,
+        "jsd_S_comp_bits": 0.04082715195251891,
+        "ratio_T_over_R": 200.93667870471796,
+        "psi_S_synergy": 0.000676809534913785,
+        "PR2_ok_pct": 99.97209909785278,
+        "A_PR2_L1": 0.011788942578531966,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 15072434,
+          "pA": 0.32084658655662385,
+          "pC": 0.17886228594532244,
+          "pG": 0.1786144825712954,
+          "pT": 0.32167664492675835,
+          "H1_bits": 1.9405678667886122,
+          "SW_GC_excess": -0.2850464629667644,
+          "PuPy_skew": -0.001077861744161579,
+          "AmKe_skew": -0.000582254996107423,
+          "delta_AT": -0.000830058370134501,
+          "delta_GC": -0.0002478033740270502,
+          "dAT_times_dGC": 2.0569126475872345e-07,
+          "Q_chiral": 6.275903856511404e-07,
+          "AT_skew": -0.00129187293075483,
+          "GC_skew": -0.0006932013374053165,
+          "chiral_skew_norm": 0.0012250742100048864,
+          "gc_pct": 35.74767685166178,
+          "axis_deg_from_PuPy": 28.37767409012096,
+          "mass_pg": 0.015461531257930941
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.6753456924560732,
+            "mirror_share_pct": 0.6613001792876251
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.6613001792876251,
+            "mirror_share_pct": 0.6753456924560732
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.46107365972664394,
+            "mirror_share_pct": 0.4555801855162164
+          },
+          {
+            "motif_6mer": "AAAAAT",
+            "mirror_6mer": "ATTTTT",
+            "share_pct": 0.4555801855162164,
+            "mirror_share_pct": 0.46107365972664394
+          },
+          {
+            "motif_6mer": "AATTTT",
+            "mirror_6mer": "AAAATT",
+            "share_pct": 0.43005676125593295,
+            "mirror_share_pct": 0.4221151083212931
+          },
+          {
+            "motif_6mer": "AAAATT",
+            "mirror_6mer": "AATTTT",
+            "share_pct": 0.4221151083212931,
+            "mirror_share_pct": 0.43005676125593295
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00022874023698613033,
+        "jsd_T_time_bits": 0.02782879678456615,
+        "jsd_S_comp_bits": 0.027850460955878436,
+        "ratio_T_over_R": 121.66113470562485,
+        "psi_S_synergy": 0.0007784803446586613
+      },
+      "guard": {
+        "N_pairs": 4249965,
+        "L_mb": 4.249965,
+        "H6_bits": 11.417141153739953,
+        "eff_6mers": 2734.651271208326,
+        "jsd_R_mirror_bits": 0.000357009657139997,
+        "jsd_T_time_bits": 0.026776786499447307,
+        "jsd_S_comp_bits": 0.02682227071513372,
+        "ratio_T_over_R": 75.00297530872425,
+        "psi_S_synergy": 0.0016986435503509884,
+        "PR2_ok_pct": 100.0,
+        "A_PR2_L1": 0.015831659790139445,
+        "skews": {
+          "N_bp": 4250000,
+          "pA": 0.32450117647058824,
+          "pC": 0.17498376470588237,
+          "pG": 0.17509176470588236,
+          "pT": 0.32542329411764703,
+          "H1_bits": 1.9341345236783885,
+          "SW_GC_excess": -0.2998489411764705,
+          "PuPy_skew": -0.000814117647058854,
+          "AmKe_skew": -0.001030117647058848,
+          "delta_AT": -0.0009221176470587955,
+          "delta_GC": 0.00010799999999999699,
+          "dAT_times_dGC": -9.958870588234714e-08,
+          "Q_chiral": 8.386369550173524e-07,
+          "AT_skew": -0.001418807398072276,
+          "GC_skew": 0.0003085048537424779,
+          "chiral_skew_norm": 0.001312985114171026,
+          "gc_pct": 35.00755294117647,
+          "axis_deg_from_PuPy": 51.6801459221692,
+          "mass_pg": 0.0043596632314187225
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 1.4282300472259521
+    },
+    {
+      "key": "Celegans_chrX",
+      "species": "Caenorhabditis elegans",
+      "system": "1Sex_SelfMeiosis",
+      "role": "homogametic",
+      "chr": "chrX",
+      "acc": "NC_003284.9",
+      "notes": "C. elegans chrX (XX hermaphrodite, NO chrY)",
+      "fasta_file": "Celegans_chrX_NC_003284.9.fna.gz",
+      "fasta_sha256": "cdfd34fc8c621ecde3fd35bfc085b812e4a582e3c8376824a58a295e5d55049b",
+      "length_bp": 17718942,
+      "valid_bp": 17718942,
+      "n_gaps": 0,
+      "partition": {
+        "inb_raw_threshold": 0.08675012183151445,
+        "delta_bic": 358.162725408574,
+        "entropy_inversion_ok": true,
+        "n_euch_sectors": 326,
+        "n_sat_sectors": 28,
+        "euch_fraction": 0.9209039548022598,
+        "sat_fraction": 0.07909604519774012
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.442231971251847,
+        "eff_6mers": 2782.627294040375,
+        "jsd_R_mirror_bits": 0.0003086882716357289,
+        "jsd_T_time_bits": 0.02526734467030074,
+        "jsd_S_comp_bits": 0.025266692101462745,
+        "ratio_T_over_R": 81.85391863581314,
+        "psi_S_synergy": -2.582656968942964e-05,
+        "PR2_ok_pct": 99.88425959324768,
+        "A_PR2_L1": 0.01173377387142355,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 17718942,
+          "pA": 0.3243534518031607,
+          "pC": 0.17606813093016502,
+          "pG": 0.1759647387524605,
+          "pT": 0.3236136785142138,
+          "H1_bits": 1.9358698575432178,
+          "SW_GC_excess": -0.29593426063474904,
+          "PuPy_skew": 0.0006363811112424234,
+          "AmKe_skew": 0.0008431654666514188,
+          "delta_AT": 0.0007397732889469211,
+          "delta_GC": -0.00010339217770452547,
+          "dAT_times_dGC": -7.648677135186133e-08,
+          "Q_chiral": 5.365745766288663e-07,
+          "AT_skew": 0.001141683357587259,
+          "GC_skew": -0.0002937003518953741,
+          "chiral_skew_norm": 0.0010563659038892,
+          "gc_pct": 35.203286968262546,
+          "axis_deg_from_PuPy": 52.95623442841404,
+          "mass_pg": 0.018176202306536587
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.547086995117145,
+            "mirror_share_pct": 0.5354271534460561
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.5354271534460561,
+            "mirror_share_pct": 0.547086995117145
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.349281675305917,
+            "mirror_share_pct": 0.34805699687289365
+          },
+          {
+            "motif_6mer": "AAAAAT",
+            "mirror_6mer": "ATTTTT",
+            "share_pct": 0.34805699687289365,
+            "mirror_share_pct": 0.349281675305917
+          },
+          {
+            "motif_6mer": "AAAATT",
+            "mirror_6mer": "AATTTT",
+            "share_pct": 0.3144940353927552,
+            "mirror_share_pct": 0.31295895459191486
+          },
+          {
+            "motif_6mer": "AATTTT",
+            "mirror_6mer": "AAAATT",
+            "share_pct": 0.31295895459191486,
+            "mirror_share_pct": 0.3144940353927552
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00012367086369801216,
+        "jsd_T_time_bits": 0.024802033745055664,
+        "jsd_S_comp_bits": 0.02481902843299455,
+        "ratio_T_over_R": 200.5487226612967,
+        "psi_S_synergy": 0.0006852134834416021
+      },
+      "guard": {
+        "N_pairs": 12599915,
+        "L_mb": 12.599915,
+        "H6_bits": 11.440572921449304,
+        "eff_6mers": 2779.429207313154,
+        "jsd_R_mirror_bits": 0.00017629823035499845,
+        "jsd_T_time_bits": 0.02461274284644304,
+        "jsd_S_comp_bits": 0.024651165129944162,
+        "ratio_T_over_R": 139.60856440182195,
+        "psi_S_synergy": 0.0015610728044751143,
+        "PR2_ok_pct": 99.97012288757995,
+        "A_PR2_L1": 0.011901826321844233,
+        "skews": {
+          "N_bp": 12600000,
+          "pA": 0.325250873015873,
+          "pC": 0.1754034126984127,
+          "pG": 0.17600468253968254,
+          "pT": 0.32334103174603174,
+          "H1_bits": 1.9353145221656685,
+          "SW_GC_excess": -0.2971838095238095,
+          "PuPy_skew": 0.0025111111111111306,
+          "AmKe_skew": 0.0013085714285714367,
+          "delta_AT": 0.0019098412698412837,
+          "delta_GC": 0.000601269841269847,
+          "dAT_times_dGC": 1.1483299571680715e-06,
+          "Q_chiral": 3.2859682539683e-06,
+          "AT_skew": 0.0029445962180831998,
+          "GC_skew": 0.0017110301368056385,
+          "chiral_skew_norm": 0.0028316140619828946,
+          "gc_pct": 35.14080952380952,
+          "axis_deg_from_PuPy": 27.524583885697115,
+          "mass_pg": 0.012925146550642898
+        }
+      },
+      "xray": {
+        "n_blocks": 88,
+        "block_kb": 200,
+        "frac_mirror_pref_gt_1e4": 0.39681295715778475,
+        "max_delta_mir_bits": 0.006073353716622876,
+        "top5_mirror_pairs": [
+          {
+            "delta_mir_bits": 0.00607,
+            "i_mb": 0.1,
+            "j_mb": 1.7
+          },
+          {
+            "delta_mir_bits": 0.00593,
+            "i_mb": 10.3,
+            "j_mb": 11.9
+          },
+          {
+            "delta_mir_bits": 0.00416,
+            "i_mb": 1.7,
+            "j_mb": 10.3
+          },
+          {
+            "delta_mir_bits": 0.00327,
+            "i_mb": 10.3,
+            "j_mb": 14.9
+          },
+          {
+            "delta_mir_bits": 0.00297,
+            "i_mb": 9.5,
+            "j_mb": 10.3
+          }
+        ]
+      },
+      "runtime_seconds": 3.5775749683380127
+    },
+    {
+      "key": "Celegans_chrM",
+      "species": "Caenorhabditis elegans",
+      "system": "1Sex_SelfMeiosis",
+      "role": "mitochondrial",
+      "chr": "chrM",
+      "acc": "NC_001328.1",
+      "notes": "C. elegans complete mtDNA",
+      "fasta_file": "Celegans_chrM_NC_001328.1.fna.gz",
+      "fasta_sha256": "02282333ebe8719b99cc2944daed789ea53859994389ddf38df86332ef62d0d1",
+      "length_bp": 13794,
+      "valid_bp": 13794,
+      "n_gaps": 0,
+      "partition": {
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0,
+        "inb_raw_threshold": null,
+        "delta_bic": null
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 10.23793153188224,
+        "eff_6mers": 1207.603838069557,
+        "jsd_R_mirror_bits": 0.2766096539147168,
+        "jsd_T_time_bits": 0.11650530129639432,
+        "jsd_S_comp_bits": 0.2866294853356733,
+        "ratio_T_over_R": 0.42119029342451936,
+        "psi_S_synergy": 0.03622372277738992,
+        "PR2_ok_pct": 70.99879663056545,
+        "A_PR2_L1": 0.4784248313873377,
+        "phase": "Phase III (Inverted)",
+        "skews": {
+          "N_bp": 13794,
+          "pA": 0.31426707264027837,
+          "pC": 0.08880672756270842,
+          "pG": 0.14897781644193128,
+          "pT": 0.4479483833550819,
+          "H1_bits": 1.763232573536163,
+          "SW_GC_excess": -0.5244309119907204,
+          "PuPy_skew": -0.07351022183558076,
+          "AmKe_skew": -0.19385239959402645,
+          "delta_AT": -0.13368131071480355,
+          "delta_GC": 0.06017108887922286,
+          "dAT_times_dGC": -0.00804375002851145,
+          "Q_chiral": 0.01425013289751653,
+          "AT_skew": -0.17538520068480123,
+          "GC_skew": 0.2530487804878049,
+          "chiral_skew_norm": 0.20732222635954495,
+          "gc_pct": 23.77845440046397,
+          "axis_deg_from_PuPy": 69.23291291924912,
+          "mass_pg": 1.4147407507625245e-05
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTATT",
+            "mirror_6mer": "AATAAA",
+            "share_pct": 1.008049894843716,
+            "mirror_share_pct": 0.20306041047211545
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.9210240046413808,
+            "mirror_share_pct": 0.217564725505838
+          },
+          {
+            "motif_6mer": "TTATTT",
+            "mirror_6mer": "AAATAA",
+            "share_pct": 0.9210240046413808,
+            "mirror_share_pct": 0.1667996228878091
+          },
+          {
+            "motif_6mer": "TTTTTA",
+            "mirror_6mer": "TAAAAA",
+            "share_pct": 0.8775110595402132,
+            "mirror_share_pct": 0.1885560954383929
+          },
+          {
+            "motif_6mer": "TATTTT",
+            "mirror_6mer": "AAAATA",
+            "share_pct": 0.8412502719559068,
+            "mirror_share_pct": 0.1522953078540866
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.8122416418884618,
+            "mirror_share_pct": 0.22481688302269925
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.2766096539147168,
+        "jsd_T_time_bits": 0.11650530129639432,
+        "jsd_S_comp_bits": 0.2866294853356733,
+        "ratio_T_over_R": 0.42119029342451936,
+        "psi_S_synergy": 0.03622372277738992
+      },
+      "guard": {
+        "N_pairs": 13789,
+        "L_mb": 0.013789,
+        "H6_bits": 10.23793153188224,
+        "eff_6mers": 1207.603838069557,
+        "jsd_R_mirror_bits": 0.2766096539147168,
+        "jsd_T_time_bits": 0.11650530129639432,
+        "jsd_S_comp_bits": 0.2866294853356733,
+        "ratio_T_over_R": 0.42119029342451936,
+        "psi_S_synergy": 0.03622372277738992,
+        "PR2_ok_pct": 70.99879663056545,
+        "A_PR2_L1": 0.4784248313873377,
+        "skews": {
+          "N_bp": 13794,
+          "pA": 0.31426707264027837,
+          "pC": 0.08880672756270842,
+          "pG": 0.14897781644193128,
+          "pT": 0.4479483833550819,
+          "H1_bits": 1.763232573536163,
+          "SW_GC_excess": -0.5244309119907204,
+          "PuPy_skew": -0.07351022183558076,
+          "AmKe_skew": -0.19385239959402645,
+          "delta_AT": -0.13368131071480355,
+          "delta_GC": 0.06017108887922286,
+          "dAT_times_dGC": -0.00804375002851145,
+          "Q_chiral": 0.01425013289751653,
+          "AT_skew": -0.17538520068480123,
+          "GC_skew": 0.2530487804878049,
+          "chiral_skew_norm": 0.20732222635954495,
+          "gc_pct": 23.77845440046397,
+          "axis_deg_from_PuPy": 69.23291291924912,
+          "mass_pg": 1.4147407507625245e-05
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 0.05173373222351074
+    },
+    {
+      "key": "Avaga_chr1",
+      "species": "Adineta vaga",
+      "system": "1Sex_Asexual40Myr",
+      "role": "asexual_chr",
+      "chr": "chr1",
+      "acc": "CP075493.1",
+      "notes": "Adineta vaga obligate asexual chromosome (18.15 Mb, >40 Myr without males)",
+      "fasta_file": "Avaga_chr1_CP075493.1.fna.gz",
+      "fasta_sha256": "4ccdaf6e7514c07f9a79229a8c5bccdabdf14a7991011970a8ed052b5efc20da",
+      "length_bp": 18146847,
+      "valid_bp": 18146801,
+      "n_gaps": 46,
+      "partition": {
+        "inb_raw_threshold": null,
+        "delta_bic": -30.859759708789284,
+        "entropy_inversion_ok": false,
+        "n_euch_sectors": 362,
+        "n_sat_sectors": 0,
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.230680627584938,
+        "eff_6mers": 2403.0994310919455,
+        "jsd_R_mirror_bits": 0.00019944099826312196,
+        "jsd_T_time_bits": 0.01748465032731135,
+        "jsd_S_comp_bits": 0.017513677935578748,
+        "ratio_T_over_R": 87.6682852551906,
+        "psi_S_synergy": 0.0016601766534648683,
+        "PR2_ok_pct": 99.92647712191331,
+        "A_PR2_L1": 0.010205884391869723,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 18146801,
+          "pA": 0.3444113372930028,
+          "pC": 0.15604612625663333,
+          "pG": 0.1552429543917961,
+          "pT": 0.3442995820585678,
+          "H1_bits": 1.8946543728403196,
+          "SW_GC_excess": -0.37742183870314117,
+          "PuPy_skew": -0.0006914166304022862,
+          "AmKe_skew": 0.0009149270992722114,
+          "delta_AT": 0.0001117552344349626,
+          "delta_GC": -0.000803171864837221,
+          "dAT_times_dGC": -8.975866004644974e-08,
+          "Q_chiral": -6.325958120425304e-07,
+          "AT_skew": 0.00016226726089980026,
+          "GC_skew": -0.0025801478907136006,
+          "chiral_skew_norm": 0.0011467992648146906,
+          "gc_pct": 31.128908064842943,
+          "axis_deg_from_PuPy": 52.921410587404715,
+          "mass_pg": 0.01861389956682115
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.28553816637282214,
+            "mirror_share_pct": 0.2835598546210883
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.2835598546210883,
+            "mirror_share_pct": 0.28553816637282214
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.197004582519461,
+            "mirror_share_pct": 0.19520812115159125
+          },
+          {
+            "motif_6mer": "AATAAA",
+            "mirror_6mer": "TTTATT",
+            "share_pct": 0.19556080068393378,
+            "mirror_share_pct": 0.19303693778060754
+          },
+          {
+            "motif_6mer": "TTTTCT",
+            "mirror_6mer": "AGAAAA",
+            "share_pct": 0.1953183335054483,
+            "mirror_share_pct": 0.19377536055144973
+          },
+          {
+            "motif_6mer": "AAGAAA",
+            "mirror_6mer": "TTTCTT",
+            "share_pct": 0.19520812115159125,
+            "mirror_share_pct": 0.197004582519461
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.0001665663780345367,
+        "jsd_T_time_bits": 0.0174618262097328,
+        "jsd_S_comp_bits": 0.017485817063300144,
+        "ratio_T_over_R": 104.83403923276869,
+        "psi_S_synergy": 0.001373902894187058
+      },
+      "guard": {
+        "N_pairs": 18099939,
+        "L_mb": 18.099939,
+        "H6_bits": 11.229356411090727,
+        "eff_6mers": 2400.8946935587082,
+        "jsd_R_mirror_bits": 0.0001665663780345367,
+        "jsd_T_time_bits": 0.0174618262097328,
+        "jsd_S_comp_bits": 0.017485817063300144,
+        "ratio_T_over_R": 104.83403923276869,
+        "psi_S_synergy": 0.001373902894187058,
+        "PR2_ok_pct": 99.94486675261061,
+        "A_PR2_L1": 0.00960936940174218,
+        "skews": {
+          "N_bp": 18099954,
+          "pA": 0.3446894947909812,
+          "pC": 0.15593487143668983,
+          "pG": 0.15512862629374638,
+          "pT": 0.34424700747858256,
+          "H1_bits": 1.894395559496005,
+          "SW_GC_excess": -0.37787300453912753,
+          "PuPy_skew": -0.0003637578305447642,
+          "AmKe_skew": 0.001248732455342072,
+          "delta_AT": 0.0004424873123986539,
+          "delta_GC": -0.0008062451429434458,
+          "dAT_times_dGC": -3.567532464355139e-07,
+          "Q_chiral": -4.5423620888606876e-07,
+          "AT_skew": 0.0006422759005234413,
+          "GC_skew": -0.002591898917185481,
+          "chiral_skew_norm": 0.001300635423286354,
+          "gc_pct": 31.10634977304362,
+          "axis_deg_from_PuPy": 73.75907119650095,
+          "mass_pg": 0.018565840080828667
+        }
+      },
+      "xray": {
+        "n_blocks": 90,
+        "block_kb": 200,
+        "frac_mirror_pref_gt_1e4": 0.39350811485642945,
+        "max_delta_mir_bits": 0.002843253282343028,
+        "top5_mirror_pairs": [
+          {
+            "delta_mir_bits": 0.00284,
+            "i_mb": 5.5,
+            "j_mb": 10.3
+          },
+          {
+            "delta_mir_bits": 0.00283,
+            "i_mb": 0.7,
+            "j_mb": 5.5
+          },
+          {
+            "delta_mir_bits": 0.00279,
+            "i_mb": 2.3,
+            "j_mb": 5.5
+          },
+          {
+            "delta_mir_bits": 0.00263,
+            "i_mb": 5.5,
+            "j_mb": 13.5
+          },
+          {
+            "delta_mir_bits": 0.0025,
+            "i_mb": 5.5,
+            "j_mb": 7.7
+          }
+        ]
+      },
+      "runtime_seconds": 3.68139386177063
+    },
+    {
+      "key": "Avaga_chr2",
+      "species": "Adineta vaga",
+      "system": "1Sex_Asexual40Myr",
+      "role": "asexual_chr",
+      "chr": "chr2",
+      "acc": "CP075495.1",
+      "notes": "Adineta vaga obligate asexual chromosome (16.27 Mb, >40 Myr without males)",
+      "fasta_file": "Avaga_chr2_CP075495.1.fna.gz",
+      "fasta_sha256": "5cedaac06080f0a3253a26f8a067981bbbc005a0d06413bb2737fd6a3bba8a51",
+      "length_bp": 16274841,
+      "valid_bp": 16274772,
+      "n_gaps": 69,
+      "partition": {
+        "inb_raw_threshold": null,
+        "delta_bic": -11.750703182307689,
+        "entropy_inversion_ok": false,
+        "n_euch_sectors": 325,
+        "n_sat_sectors": 0,
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.13835990529261,
+        "eff_6mers": 2254.137655568049,
+        "jsd_R_mirror_bits": 0.0001031536260278497,
+        "jsd_T_time_bits": 0.0195338572539781,
+        "jsd_S_comp_bits": 0.019546013874509962,
+        "ratio_T_over_R": 189.36665637623148,
+        "psi_S_synergy": 0.0006223358947391493,
+        "PR2_ok_pct": 99.99999999999999,
+        "A_PR2_L1": 0.008094194000621328,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 16274772,
+          "pA": 0.34895923580373356,
+          "pC": 0.15085391058012979,
+          "pG": 0.15092979489973807,
+          "pT": 0.3492570587163986,
+          "H1_bits": 1.8834602654420032,
+          "SW_GC_excess": -0.39643258904026435,
+          "PuPy_skew": -0.00022193859305680297,
+          "AmKe_skew": -0.0003737072322733681,
+          "delta_AT": -0.0002978229126650578,
+          "delta_GC": 7.588431960828257e-05,
+          "dAT_times_dGC": -2.2600089091344873e-08,
+          "Q_chiral": 8.294005734590318e-08,
+          "AT_skew": -0.00042654821292840853,
+          "GC_skew": 0.0002514526736545252,
+          "chiral_skew_norm": 0.00043464219139592776,
+          "gc_pct": 30.178370547986788,
+          "axis_deg_from_PuPy": 59.29461864977347,
+          "mass_pg": 0.016693432805612467
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.3300326788389771,
+            "mirror_share_pct": 0.3283429449493301
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.3283429449493301,
+            "mirror_share_pct": 0.3300326788389771
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.23349664560172714,
+            "mirror_share_pct": 0.23247666078106752
+          },
+          {
+            "motif_6mer": "AAGAAA",
+            "mirror_6mer": "TTTCTT",
+            "share_pct": 0.23247666078106752,
+            "mirror_share_pct": 0.23349664560172714
+          },
+          {
+            "motif_6mer": "TTTTCT",
+            "mirror_6mer": "AGAAAA",
+            "share_pct": 0.22679915491185365,
+            "mirror_share_pct": 0.22671313209565344
+          },
+          {
+            "motif_6mer": "AGAAAA",
+            "mirror_6mer": "TTTTCT",
+            "share_pct": 0.22671313209565344,
+            "mirror_share_pct": 0.22679915491185365
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00010359330284224867,
+        "jsd_T_time_bits": 0.019561390127090003,
+        "jsd_S_comp_bits": 0.019573339709828413,
+        "ratio_T_over_R": 188.8287137333384,
+        "psi_S_synergy": 0.0006108759480166831
+      },
+      "guard": {
+        "N_pairs": 16249911,
+        "L_mb": 16.249911,
+        "H6_bits": 11.137842436808373,
+        "eff_6mers": 2253.329282352297,
+        "jsd_R_mirror_bits": 0.00010359330284224867,
+        "jsd_T_time_bits": 0.019561390127090003,
+        "jsd_S_comp_bits": 0.019573339709828413,
+        "ratio_T_over_R": 188.8287137333384,
+        "psi_S_synergy": 0.0006108759480166831,
+        "PR2_ok_pct": 99.99999999999999,
+        "A_PR2_L1": 0.008093090479080162,
+        "skews": {
+          "N_bp": 16249931,
+          "pA": 0.3489781587380279,
+          "pC": 0.15083060968074263,
+          "pG": 0.15090531769027205,
+          "pT": 0.3492859138909574,
+          "H1_bits": 1.8834024327270626,
+          "SW_GC_excess": -0.3965281452579706,
+          "PuPy_skew": -0.00023304714340005583,
+          "AmKe_skew": -0.00038246316245893475,
+          "delta_AT": -0.00030775515292952305,
+          "delta_GC": 7.47080095294117e-05,
+          "dAT_times_dGC": -2.299177489778436e-08,
+          "Q_chiral": 8.913194746680622e-08,
+          "AT_skew": -0.0004407432159166025,
+          "GC_skew": 0.00024759401434337877,
+          "chiral_skew_norm": 0.00044787167993189266,
+          "gc_pct": 30.17359273710147,
+          "axis_deg_from_PuPy": 58.64470049952176,
+          "mass_pg": 0.016667951519203614
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 3.5034172534942627
+    },
+    {
+      "key": "Avaga_chr3",
+      "species": "Adineta vaga",
+      "system": "1Sex_Asexual40Myr",
+      "role": "asexual_chr",
+      "chr": "chr3",
+      "acc": "CP075492.1",
+      "notes": "Adineta vaga obligate asexual chromosome (20.35 Mb, >40 Myr without males)",
+      "fasta_file": "Avaga_chr3_CP075492.1.fna.gz",
+      "fasta_sha256": "1ef1a11aa02cf18c51b15f6e3d982346219180234a91c4d121c2d8360705a4b3",
+      "length_bp": 20354754,
+      "valid_bp": 20354639,
+      "n_gaps": 115,
+      "partition": {
+        "inb_raw_threshold": null,
+        "delta_bic": -36.72719867540059,
+        "entropy_inversion_ok": false,
+        "n_euch_sectors": 407,
+        "n_sat_sectors": 0,
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.229657272586323,
+        "eff_6mers": 2401.3954314635025,
+        "jsd_R_mirror_bits": 9.123898531432447e-05,
+        "jsd_T_time_bits": 0.01733391522432601,
+        "jsd_S_comp_bits": 0.01734234284811764,
+        "ratio_T_over_R": 189.9836475012244,
+        "psi_S_synergy": 0.0004861927431028787,
+        "PR2_ok_pct": 99.98878363106637,
+        "A_PR2_L1": 0.00790135541291901,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 20354639,
+          "pA": 0.34521132995775555,
+          "pC": 0.15537774951449643,
+          "pG": 0.15532179175469532,
+          "pT": 0.34408912877305264,
+          "H1_bits": 1.8939779837912436,
+          "SW_GC_excess": -0.3786009174616165,
+          "PuPy_skew": 0.0010662434249018027,
+          "AmKe_skew": 0.0011781589445040153,
+          "delta_AT": 0.001122201184702909,
+          "delta_GC": -5.595775980110629e-05,
+          "dAT_times_dGC": -6.27958643421223e-08,
+          "Q_chiral": 1.256204228066654e-06,
+          "AT_skew": 0.0016280290698909297,
+          "GC_skew": -0.00018010248606264978,
+          "chiral_skew_norm": 0.0015890039457663852,
+          "gc_pct": 31.069954126919175,
+          "axis_deg_from_PuPy": 47.854648673283236,
+          "mass_pg": 0.020878547778165852
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.27428677210159136,
+            "mirror_share_pct": 0.2673743327616856
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.2673743327616856,
+            "mirror_share_pct": 0.27428677210159136
+          },
+          {
+            "motif_6mer": "AATAAA",
+            "mirror_6mer": "TTTATT",
+            "share_pct": 0.19731648984266906,
+            "mirror_share_pct": 0.197046280771102
+          },
+          {
+            "motif_6mer": "TTTATT",
+            "mirror_6mer": "AATAAA",
+            "share_pct": 0.197046280771102,
+            "mirror_share_pct": 0.19731648984266906
+          },
+          {
+            "motif_6mer": "TTATTT",
+            "mirror_6mer": "AAATAA",
+            "share_pct": 0.19487478241414513,
+            "mirror_share_pct": 0.19235938160246654
+          },
+          {
+            "motif_6mer": "AAAAAT",
+            "mirror_6mer": "ATTTTT",
+            "share_pct": 0.19412802279817803,
+            "mirror_share_pct": 0.193096315434013
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 9.125448248089367e-05,
+        "jsd_T_time_bits": 0.017335198000469138,
+        "jsd_S_comp_bits": 0.01734366183737603,
+        "ratio_T_over_R": 189.96544092065483,
+        "psi_S_synergy": 0.00048824575910019465
+      },
+      "guard": {
+        "N_pairs": 20349855,
+        "L_mb": 20.349855,
+        "H6_bits": 11.229628246837109,
+        "eff_6mers": 2401.3471179957137,
+        "jsd_R_mirror_bits": 9.125448248089367e-05,
+        "jsd_T_time_bits": 0.017335198000469138,
+        "jsd_S_comp_bits": 0.01734366183737603,
+        "ratio_T_over_R": 189.96544092065483,
+        "psi_S_synergy": 0.00048824575910019465,
+        "PR2_ok_pct": 99.98894201875123,
+        "A_PR2_L1": 0.007895928496787812,
+        "skews": {
+          "N_bp": 20349885,
+          "pA": 0.3452132530478674,
+          "pC": 0.15537733997022588,
+          "pG": 0.15531925610390426,
+          "pT": 0.3440901508780025,
+          "H1_bits": 1.893974595253496,
+          "SW_GC_excess": -0.3786068078517397,
+          "PuPy_skew": 0.0010650183035432192,
+          "AmKe_skew": 0.0011811860361865545,
+          "delta_AT": 0.0011231021698648869,
+          "delta_GC": -5.808386632161211e-05,
+          "dAT_times_dGC": -6.523411629994458e-08,
+          "Q_chiral": 1.257984748428344e-06,
+          "AT_skew": 0.0016293292089787348,
+          "GC_skew": -0.0001869472245771038,
+          "chiral_skew_norm": 0.00159042901097917,
+          "gc_pct": 31.069659607413016,
+          "axis_deg_from_PuPy": 47.96054816633245,
+          "mass_pg": 0.02087367131725762
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 3.104660987854004
+    },
+    {
+      "key": "Avaga_chr4",
+      "species": "Adineta vaga",
+      "system": "1Sex_Asexual40Myr",
+      "role": "asexual_chr",
+      "chr": "chr4",
+      "acc": "CP075496.1",
+      "notes": "Adineta vaga obligate asexual chromosome (15.22 Mb, >40 Myr without males)",
+      "fasta_file": "Avaga_chr4_CP075496.1.fna.gz",
+      "fasta_sha256": "84d0b6c15c78e22d893bc00a568080c8d918990c1ee7e1d465fe7d464fbbadd7",
+      "length_bp": 15224634,
+      "valid_bp": 15224565,
+      "n_gaps": 69,
+      "partition": {
+        "inb_raw_threshold": null,
+        "delta_bic": -35.925858653568866,
+        "entropy_inversion_ok": false,
+        "n_euch_sectors": 304,
+        "n_sat_sectors": 0,
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.156359501782624,
+        "eff_6mers": 2282.4372811960966,
+        "jsd_R_mirror_bits": 0.00017710915382529997,
+        "jsd_T_time_bits": 0.019617689417200095,
+        "jsd_S_comp_bits": 0.019633311518748475,
+        "ratio_T_over_R": 110.76609533435486,
+        "psi_S_synergy": 0.0007963272950321952,
+        "PR2_ok_pct": 99.95956582050286,
+        "A_PR2_L1": 0.00963647846290316,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 15224565,
+          "pA": 0.3482155319380225,
+          "pC": 0.1520727850023958,
+          "pG": 0.15183954352718781,
+          "pT": 0.3478721395323939,
+          "H1_bits": 1.8860206011284464,
+          "SW_GC_excess": -0.3921753429408328,
+          "PuPy_skew": 0.00011015093042066049,
+          "AmKe_skew": 0.0005766338808366189,
+          "delta_AT": 0.0003433924056286397,
+          "delta_GC": -0.00023324147520797922,
+          "dAT_times_dGC": -8.009335126404071e-08,
+          "Q_chiral": 6.351675848622985e-08,
+          "AT_skew": 0.0004933177524941035,
+          "GC_skew": -0.0007674630257234692,
+          "chiral_skew_norm": 0.0005870603546495345,
+          "gc_pct": 30.39123285295836,
+          "axis_deg_from_PuPy": 79.18541499132068,
+          "mass_pg": 0.015616262465093891
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.3199635851186357,
+            "mirror_share_pct": 0.31788142108680423
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.31788142108680423,
+            "mirror_share_pct": 0.3199635851186357
+          },
+          {
+            "motif_6mer": "AAGAAA",
+            "mirror_6mer": "TTTCTT",
+            "share_pct": 0.22996417955347762,
+            "mirror_share_pct": 0.22645668556925674
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.22645668556925674,
+            "mirror_share_pct": 0.22996417955347762
+          },
+          {
+            "motif_6mer": "AGAAAA",
+            "mirror_6mer": "TTTTCT",
+            "share_pct": 0.2228900765178861,
+            "mirror_share_pct": 0.21946140262319827
+          },
+          {
+            "motif_6mer": "TTTTCT",
+            "mirror_6mer": "AGAAAA",
+            "share_pct": 0.21946140262319827,
+            "mirror_share_pct": 0.2228900765178861
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.0001771791964077844,
+        "jsd_T_time_bits": 0.019622420555145965,
+        "jsd_S_comp_bits": 0.01963769114372514,
+        "ratio_T_over_R": 110.74900977643135,
+        "psi_S_synergy": 0.0007782214501141927
+      },
+      "guard": {
+        "N_pairs": 15199911,
+        "L_mb": 15.199911,
+        "H6_bits": 11.156345345428768,
+        "eff_6mers": 2282.4148850344914,
+        "jsd_R_mirror_bits": 0.0001771791964077844,
+        "jsd_T_time_bits": 0.019622420555145965,
+        "jsd_S_comp_bits": 0.01963769114372514,
+        "ratio_T_over_R": 110.74900977643135,
+        "psi_S_synergy": 0.0007782214501141927,
+        "PR2_ok_pct": 99.95965827356864,
+        "A_PR2_L1": 0.009632753770729315,
+        "skews": {
+          "N_bp": 15199931,
+          "pA": 0.34819704115762107,
+          "pC": 0.1520679929402311,
+          "pG": 0.15184976826539542,
+          "pT": 0.3478851976367524,
+          "H1_bits": 1.8860271339253183,
+          "SW_GC_excess": -0.39216447758874695,
+          "PuPy_skew": 9.361884603298343e-05,
+          "AmKe_skew": 0.0005300681957043363,
+          "delta_AT": 0.00031184352086865985,
+          "delta_GC": -0.00021822467483567642,
+          "dAT_times_dGC": -6.805195094117577e-08,
+          "Q_chiral": 4.962437280062559e-08,
+          "AT_skew": 0.0004479981006393415,
+          "GC_skew": -0.0007180385705988031,
+          "chiral_skew_norm": 0.0005382720319966457,
+          "gc_pct": 30.391776120562653,
+          "axis_deg_from_PuPy": 79.98390683258435,
+          "mass_pg": 0.015590994816152386
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 2.609996795654297
+    },
+    {
+      "key": "Avaga_chr5",
+      "species": "Adineta vaga",
+      "system": "1Sex_Asexual40Myr",
+      "role": "asexual_chr",
+      "chr": "chr5",
+      "acc": "CP075494.1",
+      "notes": "Adineta vaga obligate asexual chromosome (16.93 Mb, >40 Myr without males)",
+      "fasta_file": "Avaga_chr5_CP075494.1.fna.gz",
+      "fasta_sha256": "70ede65da808a3d3e7a004cca3d4b601ce92e04a13e7c305752f5865f20f9e21",
+      "length_bp": 16930519,
+      "valid_bp": 16930427,
+      "n_gaps": 92,
+      "partition": {
+        "inb_raw_threshold": null,
+        "delta_bic": -28.043892118002304,
+        "entropy_inversion_ok": false,
+        "n_euch_sectors": 338,
+        "n_sat_sectors": 0,
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.211590815519523,
+        "eff_6mers": 2371.5109517344176,
+        "jsd_R_mirror_bits": 0.0001352903074262587,
+        "jsd_T_time_bits": 0.01818750060939379,
+        "jsd_S_comp_bits": 0.018210315033903864,
+        "ratio_T_over_R": 134.43313830376997,
+        "psi_S_synergy": 0.001254401305602641,
+        "PR2_ok_pct": 99.97555865925379,
+        "A_PR2_L1": 0.009147036201503072,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 16930427,
+          "pA": 0.3457977167380362,
+          "pC": 0.15451246445231417,
+          "pG": 0.15485900030755279,
+          "pT": 0.34483081850209685,
+          "H1_bits": 1.8924453332121984,
+          "SW_GC_excess": -0.38125707048026614,
+          "PuPy_skew": 0.0013134340911780118,
+          "AmKe_skew": 0.0006203623807007896,
+          "delta_AT": 0.000966898235939373,
+          "delta_GC": 0.0003465358552386111,
+          "dAT_times_dGC": 3.3506490711995495e-07,
+          "Q_chiral": 8.148050996967694e-07,
+          "AT_skew": 0.0014000264782039165,
+          "GC_skew": 0.0011201286954748426,
+          "chiral_skew_norm": 0.0014525696524633031,
+          "gc_pct": 30.937146475986697,
+          "axis_deg_from_PuPy": 25.28234530282403,
+          "mass_pg": 0.017366163273224454
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.29012896445105085,
+            "mirror_share_pct": 0.28936702152730925
+          },
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.28936702152730925,
+            "mirror_share_pct": 0.29012896445105085
+          },
+          {
+            "motif_6mer": "AAGAAA",
+            "mirror_6mer": "TTTCTT",
+            "share_pct": 0.203840404970892,
+            "mirror_share_pct": 0.2018794355857587
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.2018794355857587,
+            "mirror_share_pct": 0.203840404970892
+          },
+          {
+            "motif_6mer": "AGAAAA",
+            "mirror_6mer": "TTTTCT",
+            "share_pct": 0.19900295338527696,
+            "mirror_share_pct": 0.19857768291621192
+          },
+          {
+            "motif_6mer": "TTTATT",
+            "mirror_6mer": "AATAAA",
+            "share_pct": 0.19899114031669182,
+            "mirror_share_pct": 0.19798702948695487
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00013594338144734148,
+        "jsd_T_time_bits": 0.018208377461078035,
+        "jsd_S_comp_bits": 0.018231773434193906,
+        "ratio_T_over_R": 133.9408897087878,
+        "psi_S_synergy": 0.0012849015880674966
+      },
+      "guard": {
+        "N_pairs": 16899883,
+        "L_mb": 16.899883,
+        "H6_bits": 11.210909071383584,
+        "eff_6mers": 2370.3905612853205,
+        "jsd_R_mirror_bits": 0.00013594338144734148,
+        "jsd_T_time_bits": 0.018208377461078035,
+        "jsd_S_comp_bits": 0.018231773434193906,
+        "ratio_T_over_R": 133.9408897087878,
+        "psi_S_synergy": 0.0012849015880674966,
+        "PR2_ok_pct": 99.97564384132018,
+        "A_PR2_L1": 0.009166986540676051,
+        "skews": {
+          "N_bp": 16899908,
+          "pA": 0.34584543300472403,
+          "pC": 0.15445693550521103,
+          "pG": 0.15483717426154037,
+          "pT": 0.34486045722852454,
+          "H1_bits": 1.8923555979115347,
+          "SW_GC_excess": -0.38141178046649715,
+          "PuPy_skew": 0.0013652145325289133,
+          "AmKe_skew": 0.0006047370198701274,
+          "delta_AT": 0.0009849757761994926,
+          "delta_GC": 0.00038023875632933746,
+          "dAT_times_dGC": 3.745259641566189e-07,
+          "Q_chiral": 8.255957678849242e-07,
+          "AT_skew": 0.0014260422418967214,
+          "GC_skew": 0.0012293760027182142,
+          "chiral_skew_norm": 0.00149315691842135,
+          "gc_pct": 30.929410976675143,
+          "axis_deg_from_PuPy": 23.891482524374233,
+          "mass_pg": 0.017334856682160976
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 3.3275887966156006
+    },
+    {
+      "key": "Avaga_chr6",
+      "species": "Adineta vaga",
+      "system": "1Sex_Asexual40Myr",
+      "role": "asexual_chr",
+      "chr": "chr6",
+      "acc": "CP075497.1",
+      "notes": "Adineta vaga obligate asexual chromosome (13.89 Mb, >40 Myr without males)",
+      "fasta_file": "Avaga_chr6_CP075497.1.fna.gz",
+      "fasta_sha256": "ca561beecad19ff712d60272eba6962dcabac1ad3cfc5df734a04c68927505f8",
+      "length_bp": 13893210,
+      "valid_bp": 13893164,
+      "n_gaps": 46,
+      "partition": {
+        "inb_raw_threshold": null,
+        "delta_bic": -33.3718955234595,
+        "entropy_inversion_ok": false,
+        "n_euch_sectors": 277,
+        "n_sat_sectors": 0,
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 11.169606891848805,
+        "eff_6mers": 2303.4920314516453,
+        "jsd_R_mirror_bits": 0.00022776103997335011,
+        "jsd_T_time_bits": 0.019726468080491732,
+        "jsd_S_comp_bits": 0.01976423709892938,
+        "ratio_T_over_R": 86.61037060069575,
+        "psi_S_synergy": 0.001914636633559278,
+        "PR2_ok_pct": 99.91239759307406,
+        "A_PR2_L1": 0.011843103388583824,
+        "phase": "Phase I (Mirror)",
+        "skews": {
+          "N_bp": 13893164,
+          "pA": 0.3460778984542326,
+          "pC": 0.152769016474577,
+          "pG": 0.15312444307142706,
+          "pT": 0.34802864199976336,
+          "H1_bits": 1.8883719005753457,
+          "SW_GC_excess": -0.38821308090799184,
+          "PuPy_skew": -0.0015953169486806473,
+          "AmKe_skew": -0.00230617014238077,
+          "delta_AT": -0.0019507435455307642,
+          "delta_GC": 0.0003554265968500614,
+          "dAT_times_dGC": -6.933461397152223e-07,
+          "Q_chiral": 3.6790723146813044e-06,
+          "AT_skew": -0.0028104382134979404,
+          "GC_skew": 0.0011619293769064975,
+          "chiral_skew_norm": 0.0028041856023373834,
+          "gc_pct": 30.589345954600404,
+          "axis_deg_from_PuPy": 55.32605348493538,
+          "mass_pg": 0.014250651983564728
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 0.31540725576325424,
+            "mirror_share_pct": 0.30707941014668455
+          },
+          {
+            "motif_6mer": "AAAAAA",
+            "mirror_6mer": "TTTTTT",
+            "share_pct": 0.30707941014668455,
+            "mirror_share_pct": 0.31540725576325424
+          },
+          {
+            "motif_6mer": "TTTCTT",
+            "mirror_6mer": "AAGAAA",
+            "share_pct": 0.22618342321096535,
+            "mirror_share_pct": 0.2220087037143271
+          },
+          {
+            "motif_6mer": "AAGAAA",
+            "mirror_6mer": "TTTCTT",
+            "share_pct": 0.2220087037143271,
+            "mirror_share_pct": 0.22618342321096535
+          },
+          {
+            "motif_6mer": "TTTTCT",
+            "mirror_6mer": "AGAAAA",
+            "share_pct": 0.21848898331112696,
+            "mirror_share_pct": 0.2151708010905231
+          },
+          {
+            "motif_6mer": "TTCTTT",
+            "mirror_6mer": "AAAGAA",
+            "share_pct": 0.21535794368864827,
+            "mirror_share_pct": 0.209750863537129
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.00022941297340363853,
+        "jsd_T_time_bits": 0.019761230776377425,
+        "jsd_S_comp_bits": 0.019800712682440196,
+        "ratio_T_over_R": 86.13824442094088,
+        "psi_S_synergy": 0.001997947724489284
+      },
+      "guard": {
+        "N_pairs": 13849939,
+        "L_mb": 13.849939,
+        "H6_bits": 11.169104377597138,
+        "eff_6mers": 2302.689827264078,
+        "jsd_R_mirror_bits": 0.00022941297340363853,
+        "jsd_T_time_bits": 0.019761230776377425,
+        "jsd_S_comp_bits": 0.019800712682440196,
+        "ratio_T_over_R": 86.13824442094088,
+        "psi_S_synergy": 0.001997947724489284,
+        "PR2_ok_pct": 99.91288581518273,
+        "A_PR2_L1": 0.011914565111080994,
+        "skews": {
+          "N_bp": 13849954,
+          "pA": 0.34607205193605695,
+          "pC": 0.15275465896854243,
+          "pG": 0.15310238575521623,
+          "pT": 0.34807090334018437,
+          "H1_bits": 1.8883286645813768,
+          "SW_GC_excess": -0.3882859105524826,
+          "PuPy_skew": -0.001651124617453592,
+          "AmKe_skew": -0.0023465781908011962,
+          "delta_AT": -0.001998851404127422,
+          "delta_GC": 0.0003477267866738021,
+          "dAT_times_dGC": -6.950541757956458e-07,
+          "Q_chiral": 3.874493017611567e-06,
+          "AT_skew": -0.0028795961825067557,
+          "GC_skew": 0.001136893175005529,
+          "chiral_skew_norm": 0.002869258041359314,
+          "gc_pct": 30.585704472375863,
+          "axis_deg_from_PuPy": 54.86860187619824,
+          "mass_pg": 0.014206329317051698
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 2.8125338554382324
+    },
+    {
+      "key": "Avaga_chrM",
+      "species": "Philodina citrina (Bdelloidea)",
+      "system": "1Sex_Asexual40Myr",
+      "role": "mitochondrial",
+      "chr": "chrM",
+      "acc": "FR856884.1",
+      "notes": "Bdelloid rotifer mtDNA (Philodina citrina FR856884.1, class Bdelloidea)",
+      "fasta_file": "Avaga_chrM_FR856884.1.fna.gz",
+      "fasta_sha256": "ebf777441023f1f71616c895efe2d4e47dd9b90500a0dd91e2c0cf0cfd90435e",
+      "length_bp": 14003,
+      "valid_bp": 14003,
+      "n_gaps": 0,
+      "partition": {
+        "euch_fraction": 1.0,
+        "sat_fraction": 0.0,
+        "inb_raw_threshold": null,
+        "delta_bic": null
+      },
+      "sat_polarity_flips": 0,
+      "all": {
+        "H6_bits": 10.051707721771855,
+        "eff_6mers": 1061.3668814030752,
+        "jsd_R_mirror_bits": 0.30197550017460606,
+        "jsd_T_time_bits": 0.10207711038859092,
+        "jsd_S_comp_bits": 0.3078642148946927,
+        "ratio_T_over_R": 0.33803109964076106,
+        "psi_S_synergy": 0.019500637358599256,
+        "PR2_ok_pct": 62.56400877834657,
+        "A_PR2_L1": 0.4984283469067009,
+        "phase": "Phase III (Inverted)",
+        "skews": {
+          "N_bp": 14003,
+          "pA": 0.3135756623580661,
+          "pC": 0.07362707991144754,
+          "pG": 0.1495393844176248,
+          "pT": 0.46325787331286156,
+          "H1_bits": 1.7259683757637962,
+          "SW_GC_excess": -0.5536670713418554,
+          "PuPy_skew": -0.07376990644861814,
+          "AmKe_skew": -0.22559451546097264,
+          "delta_AT": -0.14968221095479545,
+          "delta_GC": 0.07591230450617725,
+          "dAT_times_dGC": -0.011362721577158293,
+          "Q_chiral": 0.01664208630087729,
+          "AT_skew": -0.19268247839676417,
+          "GC_skew": 0.34016,
+          "chiral_skew_norm": 0.23734970929729174,
+          "gc_pct": 22.316646432907234,
+          "axis_deg_from_PuPy": 71.89214056100124,
+          "mass_pg": 1.4361429057662878e-05
+        },
+        "top6_6mers": [
+          {
+            "motif_6mer": "TTTTTT",
+            "mirror_6mer": "AAAAAA",
+            "share_pct": 1.4644949278468353,
+            "mirror_share_pct": 0.2786112301757394
+          },
+          {
+            "motif_6mer": "TTTATT",
+            "mirror_6mer": "AATAAA",
+            "share_pct": 1.178739819974282,
+            "mirror_share_pct": 0.20002857551078726
+          },
+          {
+            "motif_6mer": "TTTTTA",
+            "mirror_6mer": "TAAAAA",
+            "share_pct": 1.0358622660380055,
+            "mirror_share_pct": 0.2143163309044149
+          },
+          {
+            "motif_6mer": "TTTTAT",
+            "mirror_6mer": "ATAAAA",
+            "share_pct": 1.0001428775539363,
+            "mirror_share_pct": 0.20717245320760108
+          },
+          {
+            "motif_6mer": "TTATTT",
+            "mirror_6mer": "AAATAA",
+            "share_pct": 0.9215602228889841,
+            "mirror_share_pct": 0.19288469781397344
+          },
+          {
+            "motif_6mer": "ATTTTT",
+            "mirror_6mer": "AAAAAT",
+            "share_pct": 0.8786969567081011,
+            "mirror_share_pct": 0.19288469781397344
+          }
+        ]
+      },
+      "euch": {
+        "jsd_R_mirror_bits": 0.30197550017460606,
+        "jsd_T_time_bits": 0.10207711038859092,
+        "jsd_S_comp_bits": 0.3078642148946927,
+        "ratio_T_over_R": 0.33803109964076106,
+        "psi_S_synergy": 0.019500637358599256
+      },
+      "guard": {
+        "N_pairs": 13998,
+        "L_mb": 0.013998,
+        "H6_bits": 10.051707721771855,
+        "eff_6mers": 1061.3668814030752,
+        "jsd_R_mirror_bits": 0.30197550017460606,
+        "jsd_T_time_bits": 0.10207711038859092,
+        "jsd_S_comp_bits": 0.3078642148946927,
+        "ratio_T_over_R": 0.33803109964076106,
+        "psi_S_synergy": 0.019500637358599256,
+        "PR2_ok_pct": 62.56400877834657,
+        "A_PR2_L1": 0.4984283469067009,
+        "skews": {
+          "N_bp": 14003,
+          "pA": 0.3135756623580661,
+          "pC": 0.07362707991144754,
+          "pG": 0.1495393844176248,
+          "pT": 0.46325787331286156,
+          "H1_bits": 1.7259683757637962,
+          "SW_GC_excess": -0.5536670713418554,
+          "PuPy_skew": -0.07376990644861814,
+          "AmKe_skew": -0.22559451546097264,
+          "delta_AT": -0.14968221095479545,
+          "delta_GC": 0.07591230450617725,
+          "dAT_times_dGC": -0.011362721577158293,
+          "Q_chiral": 0.01664208630087729,
+          "AT_skew": -0.19268247839676417,
+          "GC_skew": 0.34016,
+          "chiral_skew_norm": 0.23734970929729174,
+          "gc_pct": 22.316646432907234,
+          "axis_deg_from_PuPy": 71.89214056100124,
+          "mass_pg": 1.4361429057662878e-05
+        }
+      },
+      "xray": null,
+      "runtime_seconds": 0.03259873390197754
+    }
+  ],
+  "great_apes_C2": {
+    "xtr_blind_scan": [
+      {
+        "ape": "Human_chrY",
+        "n_bins": 62,
+        "best_mb": 3,
+        "min_jsd_direct_bits": 0.001075773749754936,
+        "min_jsd_bits": 0.001075773749754936,
+        "best_strand": "direct",
+        "median_jsd_bits": 0.37695160977562714,
+        "sharpness_med_over_min": 350.4004534982357,
+        "profile_jsd": [
+          0.11462022190931637,
+          0.09833011200428685,
+          0.021165250600335368,
+          0.001075773749754936,
+          0.0011119470604576407,
+          0.0011134430431489594,
+          0.014410870029401954,
+          0.011830706959672999,
+          0.020122859697070995,
+          0.06878712263074972,
+          0.09638712454261729,
+          0.17478932981118814,
+          0.26873867883320984,
+          0.013169324040434027,
+          0.006617640235662587,
+          0.0050580728546640715,
+          0.007294205449727669,
+          0.0042777055402761985,
+          0.006504857521836826,
+          0.008047609676759672,
+          0.008487404432976355,
+          0.05777850717102689,
+          0.010305025556599921,
+          0.009895276419742886,
+          0.01087848343322396,
+          0.0068852361368016155,
+          0.007673269626691907,
+          0.2009707974895402,
+          0.5136736541058803,
+          0.48112519461239084,
+          0.6127715131888424,
+          0.434895418217839,
+          0.5025562793641882,
+          0.44114350745030206,
+          0.41186435588046094,
+          0.3718088110526453,
+          0.4595833958062825,
+          0.44322705589878186,
+          0.4418347372172166,
+          0.42280207545536985,
+          0.40434950614958665,
+          0.39593399186784184,
+          0.41887178970159444,
+          0.385404234140697,
+          0.4582340585034994,
+          0.43162344758117593,
+          0.3757902811321405,
+          0.4626069252340869,
+          0.419300507254261,
+          0.3760483438879363,
+          0.37785487566331794,
+          0.4687274107673229,
+          0.44639809513557405,
+          0.4800943302609736,
+          0.3808182226290839,
+          0.4785608015979884,
+          0.3796973026125856,
+          0.39466135289539306,
+          0.38147985586304184,
+          0.38658566952406254,
+          0.38112902055972936,
+          0.40869718864915827
+        ]
+      },
+      {
+        "ape": "Chimp_chrY",
+        "n_bins": 36,
+        "best_mb": 25,
+        "min_jsd_direct_bits": 0.004410518867953783,
+        "min_jsd_bits": 0.004410518867953783,
+        "best_strand": "direct",
+        "median_jsd_bits": 0.0282375213087888,
+        "sharpness_med_over_min": 6.402312778652576,
+        "profile_jsd": [
+          0.3114792975065602,
+          0.7433109823528412,
+          0.7277087010288908,
+          0.7275162866168337,
+          0.34522722877094164,
+          0.020799908605029074,
+          0.03688341930697837,
+          0.26432142355844285,
+          0.09191041312621602,
+          0.007137326538454489,
+          0.006921157217889098,
+          0.027217108306488925,
+          0.02925793431108868,
+          0.2874894593941475,
+          0.09854851368780888,
+          0.009656405316660585,
+          0.012026224673659849,
+          0.01837920284706005,
+          0.04831139055402945,
+          0.0083706059685556,
+          0.012288653537891903,
+          0.045533066368398066,
+          0.09208241191561088,
+          0.14796440693284524,
+          0.006261380025396246,
+          0.004410518867953783,
+          0.006385642037084583,
+          0.013944519791567665,
+          0.006681103097131778,
+          0.008172870772061346,
+          0.005007778231306523,
+          0.005709731937306053,
+          0.02185501297827712,
+          0.031960636633304375,
+          0.09938164928311045,
+          0.1166328373887204
+        ]
+      },
+      {
+        "ape": "Gorilla_chrY",
+        "n_bins": 67,
+        "best_mb": 17,
+        "min_jsd_direct_bits": 0.004134005147456694,
+        "min_jsd_bits": 0.004134005147456694,
+        "best_strand": "direct",
+        "median_jsd_bits": 0.48328667263758057,
+        "sharpness_med_over_min": 116.90519372838862,
+        "profile_jsd": [
+          0.6190300073085359,
+          0.523916221353078,
+          0.6305943440235857,
+          0.49564055867714363,
+          0.6316092831833852,
+          0.5741890555620969,
+          0.47079278401938107,
+          0.1033073535377442,
+          0.08935099492322524,
+          0.024924277422683487,
+          0.021053589759572985,
+          0.4505110901390306,
+          0.7105144681650515,
+          0.39372704630502087,
+          0.5099988866992176,
+          0.03171992192685812,
+          0.006810849567616189,
+          0.004134005147456694,
+          0.006326165223090503,
+          0.00845667212563463,
+          0.08655303610979291,
+          0.5078588226143643,
+          0.561987716921429,
+          0.48328667263758057,
+          0.30945600957488545,
+          0.007456652377216676,
+          0.006492365220919442,
+          0.0068965728458356915,
+          0.005094441640917406,
+          0.0057790888615610065,
+          0.006087345137587856,
+          0.014230088864643746,
+          0.2458452568118843,
+          0.151405336394087,
+          0.02600281019929205,
+          0.503914682541371,
+          0.8058767082569749,
+          0.801155974466581,
+          0.7789081604590091,
+          0.7736213070106708,
+          0.766329691517494,
+          0.058788312913203376,
+          0.007679917611171981,
+          0.010326516673177303,
+          0.10853379415949199,
+          0.046336715115555954,
+          0.2531827531300227,
+          0.5410329376180748,
+          0.7706903160525901,
+          0.81491520255731,
+          0.6423901926851646,
+          0.32926573126898073,
+          0.23845817015601845,
+          0.41555603379345724,
+          0.5692849559444904,
+          0.6453433388298704,
+          0.6195780409771386,
+          0.6444338125688299,
+          0.5919279152954892,
+          0.6523720551728034,
+          0.6179967033673069,
+          0.6322027817954401,
+          0.6362103434939435,
+          0.6281096513803922,
+          0.649571573608735,
+          0.6210176491631447,
+          0.5111650802944725
+        ]
+      }
+    ],
+    "cross_ape_pairs": [
+      {
+        "pair": "Human chrX vs Chimp chrX",
+        "jsd_all": 0.0002043833535329496,
+        "jsd_guard": 2.034730261576276e-05
+      },
+      {
+        "pair": "Human chrY vs Chimp chrY",
+        "jsd_all": 0.15237314644618424,
+        "jsd_guard": 0.0008909696463091059
+      },
+      {
+        "pair": "Human chrM vs Chimp chrM",
+        "jsd_all": 0.04436473959705055,
+        "jsd_guard": 0.04436473959705055
+      },
+      {
+        "pair": "Human chrX vs Gorilla chrX",
+        "jsd_all": 0.016546146058456872,
+        "jsd_guard": 0.0007389994585162009
+      },
+      {
+        "pair": "Human chrY vs Gorilla chrY",
+        "jsd_all": 0.11774579277573141,
+        "jsd_guard": 0.0007530168535418475
+      },
+      {
+        "pair": "Human chrM vs Gorilla chrM",
+        "jsd_all": 0.04814193724128289,
+        "jsd_guard": 0.04814193724128289
+      },
+      {
+        "pair": "Chimp chrY vs Gorilla chrY",
+        "jsd_all": 0.12031194778270099,
+        "jsd_guard": 0.00040681999733811774
+      }
+    ],
+    "ape_xy_length_mass_gap": [
+      {
+        "species": "Homo sapiens",
+        "X_mb": 154.259566,
+        "Y_mb": 62.460029,
+        "X_minus_Y_mb": 91.799537,
+        "X_minus_Y_pg": 0.09417839841124871,
+        "Y_TR": 1.202921126735925
+      },
+      {
+        "species": "Pan troglodytes",
+        "X_mb": 153.896354,
+        "Y_mb": 36.447294,
+        "X_minus_Y_mb": 117.44906,
+        "X_minus_Y_pg": 0.12048720677033792,
+        "Y_TR": 1.9637605697707103
+      },
+      {
+        "species": "Gorilla gorilla",
+        "X_mb": 177.558554,
+        "Y_mb": 67.405748,
+        "X_minus_Y_mb": 110.152806,
+        "X_minus_Y_pg": 0.11300631140312302,
+        "Y_TR": 3.9520747880059006
+      }
+    ]
+  },
+  "zw_bird_flip_C3": {
+    "heterogametic_table": [
+      {
+        "carrier": "Homo sapiens chrY",
+        "parent": "Father (XY)",
+        "len_mb": 62.460029,
+        "sat_pct": 58.17307692307693,
+        "jsd_R_all": 0.1804909517846145,
+        "TR_all": 1.202921126735925,
+        "TR_guard": 132.95131890948164,
+        "PuPy": 0.13121871909473493,
+        "AmKe": -0.0023198356183919966
+      },
+      {
+        "carrier": "Pan troglodytes chrY",
+        "parent": "Father (XY)",
+        "len_mb": 36.447294,
+        "sat_pct": 39.56043956043956,
+        "jsd_R_all": 0.05093527286810006,
+        "TR_all": 1.9637605697707103,
+        "TR_guard": 295.23347516287,
+        "PuPy": -0.050702803889912884,
+        "AmKe": 0.006305872803616053
+      },
+      {
+        "carrier": "Gorilla gorilla chrY",
+        "parent": "Father (XY)",
+        "len_mb": 67.405748,
+        "sat_pct": 68.10089020771514,
+        "jsd_R_all": 0.062181305668292344,
+        "TR_all": 3.9520747880059006,
+        "TR_guard": 267.0852961816942,
+        "PuPy": 0.021640053604924048,
+        "AmKe": 0.027472612573040456
+      },
+      {
+        "carrier": "Gallus gallus chrW",
+        "parent": "Mother (ZW!)",
+        "len_mb": 9.10994,
+        "sat_pct": 33.714285714285715,
+        "jsd_R_all": 0.008346066825642713,
+        "TR_all": 4.51095989276337,
+        "TR_guard": 42.49528732499862,
+        "PuPy": 0.003600062275796234,
+        "AmKe": -0.004169323409138004
+      }
+    ],
+    "chickenZ_vs_human": {
+      "jsd_Z_vs_Hchr9": 0.010874264913489076,
+      "jsd_Z_vs_HchrX": 0.011271591670599945,
+      "jsd_Z_vs_Cchr3": 0.0008666946842873077
+    }
+  },
+  "one_sex_paradox_C4": {
+    "summary_rows": [
+      {
+        "species": "Caenorhabditis elegans",
+        "system": "1Sex_SelfMeiosis",
+        "nuc_mb": 32.791376,
+        "nuc_jsd_R_all": 0.0001313540330390808,
+        "nuc_TR_all": 234.50923100649007,
+        "nuc_jsd_R_guard": 0.00011910838648565862,
+        "nuc_TR_guard": 206.44640624082518,
+        "mt_TR": 0.42119029342451936,
+        "phase2_present": "NO (Phase I + III only)"
+      },
+      {
+        "species": "Adineta vaga",
+        "system": "1Sex_Asexual40Myr",
+        "nuc_mb": 100.824805,
+        "nuc_jsd_R_all": 2.473001931141413e-05,
+        "nuc_TR_all": 741.2592394707524,
+        "nuc_jsd_R_guard": 2.4055388341917216e-05,
+        "nuc_TR_guard": 762.5720402928041,
+        "mt_TR": 0.33803109964076106,
+        "phase2_present": "NO (Phase I + III only)"
+      }
+    ],
+    "avaga_chr1_xray": {
+      "n_blocks": 90,
+      "block_kb": 200,
+      "frac_mirror_pref_gt_1e4": 0.39350811485642945,
+      "max_delta_mir_bits": 0.002843253282343028,
+      "top5_mirror_pairs": [
+        {
+          "delta_mir_bits": 0.00284,
+          "i_mb": 5.5,
+          "j_mb": 10.3
+        },
+        {
+          "delta_mir_bits": 0.00283,
+          "i_mb": 0.7,
+          "j_mb": 5.5
+        },
+        {
+          "delta_mir_bits": 0.00279,
+          "i_mb": 2.3,
+          "j_mb": 5.5
+        },
+        {
+          "delta_mir_bits": 0.00263,
+          "i_mb": 5.5,
+          "j_mb": 13.5
+        },
+        {
+          "delta_mir_bits": 0.0025,
+          "i_mb": 5.5,
+          "j_mb": 7.7
+        }
+      ]
+    }
+  },
+  "chemical_axes_C5": [
+    {
+      "species": "Homo sapiens",
+      "mt_axis_deg": 63.87891677017999,
+      "mt_AmKe": 0.24396426846933844,
+      "het_axis_deg": 1.0128352554472442,
+      "het_PuPy": 0.13121871909473493,
+      "het_AmKe": -0.0023198356183919966,
+      "angle_deg": 62.866081514732734
+    },
+    {
+      "species": "Pan troglodytes",
+      "mt_axis_deg": 63.388574264442525,
+      "mt_AmKe": 0.2387338407635617,
+      "het_axis_deg": 7.089433729306808,
+      "het_PuPy": -0.050702803889912884,
+      "het_AmKe": 0.006305872803616053,
+      "angle_deg": 56.29914053513571
+    },
+    {
+      "species": "Gorilla gorilla",
+      "mt_axis_deg": 62.90997094928755,
+      "mt_AmKe": 0.23300024372410433,
+      "het_axis_deg": 51.7726544745854,
+      "het_PuPy": 0.021640053604924048,
+      "het_AmKe": 0.027472612573040456,
+      "angle_deg": 65.31737457612705
+    },
+    {
+      "species": "Gallus gallus",
+      "mt_axis_deg": 63.84489091841301,
+      "mt_AmKe": 0.25405147759771207,
+      "het_axis_deg": 49.19056057009638,
+      "het_PuPy": 0.003600062275796234,
+      "het_AmKe": -0.004169323409138004,
+      "angle_deg": 14.654330348316622
+    }
+  ],
+  "verdict_scoreboard_C6": [
+    {
+      "id": "C1 (Universal mtDNA Phase III)",
+      "hypothesis": "Do ALL animal mitochondrial genomes across Mammals, Birds, Nematodes & Rotifers sit in inverted Phase III (T/R < 1)?",
+      "verdict": "CONFIRMED (UNIVERSAL)",
+      "evidence": "Human=0.29x, Chimp=0.30x, Gorilla=0.31x, Chicken=0.28x, Celegans=0.42x, Avaga=0.34x"
+    },
+    {
+      "id": "C2 (Blind Human-Only XTR Jump, Both Strands)",
+      "hypothesis": "Does our strand-invariant blind 1-Mb scanner min(JSD_dir, JSD_mir) detect Xq21->Y ONLY in Human chrY and NOT in Chimp or Gorilla chrY?",
+      "verdict": "CONFIRMED (HUMAN-SPECIFIC NEEDLE, BOTH STRANDS)",
+      "evidence": "Human chrY min JSD_either=0.00108 @ 3Mb (direct, sharpness 350.4x) vs Chimp chrY min=0.00441 (4.1x, direct) & Gorilla chrY min=0.00413 (3.8x, direct)."
+    },
+    {
+      "id": "C3 (Chimp Y Without Human Yq12)",
+      "hypothesis": "Without human's 35-Mb Yq12 crystal, does Chimpanzee T2T chrY stay in Phase II or recover Phase I?",
+      "verdict": "OBSERVED: PHASE II (CRITICAL)",
+      "evidence": "Chimp chrY (36.4Mb, Sat=39.6%): JSD_R=5.09e-02, T/R=1.96x (Guard=295.2x) vs Human chrY T/R=1.20x."
+    },
+    {
+      "id": "C4 (Gorilla Satellite-Rich Y)",
+      "hypothesis": "Does Gorilla's independently expanded satellite chrY fall into Phase II like Human chrY?",
+      "verdict": "OBSERVED: PHASE I (MIRROR)",
+      "evidence": "Gorilla chrY (67.4Mb, Sat=68.1%): JSD_R=6.22e-02, T/R=3.95x, Pu/Py=+0.0216."
+    },
+    {
+      "id": "C5 (Inverted ZW Bird Flip Test)",
+      "hypothesis": "In ZW birds, does MATERNAL chrW break mirror symmetry more strongly than MALE chrZ (proving uniparental law)?",
+      "verdict": "CONFIRMED (UNIPARENTAL LAW FLIPS TO MOTHER W!)",
+      "evidence": "Chicken Maternal chrW: JSD_R=8.35e-03, T/R=4.51x (Phase I (Mirror)) vs Male chrZ: JSD_R=5.31e-05, T/R=687.3x (157.2x ratio!)."
+    },
+    {
+      "id": "C6 (1-Sex Hermaphrodite C. elegans)",
+      "hypothesis": "In self-fertilizing XX C. elegans (with meiosis, no Y), does Phase II disappear leaving only Phase I + Phase III?",
+      "verdict": "CONFIRMED (NO PHASE II)",
+      "evidence": "C. elegans nuclear (chrI+X): JSD_R=1.31e-04, T/R=234.5x (Phase I) vs chrM T/R=0.42x (Phase III)."
+    },
+    {
+      "id": "C7 (40-Myr Asexual Rotifer Adineta vaga)",
+      "hypothesis": "After >40 Myr without males, does Adineta vaga's nuclear genome collapse into Phase II or preserve Phase I mirror symmetry?",
+      "verdict": "CONFIRMED (PHASE I PRESERVED WITHOUT MALES!)",
+      "evidence": "Adineta vaga (all 6 chr, 100.8 Mb): Whole JSD_R=2.47e-05, T/R=741.3x; Guard T/R=762.6x vs Bdelloid mtDNA T/R=0.34x!"
+    },
+    {
+      "id": "C8 (Pan-Kingdom Chemical Axes)",
+      "hypothesis": "Is the ~63 deg Mother(mtDNA) vs Heterogametic(Y/W) chemical axis angle universal across Apes & Birds?",
+      "verdict": "OBSERVED ACROSS SPECIES",
+      "evidence": "Homo=62.9 deg, Pan=56.3 deg, Gorilla=65.3 deg, Gallus=14.7 deg"
+    }
+  ],
+  "runtime_seconds": 0.15929102897644043
+}
